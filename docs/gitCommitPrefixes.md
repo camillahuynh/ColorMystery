@@ -9,7 +9,6 @@
 *test:* Adding or modifying tests (e.g., test: add unit test for score calculation)
 *style:* Code style changes (e.g., style: format PlayerDAO file)
 *perf:* Performance improvements (e.g., perf: optimize database query for leaderboard)
-*ci:* Changes to CI/CD configuration (e.g., ci: update GitHub Actions workflow)
 *build:* Build system or dependency changes (e.g., build: upgrade Gradle version)
 *revert:* Reverting a previous commit (e.g., revert: undo recent database migration)
 
