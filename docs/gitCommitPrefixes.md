@@ -18,5 +18,6 @@
 - Branch out all issues from dev branch 
 - Write a commit message with prefixes and issue number. Ex. git commit -m "feat(#1): Create...."
 - Commit message is written in imperative Ex. "Create... ", "Fix...", "Refactor..."
+- In the pull request, write in description which issue this pull request closes. Ex "Closes issue #16"
 - Make pull request to dev branch 
 - Merge dev into main before delivering the project
