@@ -1,10 +1,10 @@
 interface PegInterface {
-    String getColor();
-    void setColor(String color);
+    public Color getColor();
 
-    int getPosition();
-    void setPosition(int position);
+    public void setColor(String color);
 
-    String getFigure();
-    void setFigure(String figure);
+    public String getFigure();
+
+    public boolean isAllowedColor(String color);
+
 }
