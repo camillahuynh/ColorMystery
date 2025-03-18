@@ -2,16 +2,17 @@ import java.util.Map;
 import java.util.Objects;
 
 public class Color {
-    private static final Map<String, Map<String, String>> COLOR_TO_ATTRIBUTES = Map.of(
-        "red", Map.of("figure", "circle", "rgb", "#FF0000"),
-        "white", Map.of("figure", "diamond", "rgb", "#FFFFFF"),
-        "blue", Map.of("figure", "square", "rgb", "#0000FF"),
-        "green", Map.of("figure", "triangle", "rgb", "#008000"),
-        "yellow", Map.of("figure", "star", "rgb", "#FFFF00"),
-        "orange", Map.of("figure", "hexagon", "rgb", "#FFA500"),
-        "purple", Map.of("figure", "pentagon", "rgb", "#800080"),
-        "black", Map.of("figure", "cross", "rgb", "#000000"),
-        "pink", Map.of("figure", "heart", "rgb", "#FFC0CB"));
+    private static final Map<String, String> COLOR_TO_FIGURE = Map.of(
+        "red", "circle",
+        "white", "diamond",
+        "blue", "square",
+        "green", "triangle",
+        "yellow", "star",
+        "orange", "hexagon",
+        "purple", "pentagon",
+        "black", "cross",
+        "pink", "heart");
+
 
     private final String colorName;
     private final String rgbCode;
