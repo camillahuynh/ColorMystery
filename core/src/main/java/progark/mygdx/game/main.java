@@ -11,11 +11,16 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class main extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture image;
+    FirebaseInterface _FBIC;
+    public main(FirebaseInterface FBIC) {
+        _FBIC = FBIC;
+    }
 
     @Override
     public void create() {
         batch = new SpriteBatch();
         image = new Texture("libgdx.png");
+        _FBIC.SomeFunction();
     }
 
     @Override
