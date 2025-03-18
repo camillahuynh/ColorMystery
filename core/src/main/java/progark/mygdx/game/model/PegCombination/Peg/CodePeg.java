@@ -2,7 +2,7 @@ import java.util.List;
 
 class CodePeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
-        new Color("white"),
+        new Color("red"),
         new Color("blue"),
         new Color("green"),
         new Color("yellow"),
@@ -17,6 +17,11 @@ class CodePeg implements PegInterface {
         setColor(color);
     }
 
+    /**
+     * @param color
+     *
+     *          check whether a certain color is allowed for codepeg
+     */
     public boolean isAllowedColor(String color) {
         Color checkedColor = new Color(color);
         if (!ALLOWED_COLORS.contains(checkedColor)) {
@@ -25,10 +30,18 @@ class CodePeg implements PegInterface {
         return true;
     }
 
+    /**
+     * @return color of this keypeg
+     */
     public Color getColor() {
         return this.color;
     }
 
+    /**
+     * @param color
+     *
+     *          setting the color of a codepeg and updating the figure
+     */
     public void setColor(String color) {
         if (isAllowedColor(color)) {
             this.color = new Color(color);
@@ -38,10 +51,18 @@ class CodePeg implements PegInterface {
         }
     }
 
+    /**
+     * @return the figure of the codepeg
+     */
     public String getFigure() {
         return figure;
     }
 
+    /**
+     * @param figure
+     *
+     *          setting the figure of this codepeg
+     */
     private void setFigure(String figure) {
         this.figure = figure;
     }

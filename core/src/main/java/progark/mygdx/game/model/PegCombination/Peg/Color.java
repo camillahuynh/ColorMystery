@@ -26,6 +26,9 @@ public class Color {
         this.figure = COLOR_TO_ATTRIBUTES.get(colorName).get("figure");
     }
 
+    /**
+     * @return color name as string
+     */
     public String getColorName() {
         return this.colorName;
     }
