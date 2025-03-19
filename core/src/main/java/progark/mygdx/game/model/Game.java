@@ -1,5 +1,8 @@
 package progark.mygdx.game.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 class Game {
     private int id;
     private List<DecodingBoard> decodingBoards;
