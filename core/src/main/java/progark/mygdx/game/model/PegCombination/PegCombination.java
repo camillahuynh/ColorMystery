@@ -1,8 +1,13 @@
+package progark.mygdx.game.model.PegCombination;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-class PegCombination {
+import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
+import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
+
+public class PegCombination {
     private HashMap<Integer, PegInterface> combination;
     private int numPegs;
 
@@ -110,51 +115,4 @@ class PegCombination {
 
         combination.remove(position);
     }
-
-    public class Main {
-        public static void main(String[] args) {
-            // Create a PegCombination with 4 slots
-            PegCombination pegCombination = new PegCombination(4);
-
-            // Create some pegs
-            CodePeg redPeg = new CodePeg("white");
-            CodePeg bluePeg = new CodePeg("blue");
-            CodePeg greenPeg = new CodePeg("green");
-
-            // Add pegs at positions
-            System.out.println("Adding pegs...");
-            pegCombination.setCodePeg(redPeg, 0);
-            pegCombination.setCodePeg(bluePeg, 1);
-            pegCombination.setCodePeg(greenPeg, 2);
-
-            // Print peg combination
-            System.out.println("Peg combination: " + pegCombination.getPegColorCombination());
-
-            // Try to replace a peg (should print warning if you add logging)
-            System.out.println("Trying to replace peg at position 1...");
-            pegCombination.setCodePeg(new CodePeg("yellow"), 1);
-
-            // Print peg combination
-            System.out.println("Peg combination: " + pegCombination.getPegColorCombination());
-
-            // Get a peg's position
-            System.out.println("Position of green peg: " + pegCombination.getPegPosition(greenPeg));
-
-            // Test deletion
-            System.out.println("Deleting peg at position 2...");
-            pegCombination.deleteCodePeg(2);
-            System.out.println("Peg combination after deletion: " + pegCombination.getPegColorCombination());
-
-            // Test getting the HashMap copy
-            System.out.println("Getting a copy of the combination map:");
-            HashMap<Integer, PegInterface> copiedMap = pegCombination.getCombination();
-            System.out.println(copiedMap);
-
-            // Check if copying works (modifying copiedMap shouldn't affect original)
-            copiedMap.put(3, new CodePeg("purple"));
-            System.out.println("Modified copied map: " + copiedMap);
-            System.out.println("Original combination should remain unchanged: " + pegCombination.getCombination());
-        }
-    }
-
 }

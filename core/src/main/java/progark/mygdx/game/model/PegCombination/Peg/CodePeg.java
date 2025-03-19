@@ -1,6 +1,9 @@
+package progark.mygdx.game.model.PegCombination.Peg;
+
+
 import java.util.List;
 
-class CodePeg implements PegInterface {
+public class CodePeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
         new Color("red"),
         new Color("blue"),

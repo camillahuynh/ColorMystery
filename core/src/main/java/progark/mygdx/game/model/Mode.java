@@ -1,4 +1,5 @@
-class Mode {
+package progark.mygdx.game.model;
+public class Mode {
     private int numColors;
     private int numPegs;
 

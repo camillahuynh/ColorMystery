@@ -5,6 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 
 public class CreateGameView {
     private OrthographicCamera camera;
-    private Texture createGame
+    private Texture createGame;
 
 }

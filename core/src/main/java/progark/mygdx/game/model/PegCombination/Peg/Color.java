@@ -1,3 +1,5 @@
+package progark.mygdx.game.model.PegCombination.Peg;
+
 import java.util.Map;
 import java.util.Objects;
 
@@ -15,16 +17,14 @@ public class Color {
 
 
     private final String colorName;
-    private final String rgbCode;
     private final String figure;
 
     public Color(String colorName) {
-        if (!COLOR_TO_ATTRIBUTES.containsKey(colorName)) {
+        if (!COLOR_TO_FIGURE.containsKey(colorName)) {
             throw new IllegalArgumentException("Invalid color: " + colorName);
         }
         this.colorName = colorName;
-        this.rgbCode = COLOR_TO_ATTRIBUTES.get(colorName).get("rgb");
-        this.figure = COLOR_TO_ATTRIBUTES.get(colorName).get("figure");
+        this.figure = COLOR_TO_FIGURE.get(colorName);
     }
 
     /**
@@ -32,10 +32,6 @@ public class Color {
      */
     public String getColorName() {
         return this.colorName;
-    }
-
-    public String getRgbCode() {
-        return this.rgbCode;
     }
 
     public String getFigure() {
@@ -59,6 +55,6 @@ public class Color {
 
     @Override
     public String toString() {
-        return "Color{name='" + colorName + "', figure='" + figure + "', rgb='" + rgbCode + "'}";
+        return "Color{name='" + colorName + "', figure='" + figure + "'}";
     }
 }

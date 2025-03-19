@@ -1,6 +1,8 @@
+package progark.mygdx.game.model.PegCombination.Peg;
+
 import java.util.List;
 
-class KeyPeg implements PegInterface {
+public class KeyPeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
         new Color("white"),
         new Color("black"));
