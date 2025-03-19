@@ -1,3 +1,5 @@
+package progark.mygdx.game.controller;
+
 class JoinGameController{
     private String gameCode;
 
