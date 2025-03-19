@@ -1,3 +1,5 @@
+package progark.mygdx.game.model.PegCombination.Peg;
+
 class KeyPeg implements PegInterface {
     private String color;
     private int position;

@@ -1,3 +1,5 @@
+package progark.mygdx.game.model;
+
 class Game {
     private int id;
     private List<DecodingBoard> decodingBoards;

@@ -1,3 +1,5 @@
+package progark.mygdx.game.model.PegCombination.Peg;
+
 class CodePeg implements PegInterface {
     private String color;
     private int position;

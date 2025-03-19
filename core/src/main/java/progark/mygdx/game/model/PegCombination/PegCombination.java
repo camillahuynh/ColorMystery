@@ -1,3 +1,5 @@
+package progark.mygdx.game.model.PegCombination;
+
 class PegCombination {
     private List<PegInterface> combination;
 

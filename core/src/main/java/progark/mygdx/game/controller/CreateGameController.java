@@ -1,3 +1,7 @@
+package progark.mygdx.game.controller;
+
+import progark.mygdx.game.model.Mode;
+
 class CreateGameController{
     private Mode mode;
 
