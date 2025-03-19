@@ -1,5 +1,10 @@
+package progark.mygdx.game.model;
+
 import java.util.List;
 import java.util.ArrayList;
+
+import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
+import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class DecodingBoard {
     private int game;
