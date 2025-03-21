@@ -2,6 +2,7 @@ package progark.mygdx.game.model;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 
 import progark.mygdx.game.model.PegCombination.PegCombination;
 
@@ -110,5 +111,39 @@ public class DecodingBoard {
      */
     public void setScore(int score) {
         this.score = score;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(game, playerId, keyPegs, codePegs, isSolved, score);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof DecodingBoard)) {
+            return false;
+        }
+        DecodingBoard other = (DecodingBoard) obj;
+        return Objects.equals(game, other.game) &&
+            playerId == other.playerId &&
+            Objects.equals(keyPegs, other.keyPegs) &&
+            Objects.equals(codePegs, other.codePegs) &&
+            isSolved == other.isSolved &&
+            score == other.score;
+    }
+
+    @Override
+    public String toString() {
+        return "DecodingBoard {" +
+            "game=" + game +
+            ", playerId=" + playerId +
+            ", keyPegs=" + keyPegs +
+            ", codePegs=" + codePegs +
+            ", isSolved=" + isSolved +
+            ", score=" + score +
+            '}';
     }
 }
