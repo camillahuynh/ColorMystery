@@ -1,10 +1,12 @@
-interface PegInterface {
-    String getColor();
-    void setColor(String color);
+package progark.mygdx.game.model.PegCombination.Peg;
 
-    int getPosition();
-    void setPosition(int position);
+public interface PegInterface {
+    public Color getColor();
 
-    String getFigure();
-    void setFigure(String figure);
+    public void setColor(String color);
+
+    public String getFigure();
+
+    public boolean isAllowedColor(String color);
+
 }

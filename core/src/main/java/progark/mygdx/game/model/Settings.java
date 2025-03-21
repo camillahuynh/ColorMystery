@@ -1,3 +1,4 @@
+package progark.mygdx.game.model;
 class Settings {
     private boolean colorBlind;
     private boolean hasAudio;

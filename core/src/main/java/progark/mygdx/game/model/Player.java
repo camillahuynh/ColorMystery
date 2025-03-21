@@ -1,5 +1,4 @@
 package progark.mygdx.game.model;
-
 class Player {
     private String name;
     private int score;
