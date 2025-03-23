@@ -11,12 +11,14 @@ public class SettingsView {
 
     private Texture backgroundTexture;
     private Texture crossButtonTexture;
+    private Texture settingsTitleTexture;
     private OrthographicCamera camera;
 
     public SettingsView() {
         // Load background image
-        backgroundTexture = new Texture("gui/Backgrounds/PlainBackground.png"); // Make sure this is in "assets/"
+        backgroundTexture = new Texture("gui/Backgrounds/PlainBackground.png");
         crossButtonTexture = new Texture("gui/Buttons/CrossButton.png");
+        settingsTitleTexture = new Texture("gui/Titles/SettingsTitle.png");
 
         // Set up camera
         camera = new OrthographicCamera();
@@ -31,7 +33,8 @@ public class SettingsView {
 
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
-        batch.draw(crossButtonTexture, main.WIDTH - 40, main.HEIGHT - 40, 25, 25);
+        batch.draw(crossButtonTexture, main.WIDTH - 50, main.HEIGHT - 40, 25, 22);
+        batch.draw(settingsTitleTexture, 10, main.HEIGHT-140, main.WIDTH-10, (main.HEIGHT) /8);
         batch.end();
     }
 
