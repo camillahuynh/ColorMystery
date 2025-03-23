@@ -14,6 +14,8 @@ public class SettingsView {
     private Texture settingsTitleTexture;
     private Texture colorBlindTextTexture;
     private Texture musicTextTexture;
+    private Texture toggleBtnOffTexture;
+    private Texture toggleBtnOnTexture;
     private OrthographicCamera camera;
 
     public SettingsView() {
@@ -23,6 +25,8 @@ public class SettingsView {
         settingsTitleTexture = new Texture("gui/Titles/SettingsTitle.png");
         colorBlindTextTexture = new Texture("gui/Texts/ColorBlindText.png");
         musicTextTexture = new Texture("gui/Texts/MusicText.png");
+        toggleBtnOffTexture = new Texture("gui/Buttons/ToggleBtnOff.png");
+        toggleBtnOnTexture = new Texture("gui/Buttons/ToggleBtnOn.png");
 
 
         // Set up camera
@@ -40,12 +44,20 @@ public class SettingsView {
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(crossButtonTexture, main.WIDTH - 50, main.HEIGHT - 40, 25, 22);
         batch.draw(settingsTitleTexture, 10, main.HEIGHT-140, main.WIDTH-10, (main.HEIGHT) /8);
-        batch.draw(colorBlindTextTexture, 20, main.HEIGHT-200, main.WIDTH/2, main.HEIGHT/24);
-        batch.draw(musicTextTexture,20, main.HEIGHT-300, main.WIDTH/6, main.HEIGHT/24);
+        batch.draw(colorBlindTextTexture, 20, main.HEIGHT-200, 300, main.HEIGHT/20);
+        batch.draw(musicTextTexture,120, main.HEIGHT-300, 110, main.HEIGHT/20);
+        batch.draw(toggleBtnOffTexture,main.WIDTH-130, main.HEIGHT-193, main.WIDTH/6, main.HEIGHT/24);
+        batch.draw(toggleBtnOnTexture,main.WIDTH-210, main.HEIGHT-295, main.WIDTH/6, main.HEIGHT/24);
         batch.end();
     }
 
     public void dispose() {
         backgroundTexture.dispose();
+        crossButtonTexture.dispose();
+        settingsTitleTexture.dispose();
+        colorBlindTextTexture.dispose();
+        musicTextTexture.dispose();
+        toggleBtnOffTexture.dispose();
+        toggleBtnOnTexture.dispose();
     }
 }
