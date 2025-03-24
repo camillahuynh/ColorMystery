@@ -99,7 +99,6 @@ public class JoinGameView{
         // PIN input button
         float pinButtonY = pinY - plainButtonHeight - 20;
         batch.draw(plainButtonTexture, nicknameButtonX, pinButtonY, plainButtonWidth, plainButtonHeight);
-
         batch.setColor(1, 1, 1, 1);
 
         // Join button (further down)
