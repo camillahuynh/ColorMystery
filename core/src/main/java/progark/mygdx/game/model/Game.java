@@ -10,18 +10,32 @@ public class Game {
     private final List<DecodingBoard> decodingBoards = new ArrayList<>();
     private Mode mode;
 
+    /**
+     * @return all the decoding boards related to this game in an unmodifiable list (read-only)
+     */
     public List<DecodingBoard> getDecodingBoards() {
         return Collections.unmodifiableList(decodingBoards);
     }
 
+    /**
+     * @param decodingBoard
+     * adds decoding board to the game
+     */
     public void addDecodingBoard(DecodingBoard decodingBoard) {
         this.decodingBoards.add(decodingBoard);
     }
 
+    /**
+     * @return the mode of the game
+     */
     public Mode getMode() {
         return mode;
     }
 
+    /**
+     * @param mode
+     * sets the mode of the game
+     */
     public void setMode(Mode mode) {
         this.mode = mode;
     }
