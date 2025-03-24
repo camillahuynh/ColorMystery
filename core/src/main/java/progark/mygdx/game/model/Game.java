@@ -1,31 +1,21 @@
 package progark.mygdx.game.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import progark.mygdx.game.model.DecodingBoard;
 
 public class Game {
-    private int id;
-    private List<DecodingBoard> decodingBoards;
+    private final List<DecodingBoard> decodingBoards = new ArrayList<>();
     private Mode mode;
 
-    public Game() {
-        this.decodingBoards = new ArrayList<>();
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public List<DecodingBoard> getDecodingBoards() {
-        return decodingBoards;
+        return Collections.unmodifiableList(decodingBoards);
     }
 
-    public void setDecodingBoards(List<DecodingBoard> decodingBoards) {
-        this.decodingBoards = decodingBoards;
+    public void addDecodingBoard(DecodingBoard decodingBoard) {
+        this.decodingBoards.add(decodingBoard);
     }
 
     public Mode getMode() {
@@ -36,4 +26,24 @@ public class Game {
         this.mode = mode;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Game game = (Game) o;
+        return Objects.equals(decodingBoards, game.decodingBoards) && Objects.equals(mode, game.mode);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(decodingBoards, mode);
+    }
+
+    @Override
+    public String toString() {
+        return "Game{" +
+            "decodingBoards=" + decodingBoards +
+            ", mode=" + mode +
+            '}';
+    }
 }
