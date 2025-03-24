@@ -12,9 +12,11 @@ public class GameView implements Screen {
     private final OrthographicCamera camera;
     private final Texture backgroundTexture;
 
-
     private final Texture holeTexture;
     private final Texture boardTexture;
+    private final Texture chooseColorTexture;
+    private final Texture[] colorPegs;
+    private final int pegSelectorSize = 100;
 
     private final int numHolesPerGuess;
     private final int totalRows = 12;
@@ -31,6 +33,17 @@ public class GameView implements Screen {
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
         holeTexture = new Texture("gui/Pegs/PegHole.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
+        chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
+
+        colorPegs = new Texture[] {
+            new Texture("gui/Pegs/RedPeg.png"),
+            new Texture("gui/Pegs/GreenPeg.png"),
+            new Texture("gui/Pegs/BluePeg.png"),
+            new Texture("gui/Pegs/YellowPeg.png"),
+            new Texture("gui/Pegs/OrangePeg.png"),
+            new Texture("gui/Pegs/PurplePeg.png"),
+            new Texture("gui/Pegs/PinkPeg.png")
+        };
     }
 
     @Override
@@ -43,12 +56,14 @@ public class GameView implements Screen {
 
         batch.begin();
         drawBoard();
+        drawColorSelection();
         batch.end();
     }
 
     private void drawBoard() {
         batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        batch.draw(boardTexture, 50, 75, Gdx.graphics.getWidth() - 100, Gdx.graphics.getHeight() - 150);
+        batch.draw(boardTexture, 50, 350, Gdx.graphics.getWidth() - 100, Gdx.graphics.getHeight() - 500);
+        batch.draw(chooseColorTexture, 50, 100, Gdx.graphics.getWidth() - 100, 200);
 
         int screenWidth = Gdx.graphics.getWidth();
         int screenHeight = Gdx.graphics.getHeight();
@@ -71,6 +86,21 @@ public class GameView implements Screen {
         }
     }
 
+    private void drawColorSelection() {
+        int screenWidth = Gdx.graphics.getWidth();
+        int screenHeight = Gdx.graphics.getHeight();
+
+        int spacing = 40;
+        int totalWidth = colorPegs.length * pegSelectorSize + (colorPegs.length - 1) * spacing;
+        int startX = (screenWidth - totalWidth) / 2;
+        int y = 150;
+
+        for (int i = 0; i < colorPegs.length; i++) {
+            int x = startX + i * (pegSelectorSize + spacing);
+            batch.draw(colorPegs[i], x, y, pegSelectorSize, pegSelectorSize);
+        }
+    }
+
     @Override public void resize(int width, int height) {}
     @Override public void show() {}
     @Override public void hide() {}
@@ -83,5 +113,8 @@ public class GameView implements Screen {
         holeTexture.dispose();
         boardTexture.dispose();
         backgroundTexture.dispose();
+        for (Texture peg : colorPegs) {
+            peg.dispose();
+        }
     }
 }
