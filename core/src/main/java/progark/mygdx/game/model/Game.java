@@ -1,4 +1,5 @@
 package progark.mygdx.game.model;
+import progark.mygdx.game.model.Mode.Mode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,6 +7,7 @@ import java.util.List;
 public class Game {
     private int id;
     private List<DecodingBoard> decodingBoards;
+
     private Mode mode;
 
     public Game() {
