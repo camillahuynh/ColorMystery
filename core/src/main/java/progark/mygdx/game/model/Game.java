@@ -3,7 +3,7 @@ package progark.mygdx.game.model;
 import java.util.ArrayList;
 import java.util.List;
 
-class Game {
+public class Game {
     private int id;
     private List<DecodingBoard> decodingBoards;
     private Mode mode;
