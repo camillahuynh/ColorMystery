@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import progark.mygdx.game.model.DecodingBoard;
+import progark.mygdx.game.model.Mode.Mode;
 
 public class Game {
     private final List<DecodingBoard> decodingBoards = new ArrayList<>();
