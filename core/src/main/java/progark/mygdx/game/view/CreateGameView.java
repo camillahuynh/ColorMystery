@@ -10,6 +10,8 @@ import progark.mygdx.game.main;
 public class CreateGameView {
     private OrthographicCamera camera;
     private Texture backgroundTexture;
+    private Texture backBtnTexture;
+    private Texture settingsBtnTexture;
     private Texture titleTexture;
     private Texture nicknameTexture;
     private Texture plainBtnTexture;
@@ -29,6 +31,8 @@ public class CreateGameView {
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
 
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
+        backBtnTexture = new Texture("gui/Buttons/BackButton.png");
+        settingsBtnTexture = new Texture("gui/Buttons/SettingsButton.png");
         titleTexture = new Texture("gui/Titles/CreateGameTitle.png");
         plainBtnTexture = new Texture("gui/Buttons/PlainButton.png");
         easyBtnTexture = new Texture("gui/Buttons/EasyButton.png");
@@ -55,7 +59,7 @@ public class CreateGameView {
         float titleWidth = main.WIDTH;
         float titleHeight = titleTexture.getHeight() * (titleWidth / titleTexture.getWidth()) - 20;
         float titleX = 0;
-        float titleY = main.HEIGHT - titleHeight - 10;
+        float titleY = main.HEIGHT - titleHeight - 45;
         batch.draw(titleTexture, titleX, titleY, titleWidth, titleHeight);
 
         float nicknameWidth = main.WIDTH * 0.3f;
@@ -108,6 +112,14 @@ public class CreateGameView {
         float createButtonX = (main.WIDTH - createButtonWidth) / 2;
         float createButtonY = playerY - createButtonHeight - 50;
         batch.draw(createBtnTexture, createButtonX, createButtonY, createButtonWidth, createButtonHeight);
+
+        float backBtnWidth = main.WIDTH * 0.18f;
+        float backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
+        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 5, backBtnWidth, backBtnHeight);
+
+        float settingsBtnWidth = main.WIDTH * 0.1f;
+        float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) -10;
+        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight, settingsBtnWidth, settingsBtnHeight);
 
         batch.end();
     }
