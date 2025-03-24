@@ -9,6 +9,8 @@ import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class main extends ApplicationAdapter {
+    public static final float WIDTH = 480;
+    public static final float HEIGHT = 800;
     private SpriteBatch batch;
     private Texture image;
     FirebaseInterface _FBIC;
