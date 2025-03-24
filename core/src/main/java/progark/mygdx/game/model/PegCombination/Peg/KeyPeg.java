@@ -1,6 +1,7 @@
 package progark.mygdx.game.model.PegCombination.Peg;
 
 import java.util.List;
+import java.util.Objects;
 
 public class KeyPeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
@@ -62,5 +63,23 @@ public class KeyPeg implements PegInterface {
      */
     private void setFigure(String figure) {
         this.figure = figure;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        KeyPeg keyPeg = (KeyPeg) o;
+        return Objects.equals(color, keyPeg.color) && Objects.equals(figure, keyPeg.figure);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(color, figure);
+    }
+
+    @Override
+    public String toString() {
+        return "KeyPeg{color=" + color + ", figure='" + figure + "'}";
     }
 }
