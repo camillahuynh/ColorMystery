@@ -8,6 +8,8 @@ class Game {
     private int id;
     private List<DecodingBoard> decodingBoards;
 
+    private Mode mode;
+
     public Game() {
         this.decodingBoards = new ArrayList<>();
     }
