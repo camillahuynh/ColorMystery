@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
 import progark.mygdx.game.main;
+import progark.mygdx.game.manager.MusicManager;
 
 public class SettingsView {
     private OrthographicCamera camera;
@@ -22,6 +23,9 @@ public class SettingsView {
     private Rectangle crossButtonBounds;
     private Rectangle toggleMusicBounds;
     private Rectangle toggleColorBlindBounds;
+
+    private boolean isMusicOn = true;
+    private boolean isColorBlindModeEnabled = false;
 
     public SettingsView() {
         camera = new OrthographicCamera();
@@ -52,8 +56,13 @@ public class SettingsView {
         batch.draw(settingsTitleTexture, 10, main.HEIGHT - 200, main.WIDTH - 10, main.HEIGHT / 8);
         batch.draw(colorBlindTextTexture, 60, 450, 350, main.HEIGHT / 17);
         batch.draw(musicTextTexture, 180, 250, 130, main.HEIGHT / 18);
-        batch.draw(toggleBtnOffTexture, toggleColorBlindBounds.x, toggleColorBlindBounds.y, toggleColorBlindBounds.width, toggleColorBlindBounds.height);
-        batch.draw(toggleBtnOnTexture, toggleMusicBounds.x, toggleMusicBounds.y, toggleMusicBounds.width, toggleMusicBounds.height);
+
+        Texture switchMusicTexture = MusicManager.getInstance().isMusicOn() ? toggleBtnOnTexture : toggleBtnOffTexture;
+        batch.draw(switchMusicTexture, toggleMusicBounds.x, toggleMusicBounds.y, toggleMusicBounds.width, toggleMusicBounds.height);
+
+        Texture switchColorBlindTexture = toggleBtnOffTexture; // BYTTE TIL RIKTIG METODE FOR Å SJEKKE OM DEN ER PÅ ELLER AV
+        batch.draw(switchColorBlindTexture, toggleColorBlindBounds.x, toggleColorBlindBounds.y, toggleColorBlindBounds.width, toggleColorBlindBounds.height);
+
         batch.end();
     }
 
