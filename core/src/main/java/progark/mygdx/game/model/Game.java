@@ -4,12 +4,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.Mode.Mode;
+import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class Game {
-    private final List<DecodingBoard> decodingBoards = new ArrayList<>();
-    private Mode mode;
+    private List<DecodingBoard> decodingBoards;
+    private final Mode mode;
+    private PegCombination secretKey;
+
+    public Game(Mode mode){
+        this.decodingBoards = new ArrayList<>();
+        this.mode = mode;
+        this.secretKey = new CodeGenerator(this).generateCode();
+    }
 
     /**
      * @return all the decoding boards related to this game in an unmodifiable list (read-only)
@@ -34,11 +41,10 @@ public class Game {
     }
 
     /**
-     * @param mode
-     * sets the mode of the game
+     * @return the secret key of the game
      */
-    public void setMode(Mode mode) {
-        this.mode = mode;
+    public PegCombination getSecretKey() {
+        return secretKey;
     }
 
     @Override
