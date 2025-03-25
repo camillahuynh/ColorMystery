@@ -4,27 +4,35 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 
 public class MusicManager {
-    private static Music backgroundMusic;
-    private static boolean isMusicOn = true;
+    private static MusicManager instance;
+    private Music backgroundMusic;
+    private boolean isMusicOn = true;
 
-    public static void initialize() {
+    private MusicManager() {
         backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("sounds/music.mp3"));
         backgroundMusic.setLooping(true);
     }
 
-    public static void playMusic() {
+    public MusicManager getInstance() {
+        if (instance == null) {
+            instance = new MusicManager();
+        }
+        return instance;
+    }
+
+    public void playMusic() {
         if (backgroundMusic != null && !backgroundMusic.isPlaying() && isMusicOn) {
             backgroundMusic.play();
         }
     }
 
-    public static void stopMusic() {
+    public void stopMusic() {
         if (backgroundMusic != null && backgroundMusic.isPlaying()) {
             backgroundMusic.stop();
         }
     }
 
-    public static void toggleMusic() {
+    public void toggleMusic() {
         isMusicOn = !isMusicOn;
         if (isMusicOn) {
             playMusic();
@@ -33,13 +41,13 @@ public class MusicManager {
         }
     }
 
-    public static void dispose() {
+    public void dispose() {
         if (backgroundMusic != null) {
             backgroundMusic.dispose();
         }
     }
 
-    public static boolean isMusicOn() {
+    public boolean isMusicOn() {
         return isMusicOn;
     }
 
