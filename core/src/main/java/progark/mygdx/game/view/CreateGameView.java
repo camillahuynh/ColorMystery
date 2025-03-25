@@ -115,11 +115,11 @@ public class CreateGameView {
 
         float backBtnWidth = main.WIDTH * 0.18f;
         float backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
-        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 5, backBtnWidth, backBtnHeight);
+        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
 
-        float settingsBtnWidth = main.WIDTH * 0.1f;
+        float settingsBtnWidth = main.WIDTH * 0.09f;
         float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) -10;
-        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight, settingsBtnWidth, settingsBtnHeight);
+        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
 
         batch.end();
     }
@@ -127,6 +127,8 @@ public class CreateGameView {
     public void dispose() {
         backgroundTexture.dispose();
         titleTexture.dispose();
+        backBtnTexture.dispose();
+        settingsBtnTexture.dispose();
         plainBtnTexture.dispose();
         easyBtnTexture.dispose();
         mediumBtnTexture.dispose();
