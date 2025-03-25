@@ -53,40 +53,35 @@ public class JoinGameView{
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
 
-        float titleWidth = main.WIDTH * 0.7f; // Scale relative to screen width
-        float titleHeight = joinGameTitle.getHeight() * (titleWidth / joinGameTitle.getWidth()); // Maintain aspect ratio
+        float titleWidth = main.WIDTH * 0.7f;
+        float titleHeight = joinGameTitle.getHeight() * (titleWidth / joinGameTitle.getWidth());
         float titleX = (main.WIDTH - titleWidth) / 2;
-        float titleY = main.HEIGHT - titleHeight - 50; // Moved down slightly
+        float titleY = main.HEIGHT - titleHeight - 50;
         batch.draw(joinGameTitle, titleX, titleY, titleWidth, titleHeight);
 
-        float settingsWidth = main.WIDTH * 0.1f; // Scale relative to screen width
-        float settingsHeight = settingsTexture.getHeight() * (settingsWidth / settingsTexture.getWidth()*0.8f); // Maintain aspect ratio
-        float settingsX = main.WIDTH - settingsWidth - 20; // 20px padding from the right edge
-        float settingsY = main.HEIGHT - settingsHeight - 15; // 20px padding from the top edge
+        float settingsWidth = main.WIDTH * 0.1f;
+        float settingsHeight = settingsTexture.getHeight() * (settingsWidth / settingsTexture.getWidth()*0.8f);
+        float settingsX = main.WIDTH - settingsWidth - 20;
+        float settingsY = main.HEIGHT - settingsHeight - 15;
         batch.draw(settingsTexture, settingsX, settingsY, settingsWidth, settingsHeight);
 
-        // Back button in the top-left corner
-        float backButtonWidth = main.WIDTH * 0.17f; // Scale relative to screen width
-        float backButtonHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth()); // Maintain aspect ratio
-        float backButtonX = 20; // Padding from the left edge
-        float backButtonY = main.HEIGHT - backButtonHeight - 20; // Padding from the top edge
+        float backButtonWidth = main.WIDTH * 0.17f;
+        float backButtonHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth());
+        float backButtonX = 20;
+        float backButtonY = main.HEIGHT - backButtonHeight - 20;
         batch.draw(backButtonTexture, backButtonX, backButtonY, backButtonWidth, backButtonHeight);
 
-
-        // Nickname text
         float nicknameWidth = main.WIDTH * 0.5f;
         float nicknameHeight = nicknameTexture.getHeight() * (nicknameWidth / nicknameTexture.getWidth());
         float nicknameX = (main.WIDTH - nicknameWidth) / 2;
         float nicknameY = titleY - nicknameHeight - 50;
         batch.draw(nicknameTexture, nicknameX, nicknameY, nicknameWidth, nicknameHeight);
 
-        // Nickname input button
         float plainButtonWidth = main.WIDTH * 0.6f;
         float plainButtonHeight = plainButtonTexture.getHeight() * (plainButtonWidth / plainButtonTexture.getWidth());
         float nicknameButtonX = (main.WIDTH - plainButtonWidth) / 2;
         float nicknameButtonY = nicknameY - plainButtonHeight - 20;
 
-        // PIN text
         float pinWidth = main.WIDTH * 0.5f;
         float pinHeight = pinTexture.getHeight() * (pinWidth / pinTexture.getWidth());
         float pinX = (main.WIDTH - pinWidth) / 2;
@@ -96,16 +91,14 @@ public class JoinGameView{
         batch.setColor(1, 1, 1, 0.8f);
         batch.draw(plainButtonTexture, nicknameButtonX, nicknameButtonY, plainButtonWidth, plainButtonHeight);
 
-        // PIN input button
         float pinButtonY = pinY - plainButtonHeight - 20;
         batch.draw(plainButtonTexture, nicknameButtonX, pinButtonY, plainButtonWidth, plainButtonHeight);
         batch.setColor(1, 1, 1, 1);
 
-        // Join button (further down)
         float joinButtonWidth = main.WIDTH * 0.6f;
         float joinButtonHeight = joinButtonTexture.getHeight() * (joinButtonWidth / joinButtonTexture.getWidth());
         float joinButtonX = (main.WIDTH - joinButtonWidth) / 2;
-        float joinButtonY = pinButtonY - joinButtonHeight - 150; // Extra spacing
+        float joinButtonY = pinButtonY - joinButtonHeight - 150;
 
         batch.draw(joinButtonTexture, joinButtonX, joinButtonY, joinButtonWidth, joinButtonHeight);
 
