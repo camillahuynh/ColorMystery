@@ -2,6 +2,7 @@ package progark.mygdx.game.model.PegCombination.Peg;
 
 
 import java.util.List;
+import java.util.Objects;
 
 public class CodePeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
@@ -68,5 +69,23 @@ public class CodePeg implements PegInterface {
      */
     private void setFigure(String figure) {
         this.figure = figure;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CodePeg codePeg = (CodePeg) o;
+        return Objects.equals(color, codePeg.color) && Objects.equals(figure, codePeg.figure);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(color, figure);
+    }
+
+    @Override
+    public String toString() {
+        return "CodePeg{color=" + color + ", figure='" + figure + "'}";
     }
 }
