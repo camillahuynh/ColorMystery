@@ -72,7 +72,7 @@ public class GameView implements Screen {
         int gapY = 50;
 
         int boardWidth = numHolesPerGuess * codePegHoleSize + (numHolesPerGuess - 1) * gapX;
-        int startX = (screenWidth - boardWidth) / 2;
+        int startX = (screenWidth - boardWidth - 150) / 2;
 
         int boardHeight = totalRows * codePegHoleSize + (totalRows - 1) * gapY;
         int startY = screenHeight - boardHeight - 200;
@@ -83,8 +83,26 @@ public class GameView implements Screen {
                 int y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
                 batch.draw(holeTexture, x, y, codePegHoleSize, codePegHoleSize);
             }
+            drawKeyPegs(startX + boardWidth + 50, startY + row * (codePegHoleSize + gapY), row);
         }
     }
+
+    private void drawKeyPegs(int startX, int startY, int row) {
+        int pegsInRow = (numHolesPerGuess == 4) ? 2 : (numHolesPerGuess == 5 ? 3 : 3);
+        int pegsInColumn = numHolesPerGuess / pegsInRow;
+
+        int xBase = startX;
+        int yBase = startY + (codePegHoleSize - keyPegHoleSize);
+
+        for (int i = 0; i < numHolesPerGuess; i++) {
+            int x = xBase + (i % pegsInRow) * (keyPegHoleSize + 10);
+            int y = yBase - (i / pegsInRow) * (keyPegHoleSize + 10);
+
+            batch.draw(holeTexture, x, y, keyPegHoleSize, keyPegHoleSize);
+        }
+    }
+
+
 
     private void drawColorSelection() {
         int screenWidth = Gdx.graphics.getWidth();
