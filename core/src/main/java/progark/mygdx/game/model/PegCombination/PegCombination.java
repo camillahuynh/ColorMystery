@@ -3,6 +3,7 @@ package progark.mygdx.game.model.PegCombination;
 import java.util.*;
 
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
+import progark.mygdx.game.model.PegCombination.Peg.KeyPeg;
 import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 
 public class PegCombination {
@@ -76,14 +77,14 @@ public class PegCombination {
 
     /**
      * Inserts a code peg into a specific position.
-     * @param codePeg The CodePeg to insert
+     * @param peg The peg to insert (whether it is code peg or key peg)
      * @param position The position to insert the peg
      */
-    public void setCodePeg(CodePeg codePeg, int position) {
+    public void setPegPosition(PegInterface peg, int position) {
         if (!isValidPosition(position)) {
-            throw new IllegalArgumentException("Invalid position for CodePeg: " + position);
+            throw new IllegalArgumentException("Invalid position for peg: " + position);
         }
-        combination.put(position, codePeg);
+        combination.put(position, peg);
     }
 
     /**
