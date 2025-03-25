@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class main extends ApplicationAdapter {
     public static final int WIDTH = 480;
     public static final int HEIGHT = 800;
+  
     private SpriteBatch batch;
     private Texture image;
     FirebaseInterface _FBIC;
