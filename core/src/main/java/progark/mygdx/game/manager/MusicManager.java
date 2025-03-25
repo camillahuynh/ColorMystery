@@ -13,7 +13,7 @@ public class MusicManager {
         backgroundMusic.setLooping(true);
     }
 
-    public MusicManager getInstance() {
+    public static MusicManager getInstance() {
         if (instance == null) {
             instance = new MusicManager();
         }
