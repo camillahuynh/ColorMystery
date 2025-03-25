@@ -1,6 +1,5 @@
 package progark.mygdx.game.model;
 public class Player {
-    private Settings settings;
     private String name;
     private int score;
     private boolean isFinished;
