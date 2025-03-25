@@ -17,7 +17,7 @@ public class LocalLeaderBoardView {
     private OrthographicCamera camera;
     private Texture background;
     private Texture leaderboardFrame;
-    private Texture nextRoundButton;
+    private Texture exitButton;
     private Texture leaderboardTitle;
     private BitmapFont playerFont;
     private Map<String, Integer> playerScoresMap;
@@ -29,7 +29,7 @@ public class LocalLeaderBoardView {
 
         background = new Texture("gui/Backgrounds/Background1.png");
         leaderboardFrame = new Texture("gui/Backgrounds/LeaderboardFrame.png");
-        nextRoundButton = new Texture("gui/Buttons/NextRoundButton.png");
+        exitButton = new Texture("gui/Buttons/ExitButton.png");
         leaderboardTitle = new Texture("gui/Titles/LeaderboardTitle.png");
 
         playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
@@ -46,11 +46,11 @@ public class LocalLeaderBoardView {
         batch.draw(background, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(leaderboardFrame, 50, 200, 380, 500);
         batch.draw(leaderboardTitle, 70, 615, 340, 60);
-        batch.draw(nextRoundButton, 100, 80, 270, 50);
+        batch.draw(exitButton, 100, 80, 270, 50);
 
         if (playerScoresMap != null) {
-            int yPos = 590; // initialize Y position for first place entry
-            int place = 1; // initialize place counter
+            int yPos = 590;
+            int place = 1;
 
             // Sort the player scores by score (high to low)
             List<Map.Entry<String, Integer>> sortedScores = new ArrayList<>(playerScoresMap.entrySet());
@@ -65,7 +65,6 @@ public class LocalLeaderBoardView {
                 playerFont.draw(batch, playerName, 110, yPos);
                 playerFont.draw(batch, String.valueOf(playerScore), 350, yPos);
 
-                // Update Y position for next player entry
                 yPos -= 30;
                 place++;
             }
@@ -81,6 +80,6 @@ public class LocalLeaderBoardView {
         background.dispose();
         leaderboardTitle.dispose();
         leaderboardFrame.dispose();
-        nextRoundButton.dispose();
+        exitButton.dispose();
     }
 }
