@@ -47,6 +47,8 @@ public class PegCombination {
         return list;
     }
 
+
+
     /**
      * @param peg PegInterface instance
      * @return the position of the given peg in the combination, or null if not found
