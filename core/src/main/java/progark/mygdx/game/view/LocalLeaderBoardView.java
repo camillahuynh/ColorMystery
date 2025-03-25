@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,7 @@ public class LocalLeaderBoardView {
     private Texture leaderboardTitle;
     private BitmapFont playerFont;
     private Map<String, Integer> playerScoresMap;
+    private Rectangle exitButtonBounds;
 
 
     public LocalLeaderBoardView() {
@@ -34,6 +36,8 @@ public class LocalLeaderBoardView {
 
         playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
         playerFont.getData();
+
+        exitButtonBounds = new Rectangle(100, 80, main.WIDTH / 2, 50);
     }
 
     public void render(SpriteBatch batch) {
@@ -46,7 +50,7 @@ public class LocalLeaderBoardView {
         batch.draw(background, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(leaderboardFrame, 50, 200, 380, 500);
         batch.draw(leaderboardTitle, 70, 615, 340, 60);
-        batch.draw(exitButton, 100, 80, 270, 50);
+        batch.draw(exitButton, 100, 80, main.WIDTH / 2, 50);
 
         if (playerScoresMap != null) {
             int yPos = 590;
@@ -74,6 +78,10 @@ public class LocalLeaderBoardView {
 
     public void setMap(Map<String, Integer> playerScores) {
         this.playerScoresMap = playerScores;
+    }
+
+    public Rectangle getExitButtonBounds() {
+        return exitButtonBounds;
     }
 
     public void dispose() {
