@@ -35,18 +35,18 @@ public class CodeGenerator {
     }
 
     /**
-     * @return peg combination for secret key
+     * @return peg combination for secret code
      */
     public PegCombination generateCode() {
         int numColors = game.getMode().getNumColors();
         int numPegs = game.getMode().getNumPegs();
 
         List<String> gameColors = selectGameColors(numColors);
-        List<String> secretKeyColors = generateSecretColors(gameColors, numPegs);
+        List<String> secretCodeColors = generateSecretColors(gameColors, numPegs);
 
         PegCombination pegCombination = new PegCombination(numPegs);
         for (int i = 0; i < numPegs; i++) {
-            pegCombination.setCodePeg(new CodePeg(secretKeyColors.get(i)), i);
+            pegCombination.setCodePeg(new CodePeg(secretCodeColors.get(i)), i);
         }
         return pegCombination;
     }
@@ -61,14 +61,14 @@ public class CodeGenerator {
     }
 
     /**
-     * @return list of color for each peg in the secret key (may contain multiple of the same color)
+     * @return list of color for each peg in the secret code (may contain multiple of the same color)
      */
     private List<String> generateSecretColors(List<String> gameColors, int numPegs) {
-        List<String> keyColors = new ArrayList<>();
+        List<String> secretCodeColors = new ArrayList<>();
         for (int i = 0; i < numPegs; i++) {
-            keyColors.add(gameColors.get(rand.nextInt(gameColors.size())));
+            secretCodeColors.add(gameColors.get(rand.nextInt(gameColors.size())));
         }
-        return keyColors;
+        return secretCodeColors;
     }
 
     @Override
