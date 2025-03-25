@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.math.Rectangle;
+
 import progark.mygdx.game.main;
 
 public class StartMenuView {
@@ -16,7 +18,15 @@ public class StartMenuView {
     private Texture settingsButtonTexture;
     private OrthographicCamera camera;
 
+    private Rectangle settingsButtonBounds;
+    private Rectangle joinGameButtonBounds;
+    private Rectangle newGameButtonBounds;
+    private Rectangle tutorialButtonBounds;
+
     public StartMenuView() {
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+
         // Load background and button images
         backgroundTexture = new Texture("gui/Backgrounds/HomePage.png");
         buttonTexture = new Texture("gui/Buttons/JoinGameButton.png");
@@ -24,9 +34,28 @@ public class StartMenuView {
         tutorialButtonTexture = new Texture("gui/Buttons/TutorialButton.png");
         settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
 
-        // Set up camera
-        camera = new OrthographicCamera();
-        camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+        // Define button dimensions
+        float buttonWidth = main.WIDTH / 2;
+        float buttonHeight = buttonTexture.getHeight() * (buttonWidth / buttonTexture.getWidth());
+
+        // Calculate button positions
+        float buttonX = (main.WIDTH - buttonWidth) / 2;
+        float buttonY = (main.HEIGHT - buttonHeight * 3) / 2 + 100;
+
+        float newGameButtonY = buttonY - buttonHeight - 20; // 20 pixels spacing
+        float tutorialButtonY = newGameButtonY - buttonHeight - 20;
+
+        float settingsBtnWidth = main.WIDTH * 0.09f;
+        float settingsBtnHeight = settingsButtonTexture.getHeight() * (settingsBtnWidth / settingsButtonTexture.getWidth()) - 10;
+        float settingsButtonX = main.WIDTH - settingsBtnWidth - 10;
+        float settingsButtonY = main.HEIGHT - settingsBtnHeight - 5;
+
+        // Initialize button bounds
+        settingsButtonBounds = new Rectangle(settingsButtonX, settingsButtonY, settingsBtnWidth, settingsBtnHeight);
+        joinGameButtonBounds = new Rectangle(buttonX, buttonY, buttonWidth, buttonHeight);
+        newGameButtonBounds = new Rectangle(buttonX, newGameButtonY, buttonWidth, buttonHeight);
+        tutorialButtonBounds = new Rectangle(buttonX, tutorialButtonY, buttonWidth, buttonHeight);
+
     }
 
     public void render(SpriteBatch batch) {
@@ -38,31 +67,29 @@ public class StartMenuView {
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
 
-        // Set button width to half the width of the screen
-        float buttonWidth = main.WIDTH / 2;
-        // Keep the same aspect ratio for the button (based on original texture size)
-        float buttonHeight = buttonTexture.getHeight() * (buttonWidth / buttonTexture.getWidth());
-
-        // Calculate the position to center the first button
-        float buttonX = (main.WIDTH - buttonWidth) / 2;
-        float buttonY = (main.HEIGHT - buttonHeight * 3) / 2 + 100;
-
         // Draw the buttons
-        batch.draw(buttonTexture, buttonX, buttonY, buttonWidth, buttonHeight);
-
-        float newGameButtonY = buttonY - buttonHeight - 20; // 20 pixels space between buttons
-        batch.draw(newGameButtonTexture, buttonX, newGameButtonY, buttonWidth, buttonHeight);
-
-        float tutorialButtonY = newGameButtonY - buttonHeight - 20; // 20 pixels space between buttons
-        batch.draw(tutorialButtonTexture, buttonX, tutorialButtonY, buttonWidth, buttonHeight);
-
-        float settingsButtonWidth = settingsButtonTexture.getWidth() / 10;
-        float settingsButtonHeight = settingsButtonTexture.getHeight() / 12;
-        float settingsButtonX = main.WIDTH - settingsButtonWidth - 15; // 10 pixels from the right edge
-        float settingsButtonY = main.HEIGHT - settingsButtonHeight - 15; // 10 pixels from the top edge
-        batch.draw(settingsButtonTexture, settingsButtonX, settingsButtonY, settingsButtonWidth, settingsButtonHeight);
+        batch.draw(buttonTexture, joinGameButtonBounds.x, joinGameButtonBounds.y, joinGameButtonBounds.width, joinGameButtonBounds.height);
+        batch.draw(newGameButtonTexture, newGameButtonBounds.x, newGameButtonBounds.y, newGameButtonBounds.width, newGameButtonBounds.height);
+        batch.draw(tutorialButtonTexture, tutorialButtonBounds.x, tutorialButtonBounds.y, tutorialButtonBounds.width, tutorialButtonBounds.height);
+        batch.draw(settingsButtonTexture, settingsButtonBounds.x, settingsButtonBounds.y, settingsButtonBounds.width, settingsButtonBounds.height);
 
         batch.end();
+    }
+
+    public Rectangle getSettingsButtonBounds() {
+        return settingsButtonBounds;
+    }
+
+    public Rectangle getJoinGameButtonBounds() {
+        return joinGameButtonBounds;
+    }
+
+    public Rectangle getNewGameButtonBounds() {
+        return newGameButtonBounds;
+    }
+
+    public Rectangle getTutorialButtonBounds() {
+        return tutorialButtonBounds;
     }
 
     public void dispose() {
