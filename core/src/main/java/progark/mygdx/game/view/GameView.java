@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class GameView implements Screen {
     private final SpriteBatch batch;
     private final OrthographicCamera camera;
+    private final Texture colorMysteryLogo;
     private final Texture backgroundTexture;
 
     private final Texture holeTexture;
@@ -21,7 +22,7 @@ public class GameView implements Screen {
     private final int numHolesPerGuess;
     private final int totalRows = 12;
     private final int keyPegHoleSize = 40;
-    private final int codePegHoleSize = 100;
+    private final int codePegHoleSize = 95;
 
     public GameView(int numHolesPerGuess) {
         this.numHolesPerGuess = numHolesPerGuess;
@@ -30,7 +31,9 @@ public class GameView implements Screen {
         this.camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
+        colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
+
         holeTexture = new Texture("gui/Pegs/PegHole.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
         chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
@@ -55,14 +58,20 @@ public class GameView implements Screen {
         batch.setProjectionMatrix(camera.combined);
 
         batch.begin();
+        drawInitialization();
         drawBoard();
         drawColorSelection();
         batch.end();
     }
 
-    private void drawBoard() {
+    private void drawInitialization() {
         batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        batch.draw(boardTexture, 50, 350, Gdx.graphics.getWidth() - 100, Gdx.graphics.getHeight() - 500);
+        batch.draw(colorMysteryLogo, 30, Gdx.graphics.getHeight()-300, Gdx.graphics.getWidth()-50, 200);
+
+    }
+
+    private void drawBoard() {
+        batch.draw(boardTexture, 50, 350, Gdx.graphics.getWidth() - 100, Gdx.graphics.getHeight() - 590);
         batch.draw(chooseColorTexture, 50, 100, Gdx.graphics.getWidth() - 100, 200);
 
         int screenWidth = Gdx.graphics.getWidth();
@@ -75,7 +84,7 @@ public class GameView implements Screen {
         int startX = (screenWidth - boardWidth - 150) / 2;
 
         int boardHeight = totalRows * codePegHoleSize + (totalRows - 1) * gapY;
-        int startY = screenHeight - boardHeight - 200;
+        int startY = screenHeight - boardHeight - 300;
 
         for (int row = 0; row < totalRows; row++) {
             for (int col = 0; col < numHolesPerGuess; col++) {
