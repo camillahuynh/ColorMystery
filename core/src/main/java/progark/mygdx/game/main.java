@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class main extends ApplicationAdapter {
     public static final int WIDTH = 480;
     public static final int HEIGHT = 800;
+
     private SpriteBatch batch;
     private Texture image;
     private FirebaseInterface _FBIC;
