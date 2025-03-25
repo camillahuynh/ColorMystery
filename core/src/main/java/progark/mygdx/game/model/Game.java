@@ -10,12 +10,12 @@ import progark.mygdx.game.model.PegCombination.PegCombination;
 public class Game {
     private List<DecodingBoard> decodingBoards;
     private final Mode mode;
-    private PegCombination secretKey;
+    private PegCombination secretCode;
 
     public Game(Mode mode){
         this.decodingBoards = new ArrayList<>();
         this.mode = mode;
-        this.secretKey = new CodeGenerator(this).generateCode();
+        this.secretCode = new CodeGenerator(this).generateCode();
     }
 
     /**
@@ -43,8 +43,8 @@ public class Game {
     /**
      * @return the secret key of the game
      */
-    public PegCombination getSecretKey() {
-        return secretKey;
+    public PegCombination getSecretCode() {
+        return secretCode;
     }
 
     @Override

@@ -4,28 +4,27 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class CodeGenerator {
-    private Game game;
+    private final Game game;
     private static final List<String> VALID_COLORS = Collections.unmodifiableList(
         Arrays.asList(new String[] {
             "red",
-            "white",
             "blue",
             "green",
             "yellow",
             "orange",
             "purple",
-            "black",
             "pink"}));
     private static final Random rand = new Random();
 
     public CodeGenerator(Game game) {
-        this.game = game;
+        this.game = Objects.requireNonNull(game, "Game cannot be null");
     }
 
     /**
@@ -43,11 +42,11 @@ public class CodeGenerator {
         int numPegs = game.getMode().getNumPegs();
 
         List<String> gameColors = selectGameColors(numColors);
-        List<String> keyColors = generateKeyColors(gameColors, numPegs);
+        List<String> secretKeyColors = generateSecretColors(gameColors, numPegs);
 
         PegCombination pegCombination = new PegCombination(numPegs);
         for (int i = 0; i < numPegs; i++) {
-            pegCombination.setCodePeg(new CodePeg(keyColors.get(i)), i);
+            pegCombination.setCodePeg(new CodePeg(secretKeyColors.get(i)), i);
         }
         return pegCombination;
     }
@@ -64,7 +63,7 @@ public class CodeGenerator {
     /**
      * @return list of color for each peg in the secret key (may contain multiple of the same color)
      */
-    private List<String> generateKeyColors(List<String> gameColors, int numPegs) {
+    private List<String> generateSecretColors(List<String> gameColors, int numPegs) {
         List<String> keyColors = new ArrayList<>();
         for (int i = 0; i < numPegs; i++) {
             keyColors.add(gameColors.get(rand.nextInt(gameColors.size())));
