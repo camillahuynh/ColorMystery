@@ -1,18 +1,17 @@
 package progark.mygdx.game.model.PegCombination.Peg;
 
-
 import java.util.List;
 import java.util.Objects;
 
 public class CodePeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
-        new Color("red"),
-        new Color("blue"),
-        new Color("green"),
-        new Color("yellow"),
-        new Color("orange"),
-        new Color("purple"),
-        new Color("pink"));
+        Color.of("red"),
+        Color.of("blue"),
+        Color.of("green"),
+        Color.of("yellow"),
+        Color.of("orange"),
+        Color.of("purple"),
+        Color.of("pink"));
 
     private Color color;
     private String figure;
@@ -23,19 +22,18 @@ public class CodePeg implements PegInterface {
 
     /**
      * @param color
-     *
-     *          check whether a certain color is allowed for codepeg
+     *          Check whether a certain color is allowed for CodePeg.
      */
     public boolean isAllowedColor(String color) {
-        Color checkedColor = new Color(color);
-        if (!ALLOWED_COLORS.contains(checkedColor)) {
+        try {
+            return ALLOWED_COLORS.contains(Color.of(color));
+        } catch (IllegalArgumentException e) {
             return false;
         }
-        return true;
     }
 
     /**
-     * @return color of this keypeg
+     * @return Color of this CodePeg.
      */
     public Color getColor() {
         return this.color;
@@ -43,20 +41,21 @@ public class CodePeg implements PegInterface {
 
     /**
      * @param color
-     *
-     *          setting the color of a codepeg and updating the figure
+     *          Set the color of a CodePeg and update the figure.
      */
     public void setColor(String color) {
-        if (isAllowedColor(color)) {
-            this.color = new Color(color);
-            setFigure(this.color.getFigure());
-        } else {
+        if (!isAllowedColor(color)) {
             throw new IllegalArgumentException("Invalid color as codepeg: " + color);
         }
+        this.color = ALLOWED_COLORS.stream()
+            .filter(c -> c.getColorName().equals(color))
+            .findFirst()
+            .orElseThrow();
+        setFigure(this.color.getFigure());
     }
 
     /**
-     * @return the figure of the codepeg
+     * @return The figure of the CodePeg.
      */
     public String getFigure() {
         return figure;
@@ -64,8 +63,7 @@ public class CodePeg implements PegInterface {
 
     /**
      * @param figure
-     *
-     *          setting the figure of this codepeg
+     *          Set the figure of this CodePeg.
      */
     private void setFigure(String figure) {
         this.figure = figure;

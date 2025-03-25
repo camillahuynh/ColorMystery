@@ -9,20 +9,17 @@ public abstract class Mode {
     protected final int numColors;
     protected final int numPegs;
     protected final String mode;
-    private boolean isColorBlind;
 
     /**
      * Constructor for Mode.
      * @param mode The name of the game mode.
      * @param numColors The number of colors available (1-7).
      * @param numPegs The number of pegs in this mode (1-6).
-     * @param isColorBlind Whether the mode is color blind friendly.
      */
-    public Mode(String mode, int numColors, int numPegs, boolean isColorBlind) {
+    public Mode(String mode, int numColors, int numPegs) {
         this.mode = Objects.requireNonNull(mode, "Mode name cannot be null");
         this.numColors = validateNumColors(numColors);
         this.numPegs = validateNumPegs(numPegs);
-        this.isColorBlind = isColorBlind;
     }
 
     /**
@@ -49,21 +46,6 @@ public abstract class Mode {
             throw new IllegalArgumentException("Number of pegs must be between 1 and " + MAX_NUM_PEGS);
         }
         return numPegs;
-    }
-
-    /**
-     * Set whether the mode should be color blind friendly.
-     * @param isColorBlind True if color blind mode is enabled.
-     */
-    public void setIsColorBlind(boolean isColorBlind) {
-        this.isColorBlind = isColorBlind;
-    }
-
-    /**
-     * @return whether the mode is color blind or not.
-     */
-    public boolean getIsColorBlind() {
-        return isColorBlind;
     }
 
     /**
@@ -97,7 +79,6 @@ public abstract class Mode {
         Mode mode1 = (Mode) o;
         return numColors == mode1.numColors &&
             numPegs == mode1.numPegs &&
-            isColorBlind == mode1.isColorBlind &&
             mode.equals(mode1.mode);
     }
 
@@ -106,7 +87,7 @@ public abstract class Mode {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(numColors, numPegs, mode, isColorBlind);
+        return Objects.hash(numColors, numPegs, mode);
     }
 
     /**
@@ -118,7 +99,7 @@ public abstract class Mode {
             "mode='" + mode + '\'' +
             ", numColors=" + numColors +
             ", numPegs=" + numPegs +
-            ", isColorBlind=" + isColorBlind +
+            ", isColorBlind=" +
             '}';
     }
 }
