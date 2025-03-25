@@ -12,13 +12,15 @@ public class GameView implements Screen {
     private final OrthographicCamera camera;
     private final Texture colorMysteryLogo;
     private final Texture backgroundTexture;
+    private final Texture backButtonTexture;
+    private final Texture settingsButtonTexture;
 
     private final Texture holeTexture;
     private final Texture boardTexture;
     private final Texture chooseColorTexture;
     private final Texture[] colorPegs;
-    private final int pegSelectorSize = 100;
 
+    private final int pegSelectorSize = 100;
     private final int numHolesPerGuess;
     private final int totalRows = 12;
     private final int keyPegHoleSize = 40;
@@ -33,6 +35,8 @@ public class GameView implements Screen {
 
         colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
+        backButtonTexture = new Texture("gui/Buttons/BackButton.png");
+        settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
 
         holeTexture = new Texture("gui/Pegs/PegHole.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
@@ -65,8 +69,16 @@ public class GameView implements Screen {
     }
 
     private void drawInitialization() {
+        float backBtnWidth = Gdx.graphics.getWidth()/8;
+        float backBtnHeight = 150;
+
+        float settingsBtnWidth = Gdx.graphics.getWidth()/10;
+        float settingsBtnHeight = Gdx.graphics.getWidth()/10;
+
         batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         batch.draw(colorMysteryLogo, 30, Gdx.graphics.getHeight()-300, Gdx.graphics.getWidth()-50, 200);
+        batch.draw(backButtonTexture, 15, Gdx.graphics.getHeight() - backBtnHeight - 10, backBtnWidth, backBtnHeight);
+        batch.draw(settingsButtonTexture, Gdx.graphics.getWidth() - settingsBtnWidth - 10, Gdx.graphics.getHeight() - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
 
     }
 
