@@ -11,8 +11,8 @@ import progark.mygdx.game.view.CreateGameView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class main extends ApplicationAdapter {
-    public static final float WIDTH = 480;
-    public static final float HEIGHT = 800;
+    public static float WIDTH;
+    public static float HEIGHT;
     private SpriteBatch batch;
     //private Texture image;
     private FirebaseInterface _FBIC;
@@ -24,6 +24,8 @@ public class main extends ApplicationAdapter {
 
     @Override
     public void create() {
+        WIDTH = Gdx.graphics.getWidth();
+        HEIGHT = Gdx.graphics.getHeight();
         batch = new SpriteBatch();
         //image = new Texture("libgdx.png");
         _FBIC.SomeFunction();
