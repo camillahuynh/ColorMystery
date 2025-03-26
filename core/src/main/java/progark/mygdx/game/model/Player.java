@@ -3,7 +3,6 @@ package progark.mygdx.game.model;
 import java.util.Objects;
 
 public class Player {
-    private Settings settings;
     private String name;
     private int score;
     private boolean isFinished;
