@@ -3,6 +3,7 @@ package progark.mygdx.game;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -26,7 +27,7 @@ public class main extends ApplicationAdapter {
         batch = new SpriteBatch();
         //image = new Texture("libgdx.png");
         _FBIC.SomeFunction();
-        createGameView = new CreateGameView();
+        createGameView = new CreateGameView(new OrthographicCamera());
     }
 
     @Override

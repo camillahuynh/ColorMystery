@@ -1,21 +1,21 @@
 package progark.mygdx.game.controller;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.view.CreateGameView;
 
-class CreateGameController{
-
+public class CreateGameController{
     private CreateGameState state;
     private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
     public CreateGameController(CreateGameState state, FirebaseInterface _FBIC) {
         this.state = state;
-        this.createGameView = new CreateGameView();
         this._FBIC = _FBIC;
+        this.createGameView = new CreateGameView(state.getCamera());
     }
 
     public void handleInput() {
@@ -24,5 +24,27 @@ class CreateGameController{
             createGameView.getCamera().unproject(touchPos);
         }
     }
+
+    public void dispose() {
+        createGameView.dispose();
+    }
+
+    public void update(float dt) {
+        handleInput();
+
+    }
+    public void render(SpriteBatch sb) {
+        createGameView.render(sb);
+    }
+
+    public void enter() {
+
+    }
+
+    public void exit() {
+        dispose();
+    }
+
+
 }
 

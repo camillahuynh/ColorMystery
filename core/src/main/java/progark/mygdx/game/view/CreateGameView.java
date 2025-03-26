@@ -7,6 +7,9 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.FillViewport;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
@@ -46,9 +49,12 @@ public class CreateGameView {
     private float backBtnX, backBtnY, backBtnWidth, backBtnHeight;
     private float settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight;
 
-    public CreateGameView() {
-        camera = new OrthographicCamera();
-        stage = new Stage(new ScreenViewport(camera));
+    public CreateGameView(OrthographicCamera camera) {
+        this.camera = camera;
+        //camera = new OrthographicCamera();
+        //stage = new Stage(new ScreenViewport(camera));
+        stage = new Stage(new FitViewport(main.WIDTH, main.HEIGHT, camera));
+        //stage = new Stage(new FillViewport(main.WIDTH, main.HEIGHT, camera));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
 
@@ -211,6 +217,11 @@ public class CreateGameView {
     public OrthographicCamera getCamera() {
         return camera;
     }
+
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
+    }
+
 
     // Add getters for button bounds so the controller can use them
     public Rectangle getCreateBtnBound() { return createBtnBound; }
