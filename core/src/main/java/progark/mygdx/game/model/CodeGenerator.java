@@ -46,7 +46,7 @@ public class CodeGenerator {
 
         PegCombination pegCombination = new PegCombination(numPegs);
         for (int i = 0; i < numPegs; i++) {
-            pegCombination.setCodePeg(new CodePeg(secretCodeColors.get(i)), i);
+            pegCombination.setPegPosition(new CodePeg(secretCodeColors.get(i)), i);
         }
         return pegCombination;
     }
