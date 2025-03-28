@@ -76,7 +76,7 @@ public class CreateGameView {
 
         TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
         textFieldStyle.font = font;
-        textFieldStyle.messageFontColor = Color.WHITE;
+        textFieldStyle.messageFontColor = Color.PINK;
         textFieldStyle.fontColor = Color.PINK;
 
         nicknameField = new TextField("", textFieldStyle);
@@ -225,6 +225,7 @@ public class CreateGameView {
 
     // Add getters for button bounds so the controller can use them
     public Rectangle getBackBtnBound() { return backBtn; }
+    public Rectangle getSettingsBtn() { return settingsBtn; }
     public Rectangle getCreateBtnBound() { return createBtnBound; }
     public Rectangle getEasyBtnBound() { return easyBtnBound; }
 

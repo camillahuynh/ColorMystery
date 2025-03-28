@@ -6,6 +6,8 @@ import com.badlogic.gdx.math.Vector3;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
+import progark.mygdx.game.states.SettingsState;
+import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.CreateGameView;
 
 public class CreateGameController {
@@ -27,14 +29,15 @@ public class CreateGameController {
             state.getCamera().unproject(touchPos);
 
             if (createGameView.getBackBtnBound().contains(touchPos.x, touchPos.y)) {
-                Gdx.app.log("DEBUG", "Back knapp trykket på");
-                System.out.println("KNAPP");
+                state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC ));
+            }
+            if (createGameView.getSettingsBtn().contains(touchPos.x, touchPos.y)) {
+                state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
             }
         }
     }
 
     public void update(float dt) {
-
         handleInput();
     }
 

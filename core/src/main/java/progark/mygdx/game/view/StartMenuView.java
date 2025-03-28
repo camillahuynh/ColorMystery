@@ -19,15 +19,15 @@ public class StartMenuView {
     private Texture tutorialButtonTexture;
     private Texture settingsButtonTexture;
     private OrthographicCamera camera;
-
     private Rectangle settingsButtonBounds;
     private Rectangle joinGameButtonBounds;
     private Rectangle newGameButtonBounds;
     private Rectangle tutorialButtonBounds;
     private Stage stage;
 
-    public StartMenuView() {
-        camera = new OrthographicCamera();
+    public StartMenuView(OrthographicCamera camera) {
+        //camera = new OrthographicCamera();
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
@@ -104,6 +104,7 @@ public class StartMenuView {
         newGameButtonTexture.dispose();
         tutorialButtonTexture.dispose();
         settingsButtonTexture.dispose();
+        stage.dispose();
     }
 
     public Stage getStage(){

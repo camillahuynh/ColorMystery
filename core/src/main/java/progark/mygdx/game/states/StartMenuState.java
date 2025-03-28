@@ -1,5 +1,6 @@
 package progark.mygdx.game.states;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.FirebaseInterface;
@@ -12,6 +13,7 @@ public class StartMenuState extends BaseState {
     public StartMenuState(StateManager stateManager, FirebaseInterface _FBIC) {
         super(stateManager);
         this._FBIC = _FBIC;
+        Gdx.app.log("DEBUG", "StartMenuState created!");
         this.controller = new StartMenuController(this, _FBIC);
 
     }
@@ -28,12 +30,14 @@ public class StartMenuState extends BaseState {
 
     @Override
     public void update(float dt) {
+        controller.update(dt);
+        camera.update();
 
     }
 
     @Override
     public void render(SpriteBatch sb) {
-
+        controller.render(sb);
     }
 
     @Override
@@ -43,6 +47,11 @@ public class StartMenuState extends BaseState {
 
     @Override
     public void dispose() {
-
+        controller.dispose();
     }
+
+    public StateManager getStateManager() {
+        return stateManager;
+    }
+
 }
