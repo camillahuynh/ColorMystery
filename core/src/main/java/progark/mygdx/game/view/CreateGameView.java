@@ -7,9 +7,6 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
-import com.badlogic.gdx.utils.viewport.FillViewport;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
@@ -52,9 +49,8 @@ public class CreateGameView {
     public CreateGameView(OrthographicCamera camera) {
         this.camera = camera;
         //camera = new OrthographicCamera();
-        //stage = new Stage(new ScreenViewport(camera));
-        stage = new Stage(new FitViewport(main.WIDTH, main.HEIGHT, camera));
-        //stage = new Stage(new FillViewport(main.WIDTH, main.HEIGHT, camera));
+        stage = new Stage(new ScreenViewport(camera));
+        //stage = new Stage(new FitViewport(main.WIDTH, main.HEIGHT, camera));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
 
@@ -75,15 +71,13 @@ public class CreateGameView {
         modeTexture = new Texture("gui/Texts/ModeText.png");
         levelTexture = new Texture("gui/Texts/LevelText.png");
 
-        // Load the BitmapFont
         BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        font.getData().setScale(1.5f);
 
-        // Initialize TextFieldStyle with the font
         TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
         textFieldStyle.font = font;
+        textFieldStyle.messageFontColor = Color.WHITE;
         textFieldStyle.fontColor = Color.PINK;
-        //textFieldStyle.background = null; // No background, so only the texture shows
-        //textFieldStyle.cursor = null;     // Optional: hide the cursor graphic
 
         nicknameField = new TextField("", textFieldStyle);
         nicknameField.setMessageText("Enter nickname");
@@ -95,38 +89,40 @@ public class CreateGameView {
         titleWidth = main.WIDTH;
         titleHeight = titleTexture.getHeight() * (titleWidth / titleTexture.getWidth()) - 20;
         titleX = 0;
-        titleY = main.HEIGHT - titleHeight - 45;
+        titleY = main.HEIGHT - titleHeight - 150;
 
+        // Nickname
         nicknameWidth = main.WIDTH * 0.3f;
         nicknameHeight = nicknameTexture.getHeight() * (nicknameWidth / nicknameTexture.getWidth());
         nicknameX = (main.WIDTH - nicknameWidth) / 2;
-        nicknameY = main.HEIGHT - titleHeight - 110;
+        nicknameY = main.HEIGHT - titleHeight - 250;
 
-        plainBtnWidth = main.WIDTH * 0.6f;
-        plainBtnHeight = plainBtnTexture.getHeight() * (plainBtnWidth / plainBtnTexture.getWidth());
+        plainBtnWidth = main.WIDTH * 0.7f;
+        plainBtnHeight = plainBtnTexture.getHeight() * (plainBtnWidth / plainBtnTexture.getWidth()) + 10;
         plainBtnX = (main.WIDTH - plainBtnWidth) / 2;
         plainBtnY = nicknameY - plainBtnHeight - 10;
 
         nicknameField.setPosition(plainBtnX, plainBtnY);
         nicknameField.setSize(plainBtnWidth, plainBtnHeight);
         stage.addActor(nicknameField);
-        //nickname = "";
 
+        // Mode
         modeTextWidth = main.WIDTH * 0.18f;
         modeTextHeight = modeTexture.getHeight() * (modeTextWidth / modeTexture.getWidth());
         modeTextX = (main.WIDTH - modeTextWidth) / 2;
-        modeTextY = plainBtnY - modeTextHeight - 40;
+        modeTextY = plainBtnY - modeTextHeight - 70;
 
+        // Button dimensions
         buttonWidth = main.WIDTH * 0.31f;
-        buttonHeight = timeModeTexture.getHeight() * (buttonWidth / timeModeTexture.getWidth());
-        buttonSpacing = 10f;
+        buttonHeight = timeModeTexture.getHeight() * (buttonWidth / timeModeTexture.getWidth()) + 25;
+        buttonSpacing = 25f;
         startXMode = (main.WIDTH - (2 * buttonWidth + buttonSpacing)) / 2;
         modeY = modeTextY - buttonHeight - 10;
 
         levelTextWidth = main.WIDTH * 0.2f;
         levelTextHeight = levelTexture.getHeight() * (levelTextWidth / levelTexture.getWidth());
         levelTextX = (main.WIDTH - levelTextWidth) / 2;
-        levelTextY = modeY - levelTextHeight - 40;
+        levelTextY = modeY - levelTextHeight - 70;
 
         difficultyY = levelTextY - buttonHeight - 10;
         startXDiff = (main.WIDTH - (3 * buttonWidth + 2 * buttonSpacing)) / 2;
@@ -134,14 +130,14 @@ public class CreateGameView {
         mediumBtnX = startXDiff + buttonWidth + buttonSpacing;
         hardBtnX = startXDiff + 2 * (buttonWidth + buttonSpacing);
 
-        playerY = difficultyY - buttonHeight - 60;
+        playerY = difficultyY - buttonHeight - 120;
         singleBtnX = startXMode;
         multiBtnX = startXMode + buttonWidth + buttonSpacing;
 
-        createBtnWidth = main.WIDTH * 0.45f;
-        createBtnHeight = createBtnTexture.getHeight() * (createBtnWidth / createBtnTexture.getWidth());
+        createBtnWidth = main.WIDTH * 0.50f;
+        createBtnHeight = createBtnTexture.getHeight() * (createBtnWidth / createBtnTexture.getWidth()) + 20;
         createBtnX = (main.WIDTH - createBtnWidth) / 2;
-        createBtnY = playerY - createBtnHeight - 50;
+        createBtnY = playerY - createBtnHeight - 140;
 
         backBtnWidth = main.WIDTH * 0.18f;
         backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
