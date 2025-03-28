@@ -1,4 +1,81 @@
 package progark.mygdx.game.view;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.math.Rectangle;
+import progark.mygdx.game.main;
+
 public class SettingsView {
+    private OrthographicCamera camera;
+
+    private Texture backgroundTexture;
+    private Texture crossButtonTexture;
+    private Texture settingsTitleTexture;
+    private Texture colorBlindTextTexture;
+    private Texture musicTextTexture;
+    private Texture toggleBtnOffTexture;
+    private Texture toggleBtnOnTexture;
+
+    private Rectangle crossButtonBounds;
+    private Rectangle toggleMusicBounds;
+    private Rectangle toggleColorBlindBounds;
+
+    public SettingsView() {
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+
+        backgroundTexture = new Texture("gui/Backgrounds/PlainBackground.png");
+        crossButtonTexture = new Texture("gui/Buttons/CrossButton.png");
+        settingsTitleTexture = new Texture("gui/Titles/SettingsTitle.png");
+        colorBlindTextTexture = new Texture("gui/Texts/ColorBlindText.png");
+        musicTextTexture = new Texture("gui/Texts/MusicText.png");
+        toggleBtnOffTexture = new Texture("gui/Buttons/ToggleBtnOff.png");
+        toggleBtnOnTexture = new Texture("gui/Buttons/ToggleBtnOn.png");
+
+        crossButtonBounds = new Rectangle(main.WIDTH - 50, main.HEIGHT - 40, 25, 22);
+        toggleColorBlindBounds = new Rectangle(main.WIDTH/2-30, 400, main.WIDTH / 6f, main.HEIGHT / 24f);
+        toggleMusicBounds = new Rectangle(main.WIDTH/2-30, 200, main.WIDTH / 6f, main.HEIGHT / 24f);
+    }
+
+    public void render(SpriteBatch batch) {
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        camera.update();
+        batch.setProjectionMatrix(camera.combined);
+
+        batch.begin();
+        batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
+        batch.draw(crossButtonTexture, crossButtonBounds.x, crossButtonBounds.y, crossButtonBounds.width, crossButtonBounds.height);
+        batch.draw(settingsTitleTexture, 10, main.HEIGHT - 200, main.WIDTH - 10, main.HEIGHT / 8);
+        batch.draw(colorBlindTextTexture, 60, 450, 350, main.HEIGHT / 17);
+        batch.draw(musicTextTexture, 180, 250, 130, main.HEIGHT / 18);
+        batch.draw(toggleBtnOffTexture, toggleColorBlindBounds.x, toggleColorBlindBounds.y, toggleColorBlindBounds.width, toggleColorBlindBounds.height);
+        batch.draw(toggleBtnOnTexture, toggleMusicBounds.x, toggleMusicBounds.y, toggleMusicBounds.width, toggleMusicBounds.height);
+        batch.end();
+    }
+
+    public Rectangle getCrossButtonBounds() {
+        return crossButtonBounds;
+    }
+
+    public Rectangle getToggleMusicBounds() {
+        return toggleMusicBounds;
+    }
+
+    public Rectangle getToggleColorBlindBounds() {
+        return toggleColorBlindBounds;
+    }
+
+    public void dispose() {
+        backgroundTexture.dispose();
+        crossButtonTexture.dispose();
+        settingsTitleTexture.dispose();
+        colorBlindTextTexture.dispose();
+        musicTextTexture.dispose();
+        toggleBtnOffTexture.dispose();
+        toggleBtnOnTexture.dispose();
+    }
 }
