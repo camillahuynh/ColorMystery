@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class SettingsView {
@@ -22,10 +24,14 @@ public class SettingsView {
     private Rectangle crossButtonBounds;
     private Rectangle toggleMusicBounds;
     private Rectangle toggleColorBlindBounds;
+    private Stage stage;
 
     public SettingsView() {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+        stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Gdx.input.setInputProcessor(stage);
 
         backgroundTexture = new Texture("gui/Backgrounds/PlainBackground.png");
         crossButtonTexture = new Texture("gui/Buttons/CrossButton.png");
@@ -77,5 +83,12 @@ public class SettingsView {
         musicTextTexture.dispose();
         toggleBtnOffTexture.dispose();
         toggleBtnOnTexture.dispose();
+    }
+    public Stage getStage(){
+        return this.stage;
+    }
+
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
     }
 }
