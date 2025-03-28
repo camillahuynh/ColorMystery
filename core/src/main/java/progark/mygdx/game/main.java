@@ -7,14 +7,15 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.manager.MusicManager;
+import progark.mygdx.game.view.LocalLeaderBoardView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class main extends ApplicationAdapter {
-    public static final float WIDTH = 480;
-    public static final float HEIGHT = 800;
+    public static float WIDTH;
+    public static float HEIGHT;
     private SpriteBatch batch;
-    private Texture image;
     private FirebaseInterface _FBIC;
+    private LocalLeaderBoardView localLeaderBoardView;
 
     public main(FirebaseInterface FBIC) {
         _FBIC = FBIC;
@@ -22,23 +23,29 @@ public class main extends ApplicationAdapter {
 
     @Override
     public void create() {
+        WIDTH = Gdx.graphics.getWidth();
+        HEIGHT = Gdx.graphics.getHeight();
         batch = new SpriteBatch();
         MusicManager.getInstance().playMusic();
-        image = new Texture("libgdx.png");
+        localLeaderBoardView = new LocalLeaderBoardView();
         _FBIC.SomeFunction();
+        Gdx.input.setInputProcessor(localLeaderBoardView.getStage());
     }
 
     @Override
     public void render() {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        batch.begin();
-        batch.draw(image, 140, 210);
-        batch.end();
+        localLeaderBoardView.render(batch);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        localLeaderBoardView.resize(width, height);
     }
 
     @Override
     public void dispose() {
         batch.dispose();
-        image.dispose();
+        localLeaderBoardView.dispose();
     }
 }
