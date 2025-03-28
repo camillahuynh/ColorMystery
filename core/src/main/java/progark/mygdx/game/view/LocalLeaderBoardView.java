@@ -34,7 +34,7 @@ public class LocalLeaderBoardView {
         exitButton = new Texture("gui/Buttons/ExitButton.png");
         leaderboardTitle = new Texture("gui/Titles/LeaderboardTitle.png");
 
-        playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         playerFont.getData();
 
         exitButtonBounds = new Rectangle(100, 80, main.WIDTH / 2, 50);
