@@ -7,6 +7,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,11 +25,15 @@ public class LocalLeaderBoardView {
     private BitmapFont playerFont;
     private Map<String, Integer> playerScoresMap;
     private Rectangle exitButtonBounds;
+    private Stage stage;
 
 
     public LocalLeaderBoardView() {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+        stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Gdx.input.setInputProcessor(stage);
 
         background = new Texture("gui/Backgrounds/Background1.png");
         leaderboardFrame = new Texture("gui/Backgrounds/LeaderboardFrame.png");
@@ -74,6 +80,8 @@ public class LocalLeaderBoardView {
             }
         }
         batch.end();
+        stage.act(Gdx.graphics.getDeltaTime());
+        stage.draw();
     }
 
     public void setMap(Map<String, Integer> playerScores) {
@@ -89,5 +97,14 @@ public class LocalLeaderBoardView {
         leaderboardTitle.dispose();
         leaderboardFrame.dispose();
         exitButton.dispose();
+        stage.dispose();
+    }
+
+    public Stage getStage(){
+        return this.stage;
+    }
+
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
     }
 }
