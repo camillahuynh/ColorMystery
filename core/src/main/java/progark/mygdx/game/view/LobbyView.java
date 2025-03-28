@@ -3,11 +3,12 @@ package progark.mygdx.game.view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class LobbyView {
@@ -19,13 +20,22 @@ public class LobbyView {
     private Texture startGameButtonTexture;
     private Texture exitButtonTexture;
     private Texture settingsButtonTexture;
+    private Texture backButtonTexture;
+
+    private Rectangle startGameButtonBounds;
+    private Rectangle exitButtonBounds;
+    private Rectangle settingsButtonBounds;
+    private Rectangle backButtonBounds;
+
     private OrthographicCamera camera;
-    private String gamepin = "1234";
-    private String[] players = {"Sindy", "Camilla", "Thea", "Anna", "Nathania", "Johanne"};
+    private String gamepin = "1234"; // Placeholder
+    private String[] players = {"Sindy", "Camilla", "Thea", "Anna", "Nathania", "Johanne"}; // Placeholder
 
     private BitmapFont font;
+    private Stage stage;
 
     public LobbyView() {
+        // Load the textures (images)
         backgroundTexture = new Texture("gui/Backgrounds/Background2.png");
         lobbyTitleTexture = new Texture("gui/Titles/LobbyTitle.png");
         pinTextTexture = new Texture("gui/Texts/PinText.png");
@@ -33,11 +43,18 @@ public class LobbyView {
         startGameButtonTexture = new Texture("gui/Buttons/StartGameButton.png");
         exitButtonTexture = new Texture("gui/Buttons/ExitButton.png");
         settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
+        backButtonTexture = new Texture("gui/Buttons/BackButton.png");
 
+        // Setting up camera
         camera = new OrthographicCamera();
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+        stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Gdx.input.setInputProcessor(stage);
 
-        font = new BitmapFont();
+        // Define selfmade font
+        font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        font.getData();
     }
 
     public void render(SpriteBatch batch) {
@@ -49,52 +66,82 @@ public class LobbyView {
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
 
+        // Size and placing of title
         float titleWidth = main.WIDTH;
-        float titleHeight = lobbyTitleTexture.getHeight() * (titleWidth / lobbyTitleTexture.getWidth());
+        float titleHeight = lobbyTitleTexture.getHeight() * (titleWidth / lobbyTitleTexture.getWidth()) - 20;
         float titleX = 0;
-        float titleY = main.HEIGHT - titleHeight - 50;
+        float titleY = main.HEIGHT - titleHeight - 45;
         batch.draw(lobbyTitleTexture, titleX, titleY, titleWidth, titleHeight);
 
+        // Size and placing of backbutton
+        float backButtonWidth = main.WIDTH * 0.18f;
+        float backBtnHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth());
+        batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
+
+        // Size and placing of settingsbutton
+        float settingsButtonWidth = main.WIDTH * 0.09f;
+        float settingsBtnHeight = settingsButtonTexture.getHeight() * (settingsButtonWidth / settingsButtonTexture.getWidth()) -10;
+        batch.draw(settingsButtonTexture, main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
+
+        // Size of other buttons
         float buttonWidth = main.WIDTH / 2;
         float buttonHeight = startGameButtonTexture.getHeight() * (buttonWidth / startGameButtonTexture.getWidth());
-        float buttonX = (main.WIDTH - buttonWidth) / 2;
+        float buttonX = (main.WIDTH - buttonWidth) / 2; // All placed in center of screen
 
-        float startButtonY = 100;
+        // Placing of startGameButton
+        float startButtonY = main.HEIGHT / 4;
         batch.draw(startGameButtonTexture, buttonX, startButtonY, buttonWidth, buttonHeight);
 
-        float exitButtonY = startButtonY - buttonHeight - 20;
+        // Placing of exitGameButton
+        float exitButtonY = startButtonY - buttonHeight - main.HEIGHT / 100;
         batch.draw(exitButtonTexture, buttonX, exitButtonY, buttonWidth, buttonHeight);
 
-        float settingsButtonWidth = settingsButtonTexture.getWidth() / 10;
-        float settingsButtonHeight = settingsButtonTexture.getHeight() / 12;
-        float settingsButtonX = main.WIDTH - settingsButtonWidth - 15;
-        float settingsButtonY = main.HEIGHT - settingsButtonHeight - 15;
-        batch.draw(settingsButtonTexture, settingsButtonX, settingsButtonY, settingsButtonWidth, settingsButtonHeight);
-
+        // Size and placing of "Pin"-text
         float textWidth = main.WIDTH / 2;
         float textHeight = pinTextTexture.getHeight() * (textWidth / pinTextTexture.getWidth());
         float textX = (main.WIDTH - textWidth) / 2;
-        float textY = (main.HEIGHT - textHeight) / 2 + 150;
+        float textY = (main.HEIGHT - titleHeight * 2);
         batch.draw(pinTextTexture, textX, textY, textWidth, textHeight);
 
-        // draw the pincode
-        font.getData().setScale(2f);
-        GlyphLayout layout = new GlyphLayout(font, gamepin);
-        float pinTextX = textX + (textWidth - layout.width) / 2;
-        float pinTextY = textY - 3;
+        // Placing of the actual pincode
+        font.getData().setScale(3.5f);
+        float pinTextX = main.WIDTH / 2;
+        float pinTextY = textY + textHeight;
         font.draw(batch, gamepin, pinTextX, pinTextY);
 
-        float playersTextY = textY - textHeight*2 - 20;
+        // Size and placing of "Players"-text
+        float playersTextY = textY - textHeight * 2;
         batch.draw(playersTextTexture, textX, playersTextY, textWidth, textHeight);
 
-        // draw the players
-        float playerY = playersTextY - 10;
+        // Placing of the names of players
+        float playerY = playersTextY - main.HEIGHT / 100;
         for (String player : players) {
             font.draw(batch, player, textX, playerY);
-            playerY -= 30;
+            playerY -= main.HEIGHT / 25;
         }
 
+        // Initialize button bounds
+        startGameButtonBounds = new Rectangle(buttonX, startButtonY, buttonWidth, buttonHeight);
+        exitButtonBounds = new Rectangle(buttonX, exitButtonY, buttonWidth, buttonHeight);
+        settingsButtonBounds = new Rectangle(main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
+        backButtonBounds = new Rectangle(15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
         batch.end();
+    }
+
+    public Rectangle getStartGameButtonBounds() {
+        return startGameButtonBounds;
+    }
+
+    public Rectangle getExitButtonBounds() {
+        return exitButtonBounds;
+    }
+
+    public Rectangle getBackButtonBounds() {
+        return backButtonBounds;
+    }
+
+    public Rectangle getSettingsButtonBounds() {
+        return settingsButtonBounds;
     }
 
     public void dispose() {
@@ -105,5 +152,13 @@ public class LobbyView {
         pinTextTexture.dispose();
         playersTextTexture.dispose();
         font.dispose();
+    }
+
+    public Stage getStage(){
+        return this.stage;
+    }
+
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
     }
 }
