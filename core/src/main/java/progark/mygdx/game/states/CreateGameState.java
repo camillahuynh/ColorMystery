@@ -1,5 +1,6 @@
 package progark.mygdx.game.states;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.FirebaseInterface;
@@ -9,7 +10,7 @@ import progark.mygdx.game.view.CreateGameView;
 
 public class CreateGameState extends BaseState {
     private CreateGameController controller;
-    private CreateGameView createGameView;
+    //private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
 
     public CreateGameState(StateManager stateManager, FirebaseInterface _FBIC) {
@@ -21,7 +22,7 @@ public class CreateGameState extends BaseState {
 
     @Override
     public void enter() {
-
+        System.out.println("Entered CreateGameState!");
     }
 
     @Override
@@ -37,7 +38,8 @@ public class CreateGameState extends BaseState {
 
     @Override
     public void render(SpriteBatch sb) {
-        createGameView.render(sb); // uses same view that controller uses
+        controller.update(Gdx.graphics.getDeltaTime());
+        controller.render(sb); // uses same view that controller uses
     }
 
     @Override
@@ -46,13 +48,11 @@ public class CreateGameState extends BaseState {
     }
 
     @Override
-    public void resize(int width, int height) {
-        super.resize(width, height);
-        createGameView.resize(width, height); // keep stage correctly scaled
-    }
-
-    @Override
     public void dispose() {
         controller.dispose(); // cleans up view too
+    }
+
+    public StateManager getStateManager() {
+    return stateManager;
     }
 }

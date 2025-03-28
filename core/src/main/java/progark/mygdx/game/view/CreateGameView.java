@@ -51,7 +51,7 @@ public class CreateGameView {
         //camera = new OrthographicCamera();
         stage = new Stage(new ScreenViewport(camera));
         //stage = new Stage(new FitViewport(main.WIDTH, main.HEIGHT, camera));
-        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        //stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
 
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
@@ -218,10 +218,14 @@ public class CreateGameView {
         stage.getViewport().update(width, height, true);
     }
 
+    public Stage getStage() {
+        return stage;
+    }
+
 
     // Add getters for button bounds so the controller can use them
-    public Rectangle getCreateBtnBound() { return createBtnBound; }
     public Rectangle getBackBtnBound() { return backBtn; }
+    public Rectangle getCreateBtnBound() { return createBtnBound; }
     public Rectangle getEasyBtnBound() { return easyBtnBound; }
-    // Add more as needed...
+
 }

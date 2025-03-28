@@ -8,43 +8,48 @@ import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.view.CreateGameView;
 
-public class CreateGameController{
+public class CreateGameController {
     private CreateGameState state;
     private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
+
     public CreateGameController(CreateGameState state, FirebaseInterface _FBIC) {
         this.state = state;
         this._FBIC = _FBIC;
         this.createGameView = new CreateGameView(state.getCamera());
+        Gdx.input.setInputProcessor(createGameView.getStage());
     }
+
 
     public void handleInput() {
         if (Gdx.input.justTouched()) {
             Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
-            createGameView.getCamera().unproject(touchPos);
+            state.getCamera().unproject(touchPos);
+
+            if (createGameView.getBackBtnBound().contains(touchPos.x, touchPos.y)) {
+                Gdx.app.log("DEBUG", "Back knapp trykket på");
+                System.out.println("KNAPP");
+            }
         }
+    }
+
+    public void update(float dt) {
+
+        handleInput();
+    }
+
+    public void render(SpriteBatch sb) {
+        createGameView.render(sb);
+    }
+
+    public void enter() {
     }
 
     public void dispose() {
         createGameView.dispose();
     }
 
-    public void update(float dt) {
-        handleInput();
-
-    }
-    public void render(SpriteBatch sb) {
-        createGameView.render(sb);
-    }
-
-    public void enter() {
-
-    }
-
     public void exit() {
         dispose();
     }
-
-
 }
-
