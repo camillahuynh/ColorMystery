@@ -41,6 +41,13 @@ public class JoinGameController{
             if (joinGameView.getSettingsButtonBounds().contains(touchPos.x,touchPos.y)){
                 state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
             }
+            if (joinGameView.getJoinGameBounds().contains(touchPos.x, touchPos.y)){
+                if (joinGameView.isNicknameEntered() && joinGameView.isPinEntered()){
+                    state.getStateManager().setState(new LobbyState(state.getStateManager(),_FBIC));
+                }
+
+
+            }
 
 
         }

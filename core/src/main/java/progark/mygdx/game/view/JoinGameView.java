@@ -175,4 +175,11 @@ public class JoinGameView{
     public String getPin(){
         return this.pinField.getText();
     }
+
+    public boolean isNicknameEntered(){
+        return !nicknameField.getText().trim().isEmpty();
+    }
+    public boolean isPinEntered(){
+        return !pinField.getText().trim().isEmpty();
+    }
 }
