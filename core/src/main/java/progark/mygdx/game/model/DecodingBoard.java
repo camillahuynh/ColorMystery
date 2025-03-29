@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
 
+import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class DecodingBoard {
@@ -86,12 +87,33 @@ public class DecodingBoard {
 
     /**
      * @param codePegCombination
-     *                           add a guess (combination of code pegs) related to
-     *                           this game by this.player
+     * add a guess (combination of code pegs) related to this game by this.player
+     * update the decoding board whether it is solved or not
+     * update whether the player is finished with the game
      */
     public void addCodePegCombination(PegCombination codePegCombination) {
+        if (isSolved){
+            throw new IllegalStateException("The decoding board is solved and it is not possible to add new code pegs");
+        }
         codePegs.add(codePegCombination);
         addKeyPegCombination(getGame().getCodeEvaluator().evaluate(this));
+
+        if (!keyPegs.isEmpty()) {
+            PegCombination lastKeyPegCombination = keyPegs.get(keyPegs.size() - 1);
+
+            boolean solved = true;
+            for (PegInterface peg : lastKeyPegCombination.getCombination().values()) {
+                if (peg == null || peg.getColor() == null) {
+                    continue;
+                }
+                if (!peg.getColor().getColorName().equals("black")) {
+                    solved = false;
+                }
+            }
+
+            this.isSolved = solved;
+            this.player.setFinished(solved);
+        }
     }
 
     /**

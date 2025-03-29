@@ -33,10 +33,16 @@ public class Color {
         return COLORS.computeIfAbsent(colorName, Color::new);
     }
 
+    /**
+     * @return the name of this color
+     */
     public String getColorName() {
         return this.colorName;
     }
 
+    /**
+     * @return the figure of this color
+     */
     public String getFigure() {
         return this.figure;
     }
