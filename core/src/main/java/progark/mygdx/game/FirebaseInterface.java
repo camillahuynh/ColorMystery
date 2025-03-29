@@ -1,6 +1,7 @@
 package progark.mygdx.game;
 
 public interface FirebaseInterface {
+    public void createGame(String nickname, String mode, String level, String player);
     public void SomeFunction();
 
     public void FirstFireBaseTest();

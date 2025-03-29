@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.graphics.Color;
 
 
+import org.w3c.dom.css.Rect;
 
 import progark.mygdx.game.main;
 
@@ -21,6 +22,10 @@ public class CreateGameView {
     private Stage stage;
     private TextField nicknameField;
     private String nickname;
+    private String selectedMode;
+    private String selectedLevel;
+    private String selectedPlayer;
+
 
     // Textures
     private Texture backgroundTexture, backBtnTexture, settingsBtnTexture, titleTexture, nicknameTexture;
@@ -226,7 +231,26 @@ public class CreateGameView {
     // Add getters for button bounds so the controller can use them
     public Rectangle getBackBtnBound() { return backBtn; }
     public Rectangle getSettingsBtn() { return settingsBtn; }
-    public Rectangle getCreateBtnBound() { return createBtnBound; }
+    public String getNickname() { return nicknameField.getText(); }
+    public Rectangle getTimeBtnBound() { return timeBtnBound; }
+    public Rectangle getClassicBtnBound() { return classicBtnBound; }
     public Rectangle getEasyBtnBound() { return easyBtnBound; }
+    public Rectangle getMediumBtnBound() { return mediumBtnBound; }
+    public Rectangle getHardBtnBound() { return hardBtnBound; }
+    public Rectangle getSingleBtnBound() { return singleBtnBound; }
+    public Rectangle getMultiBtnBound() { return multiBtnBound; }
+    public Rectangle getCreateBtnBound() { return createBtnBound; }
+
+    public void setSelectedMode(String mode) {
+        this.selectedMode = mode;
+    }
+    public void setSelectedLevel(String level) {
+        this.selectedLevel = level;
+    }
+
+    public void setSelectedPlayer(String player) {
+        this.selectedPlayer = player;
+    }
+
 
 }

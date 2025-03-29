@@ -34,6 +34,27 @@ public class CreateGameController {
             if (createGameView.getSettingsBtn().contains(touchPos.x, touchPos.y)) {
                 state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
             }
+            if (createGameView.getTimeBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedMode("time");
+            }
+            if (createGameView.getClassicBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedLevel("classic");
+            }
+            if (createGameView.getEasyBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedLevel("easy");
+            }
+            if (createGameView.getMediumBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedLevel("medium");
+            }
+            if (createGameView.getHardBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedLevel("hard");
+            }
+            if (createGameView.getSingleBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedPlayer("single");
+            }
+            if (createGameView.getMultiBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setSelectedPlayer("multi");
+            }
         }
     }
 
