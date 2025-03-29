@@ -3,10 +3,12 @@ package progark.mygdx.game.controller;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.JoinGameState;
+import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.StartMenuView;
@@ -32,13 +34,25 @@ public class StartMenuController{
             state.getCamera().unproject(touchPos);
 
             if (startMenuView.getNewGameButtonBounds().contains(touchPos.x, touchPos.y)) {
-                Gdx.app.log("DEBUG", "Back knapp trykket på");
-                System.out.println("KNAPP");
-                state.getStateManager().setState(new CreateGameState(state.getStateManager(), _FBIC));
+                startMenuView.setNewGamePressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        startMenuView.setNewGamePressed(false);
+                        state.getStateManager().setState(new CreateGameState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
             }
 
             if (startMenuView.getJoinGameButtonBounds().contains(touchPos.x,touchPos.y)){
-                state.getStateManager().setState(new JoinGameState(state.getStateManager(), _FBIC));
+                startMenuView.setJoinGamePressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        startMenuView.setJoinGamePressed(false);
+                        state.getStateManager().setState(new JoinGameState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
             }
 
         }

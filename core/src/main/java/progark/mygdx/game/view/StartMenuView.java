@@ -24,6 +24,9 @@ public class StartMenuView {
     private Rectangle newGameButtonBounds;
     private Rectangle tutorialButtonBounds;
     private Stage stage;
+    private boolean isNewGamePressed = false;
+    private boolean isJoinGamePressed = false;
+    private boolean isTutorialBtnPressed = false;
 
     public StartMenuView(OrthographicCamera camera) {
         //camera = new OrthographicCamera();
@@ -73,10 +76,28 @@ public class StartMenuView {
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
 
-        // Draw the buttons
+
+        if (isJoinGamePressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {
+            batch.setColor(1, 1, 1, 1);
+        }
         batch.draw(buttonTexture, joinGameButtonBounds.x, joinGameButtonBounds.y, joinGameButtonBounds.width, joinGameButtonBounds.height);
+
+        if (isNewGamePressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {
+            batch.setColor(1, 1, 1, 1);
+        }
         batch.draw(newGameButtonTexture, newGameButtonBounds.x, newGameButtonBounds.y, newGameButtonBounds.width, newGameButtonBounds.height);
+
+        if (isTutorialBtnPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {
+            batch.setColor(1, 1, 1, 1);
+        }
         batch.draw(tutorialButtonTexture, tutorialButtonBounds.x, tutorialButtonBounds.y, tutorialButtonBounds.width, tutorialButtonBounds.height);
+        batch.setColor(1, 1, 1, 1);
         batch.draw(settingsButtonTexture, settingsButtonBounds.x, settingsButtonBounds.y, settingsButtonBounds.width, settingsButtonBounds.height);
 
         batch.end();
@@ -113,5 +134,12 @@ public class StartMenuView {
 
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
+    }
+
+    public void setNewGamePressed(boolean pressed){
+        this.isNewGamePressed = pressed;
+    }
+    public void setJoinGamePressed(boolean pressed){
+        this.isJoinGamePressed = pressed;
     }
 }
