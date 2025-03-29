@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
@@ -28,10 +29,14 @@ public class LobbyController {
 
             if (lobbyView.getBackButtonBounds().contains(touchPos.x, touchPos.y)) {
                 state.getStateManager().returnToPreviousState();
-
             }
+
             if (lobbyView.getSettingsButtonBounds().contains(touchPos.x, touchPos.y)) {
                 state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+            }
+
+            if (lobbyView.getExitButtonBounds().contains(touchPos.x, touchPos.y)) {
+                state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
             }
         }
     }
