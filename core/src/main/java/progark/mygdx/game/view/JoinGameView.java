@@ -29,6 +29,7 @@ public class JoinGameView{
 
     private float nicknameWidth, nicknameHeight, nicknameX, nicknameY, plainButtonWidth, plainButtonHeight, nicknameButtonX, nicknameButtonY;
     private float pinWidth, pinHeight, pinX, pinY, pinButtonY, joinButtonWidth, joinButtonHeight, joinButtonX, joinButtonY;
+    private boolean isJoinBtnPressed = false;
 
 
     public JoinGameView(OrthographicCamera camera){
@@ -138,7 +139,13 @@ public class JoinGameView{
         batch.draw(plainButtonTexture, nicknameButtonX, nicknameButtonY, plainButtonWidth, plainButtonHeight);
         batch.draw(plainButtonTexture, nicknameButtonX, pinButtonY, plainButtonWidth, plainButtonHeight);
         batch.setColor(1, 1, 1, 1);
+        if (isJoinBtnPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
+        } else {
+            batch.setColor(1, 1, 1, 1); // Normal color
+        }
         batch.draw(joinButtonTexture, joinButtonX, joinButtonY, joinButtonWidth, joinButtonHeight);
+        batch.setColor(1, 1, 1, 1);
         batch.end();
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
@@ -182,4 +189,8 @@ public class JoinGameView{
     public boolean isPinEntered(){
         return !pinField.getText().trim().isEmpty();
     }
+    public void setJoinButtonPressed(boolean pressed) {
+        isJoinBtnPressed = pressed;
+    }
+
 }

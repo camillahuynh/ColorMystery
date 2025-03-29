@@ -3,6 +3,7 @@ package progark.mygdx.game.controller;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
@@ -43,7 +44,14 @@ public class JoinGameController{
             }
             if (joinGameView.getJoinGameBounds().contains(touchPos.x, touchPos.y)){
                 if (joinGameView.isNicknameEntered() && joinGameView.isPinEntered()){
-                    state.getStateManager().setState(new LobbyState(state.getStateManager(),_FBIC));
+                    joinGameView.setJoinButtonPressed(true);
+                    Timer.schedule(new Timer.Task() {
+                        @Override
+                        public void run() {
+                            joinGameView.setJoinButtonPressed(false);
+                            state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
+                        }
+                    }, 0.5f);
                 }
 
 
