@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
+
+import progark.mygdx.game.model.Mode.EasyMode;
 import progark.mygdx.game.model.Mode.Mode;
+import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class Game {
@@ -13,6 +17,7 @@ public class Game {
     private final PegCombination secretCode;
     private final CodeGenerator codeGenerator;
     private final CodeEvaluator codeEvaluator;
+    private final List<String> availableColors;
 
     public Game(Mode mode){
         this.decodingBoards = new ArrayList<>();
@@ -20,6 +25,7 @@ public class Game {
         this.codeGenerator = new CodeGenerator(this);
         this.secretCode = codeGenerator.generateCode();
         this.codeEvaluator = new CodeEvaluator(this);
+        this.availableColors = codeGenerator.selectGameColors(mode.getNumPegs());
     }
 
     /**
@@ -51,6 +57,27 @@ public class Game {
         return secretCode;
     }
 
+    public CodeEvaluator getCodeEvaluator(){
+        return this.codeEvaluator;
+    }
+
+    public List<String> getAvailableColors(){
+        return this.availableColors;
+    }
+
+    public List<Player> getPlayers() {
+        return decodingBoards.stream()
+            .map(DecodingBoard::getPlayer)
+            .collect(Collectors.toList());
+    }
+
+    public List<String> getPlayersName() {
+        return this.getPlayers().stream()
+            .map(Player::getName)
+            .collect(Collectors.toList());
+    }
+
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -59,16 +86,66 @@ public class Game {
         return Objects.equals(decodingBoards, game.decodingBoards) && Objects.equals(mode, game.mode);
     }
 
+    // You can simply remove this method if you're not using hash-based collections
     @Override
     public int hashCode() {
-        return Objects.hash(decodingBoards, mode);
+        return super.hashCode();  // Default behavior from Object class
     }
+
 
     @Override
     public String toString() {
         return "Game{" +
-            "decodingBoards=" + decodingBoards +
-            ", mode=" + mode +
+            "players=" + getPlayers() +
+            ", mode=" + mode.toString() +
+            ", available colors=" + availableColors.toString() +
             '}';
     }
+
+    public static void main(String[] args) {
+        // Step 1: Initialize the game with a mode
+        Mode easy = new EasyMode();  // Assuming EasyMode extends Mode
+        Game myGame = new Game(easy);
+        Player player = new Player();
+        player.setName("Nath");
+
+        // Step 2: Verify the secret code generation
+        PegCombination secretCode = myGame.getSecretCode();
+        System.out.println("Secret Code Generated: " + secretCode);
+
+        // Step 3: Add a decoding board and check if it's stored correctly
+        DecodingBoard board = new DecodingBoard(myGame, player);
+        myGame.addDecodingBoard(board);
+        System.out.println("Decoding Boards: " + myGame.getDecodingBoards());
+
+        // Step 4: Verify that the game mode is set
+        System.out.println("Game Mode: " + myGame.getMode());
+
+        // Step 5: Perform a sample evaluation (assuming CodeEvaluator exists)
+        PegCombination guess = new PegCombination(easy.getNumPegs());
+        CodePeg peg1 = new CodePeg("pink");
+        CodePeg peg2 = new CodePeg("yellow");
+        CodePeg peg3 = new CodePeg("blue");
+        CodePeg peg4 = new CodePeg("pink");
+
+
+        //Create a code peg combination that will be the guess
+        guess.setPegPosition(peg1, 0);
+        guess.setPegPosition(peg2, 1);
+        guess.setPegPosition(peg3, 2);
+        guess.setPegPosition(peg4, 3);
+
+        board.addCodePegCombination(guess);
+        System.out.println("PegCombination: " + guess);
+        //System.out.println("Board: " + board.getCodePegs());
+        System.out.println("KeyPegs: " + board.getKeyPegs());
+
+
+        // Step 6: Check game equality and toString method
+        Game anotherGame = new Game(easy);
+        System.out.println("Games are equal: " + myGame.equals(anotherGame));
+        System.out.println("Game Details: " + myGame);
+
+    }
+
 }

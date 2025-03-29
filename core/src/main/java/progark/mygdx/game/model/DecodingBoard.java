@@ -8,15 +8,15 @@ import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class DecodingBoard {
     private Game game;
-    private int playerId;
+    private Player player;
     private List<PegCombination> keyPegs;
     private List<PegCombination> codePegs;
     private boolean isSolved;
     private int score;
 
-    public DecodingBoard(Game game, int playerId) {
+    public DecodingBoard(Game game, Player player) {
         this.game = game;
-        this.playerId = playerId;
+        this.player = player;
         this.keyPegs = new ArrayList<>();
         this.codePegs = new ArrayList<>();
         this.isSolved = false;
@@ -32,7 +32,7 @@ public class DecodingBoard {
 
     /**
      * @param game
-     * sets the game which the decoding board is related to
+     *             sets the game which the decoding board is related to
      */
     public void setGame(Game game) {
         this.game = game;
@@ -41,20 +41,21 @@ public class DecodingBoard {
     /**
      * @return the playerId of the player of this decoding board
      */
-    public int getPlayerId() {
-        return playerId;
+    public Player getPlayer() {
+        return player;
     }
 
     /**
-     * @param playerId of the player
-     * sets the playerId of the player of the decoding board
+     * @param player of the player
+     *               sets the playerId of the player of the decoding board
      */
-    public void setPlayerId(int playerId) {
-        this.playerId = playerId;
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 
     /**
-     * @return a list of all of the feedback (key pegs) related to the guesses (code pegs)
+     * @return a list of all of the feedback (key pegs) related to the guesses (code
+     *         pegs)
      */
     public List<PegCombination> getKeyPegs() {
         return keyPegs;
@@ -62,7 +63,8 @@ public class DecodingBoard {
 
     /**
      * @param keyPegCombination
-     * add a combination of key pegs from guessEvaluator to the decoding board
+     *                          add a combination of key pegs from guessEvaluator to
+     *                          the decoding board
      */
     public void addKeyPegCombination(PegCombination keyPegCombination) {
         keyPegs.add(keyPegCombination);
@@ -75,12 +77,21 @@ public class DecodingBoard {
         return codePegs;
     }
 
+    public PegCombination getLastGuess(){
+        if (this.getCodePegs().isEmpty()) {
+            throw new IllegalStateException("PegCombination.getLastGuess: No guesses have been made yet.");
+        }
+        return this.getCodePegs().get(this.getCodePegs().size() - 1);
+    }
+
     /**
      * @param codePegCombination
-     * add a guess (code pegs) related to this game by this.player
+     *                           add a guess (combination of code pegs) related to
+     *                           this game by this.player
      */
     public void addCodePegCombination(PegCombination codePegCombination) {
         codePegs.add(codePegCombination);
+        addKeyPegCombination(getGame().getCodeEvaluator().evaluate(this));
     }
 
     /**
@@ -92,7 +103,7 @@ public class DecodingBoard {
 
     /**
      * @param solved
-     * update whether the decoding board is solved or not
+     *               update whether the decoding board is solved or not
      */
     public void setSolved(boolean solved) {
         isSolved = solved;
@@ -107,15 +118,10 @@ public class DecodingBoard {
 
     /**
      * @param score
-     * update the score of the decoding board
+     *              update the score of the decoding board
      */
     public void setScore(int score) {
         this.score = score;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(game, playerId, keyPegs, codePegs, isSolved, score);
     }
 
     @Override
@@ -128,7 +134,7 @@ public class DecodingBoard {
         }
         DecodingBoard other = (DecodingBoard) obj;
         return Objects.equals(game, other.game) &&
-            playerId == other.playerId &&
+            Objects.equals(player, other.player) && // Fix: Compare players properly
             Objects.equals(keyPegs, other.keyPegs) &&
             Objects.equals(codePegs, other.codePegs) &&
             isSolved == other.isSolved &&
@@ -136,10 +142,15 @@ public class DecodingBoard {
     }
 
     @Override
+    public int hashCode() {
+        return Objects.hash(game, player, keyPegs, codePegs, isSolved, score);
+    }
+
+    @Override
     public String toString() {
         return "DecodingBoard {" +
             "game=" + game +
-            ", playerId=" + playerId +
+            ", player=" + player +
             ", keyPegs=" + keyPegs +
             ", codePegs=" + codePegs +
             ", isSolved=" + isSolved +

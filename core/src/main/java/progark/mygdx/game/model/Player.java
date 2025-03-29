@@ -15,12 +15,6 @@ public class Player {
         this.isColorblind = false;
     }
 
-    public Player(String name, int score, boolean isFinished, boolean isColorblind ) {
-        this.name = name;
-        this.score = score;
-        this.isFinished = isFinished;
-        this.isColorblind = isColorblind;
-    }
 
     /**
      * @return the name of the player

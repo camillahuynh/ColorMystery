@@ -54,7 +54,7 @@ public class CodeGenerator {
     /**
      * @return list of colors as string possible to choose as code peg in the game
      */
-    private List<String> selectGameColors(int numColors) {
+    public List<String> selectGameColors(int numColors) {
         List<String> availableColors = new ArrayList<>(VALID_COLORS);
         Collections.shuffle(availableColors, rand);
         return availableColors.subList(0, numColors);

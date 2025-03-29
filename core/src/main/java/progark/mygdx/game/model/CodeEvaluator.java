@@ -1,7 +1,9 @@
 package progark.mygdx.game.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
@@ -13,65 +15,84 @@ public class CodeEvaluator {
     private final Game game;
     private final PegCombination secretCode;
 
-    public CodeEvaluator(Game game){
+    public CodeEvaluator(Game game) {
         this.game = Objects.requireNonNull(game, "Game cannot be null");
         this.secretCode = this.game.getSecretCode();
     }
 
-    public PegCombination evaluateCode(DecodingBoard decodingBoard){
+    public PegCombination evaluate(DecodingBoard decodingBoard) {
         if (!game.getDecodingBoards().contains(decodingBoard)) {
             throw new IllegalArgumentException("Decoding board " + decodingBoard + " is not a part of this game.");
         }
 
-        // Retrieve the secret key and the latest guess
-        List<PegInterface> secretPegs = secretCode.getPegCombination();
-
+        // Validation whether there are any guesses at all
         List<PegCombination> pastGuesses = decodingBoard.getCodePegs();
         if (pastGuesses.isEmpty()) {
             throw new IllegalStateException("No guesses found on the decoding board.");
         }
 
-        PegCombination guess = pastGuesses.get(pastGuesses.size() - 1); // Get the last guess
-        List<PegInterface> guessPegs = guess.getPegCombination();
+        // Initialization of secret code and guess
+        PegCombination secretCode = this.game.getSecretCode();
+        PegCombination guess = decodingBoard.getLastGuess();
 
-        // Initialize key peg response
+        // Initialiser key pegs
         PegCombination keyPegCombination = new PegCombination(game.getMode().getNumPegs());
-        List<PegInterface> keyPegs = new ArrayList<>();
 
-        // Track correct positions and remaining pegs
-        boolean[] correctPositions = new boolean[secretPegs.size()];
-        List<CodePeg> remainingSecretPegs = new ArrayList<>();
-        List<CodePeg> remainingGuessPegs = new ArrayList<>();
+        boolean[] correctColor = new boolean[game.getMode().getNumPegs()];
+        boolean[] correctColorAndPosition = new boolean[game.getMode().getNumPegs()];
 
-        // First pass: Check for correct color & position (black key peg)
-        for (int i = 0; i < secretPegs.size(); i++) {
-            if (guessPegs.get(i).equals(secretPegs.get(i))) {
-                keyPegs.add(new KeyPeg("black"));
-                correctPositions[i] = true;
+        // Check 1 : Check for correct color and correct positions
+        Map<Integer, String> restSecretCode = new HashMap<>();
+        Map<Integer, String> restGuess = new HashMap<>();
+        for (int i = 0; i < guess.getCombination().size(); i++) {
+            boolean correct = guess.getCombination().get(i).getColor().getColorName()
+                .equals(secretCode.getCombination().get(i).getColor().getColorName());
+            if (correct) {
+                correctColorAndPosition[i] = correct;
             } else {
-                remainingSecretPegs.add((CodePeg) secretPegs.get(i));
-                remainingGuessPegs.add((CodePeg) guessPegs.get(i));
+                restSecretCode.put(i, secretCode.getCombination().get(i).getColor().getColorName());
+                restGuess.put(i, guess.getCombination().get(i).getColor().getColorName());
             }
         }
 
-        // Second pass: Check for correct color but wrong position (white key peg)
-        for (CodePeg guessPeg : remainingGuessPegs) {
-            if (remainingSecretPegs.contains(guessPeg)) {
-                keyPegs.add(new KeyPeg("white"));
-                remainingSecretPegs.remove(guessPeg); // Prevent duplicate matches
+        // Check 2 : Check for correct color but wrong positions
+
+        List<Integer> toRemoveGuess = new ArrayList<>();
+        List<Integer> toRemoveSecret = new ArrayList<>();
+
+        for (Integer posRG : restGuess.keySet()) {
+            for (Integer posRSC : restSecretCode.keySet()) {
+                if (restGuess.get(posRG).equals(restSecretCode.get(posRSC))) {
+                    correctColor[posRG] = true;
+                    toRemoveGuess.add(posRG);
+                    toRemoveSecret.add(posRSC);
+                    break;
+                }
             }
         }
 
-        // Fill remaining positions with empty pegs (if needed)
-        while (keyPegs.size() < game.getMode().getNumPegs()) {
-            keyPegs.add(new KeyPeg("empty"));
+        for (Integer pos : toRemoveGuess) {
+            restGuess.remove(pos);
+        }
+        for (Integer pos : toRemoveSecret) {
+            restSecretCode.remove(pos);
         }
 
-        // Assign key pegs to keyPegCombination
-        for (int i = 0; i < keyPegs.size(); i++) {
-            keyPegCombination.setPegPosition((KeyPeg) keyPegs.get(i), i);
+        // Insert in a pegcombination
+        for (int i = 0; i < correctColor.length; i++) {
+            if (correctColor[i]) {
+                KeyPeg w = new KeyPeg("white");
+                keyPegCombination.setPegPosition(w, i);
+            } else if (correctColorAndPosition[i]) {
+                KeyPeg b = new KeyPeg("black");
+                keyPegCombination.setPegPosition(b, i);
+            } else {
+                keyPegCombination.setPegPosition(null, i);
+            }
+
         }
 
         return keyPegCombination;
     }
+
 }
