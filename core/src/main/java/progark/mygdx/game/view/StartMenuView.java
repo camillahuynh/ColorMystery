@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import progark.mygdx.game.main;
 
@@ -22,10 +24,14 @@ public class StartMenuView {
     private Rectangle joinGameButtonBounds;
     private Rectangle newGameButtonBounds;
     private Rectangle tutorialButtonBounds;
+    private Stage stage;
 
     public StartMenuView() {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+        stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Gdx.input.setInputProcessor(stage);
 
         // Load background and button images
         backgroundTexture = new Texture("gui/Backgrounds/HomePage.png");
@@ -98,5 +104,13 @@ public class StartMenuView {
         newGameButtonTexture.dispose();
         tutorialButtonTexture.dispose();
         settingsButtonTexture.dispose();
+    }
+
+    public Stage getStage(){
+        return this.stage;
+    }
+
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
     }
 }
