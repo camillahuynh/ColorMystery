@@ -12,6 +12,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class LobbyView {
+    //hei
 
     private Texture backgroundTexture;
     private Texture lobbyTitleTexture;
