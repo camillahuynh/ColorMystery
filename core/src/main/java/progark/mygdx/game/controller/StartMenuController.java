@@ -1,26 +1,47 @@
 package progark.mygdx.game.controller;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector3;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.states.CreateGameState;
+import progark.mygdx.game.states.JoinGameState;
 import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.StartMenuView;
 
 public class StartMenuController{
-    private StartMenuState state;
-    private StartMenuView startMenuView;
-    FirebaseInterface _FBIC;
     private boolean howToPlayIsClicked;
     private boolean goToGameIsClicked;
+    private StartMenuView startMenuView;
+    private StartMenuState state;
+    private FirebaseInterface _FBIC;
+
 
     public StartMenuController(StartMenuState state, FirebaseInterface _FBIC) {
         this.state = state;
-        this.startMenuView= new StartMenuView(state.getCamera());
         this._FBIC = _FBIC;
+        this.startMenuView = new StartMenuView(state.getCamera());
+        Gdx.input.setInputProcessor(startMenuView.getStage());
     }
 
     public void handleInput() {
+        if (Gdx.input.justTouched()) {
+            Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
+            state.getCamera().unproject(touchPos);
 
+            if (startMenuView.getNewGameButtonBounds().contains(touchPos.x, touchPos.y)) {
+                Gdx.app.log("DEBUG", "Back knapp trykket på");
+                System.out.println("KNAPP");
+                state.getStateManager().setState(new CreateGameState(state.getStateManager(), _FBIC));
+            }
+
+            if (startMenuView.getJoinGameButtonBounds().contains(touchPos.x,touchPos.y)){
+                state.getStateManager().setState(new JoinGameState(state.getStateManager(), _FBIC));
+            }
+
+        }
     }
 
     public void update(float dt) {
@@ -31,17 +52,15 @@ public class StartMenuController{
         startMenuView.render(sb);
     }
 
-    public void dispose() {
-        startMenuView.dispose();
+    public void enter() {
     }
 
-    public void enter() {
+    public void dispose() {
+        startMenuView.dispose();
     }
 
     public void exit() {
         dispose();
     }
-
-
 
 }
