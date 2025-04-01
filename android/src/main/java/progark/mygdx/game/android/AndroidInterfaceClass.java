@@ -19,7 +19,7 @@ public class AndroidInterfaceClass implements FirebaseInterface {
 
     public AndroidInterfaceClass()
     {
-        database = FirebaseDatabase.getInstance();
+        database = FirebaseDatabase.getInstance("https://colormystery-ac885-default-rtdb.europe-west1.firebasedatabase.app");
         myRef = database.getReference("message");
     }
 
@@ -37,7 +37,7 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     @Override
     public void FirstFireBaseTest() {
         if(myRef != null){
-            myRef.setValue("Hello, World!");
+            myRef.setValue("Sindy");
         }
         else{
             System.out.println("Databasereference was not set -> therefore could not write to DB");
