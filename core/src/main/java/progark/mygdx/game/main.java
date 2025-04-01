@@ -4,6 +4,9 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import progark.mygdx.game.manager.MusicManager;
+import progark.mygdx.game.states.LeaderboardState;
 import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.states.StateManager;
 
@@ -17,7 +20,6 @@ public class main extends ApplicationAdapter {
     private SpriteBatch batch;
     private StateManager stateManager;
     private FirebaseInterface _FBIC;
-    private LocalLeaderBoardView localLeaderBoardView;
 
     public main(FirebaseInterface FBIC) {
         _FBIC = FBIC;
@@ -29,10 +31,8 @@ public class main extends ApplicationAdapter {
         HEIGHT = Gdx.graphics.getHeight();
 
         batch = new SpriteBatch();
-        localLeaderBoardView = new LocalLeaderBoardView();
         MusicManager.getInstance().playMusic();
         _FBIC.SomeFunction();
-        Gdx.input.setInputProcessor(localLeaderBoardView.getStage());
         stateManager = new StateManager();
 
         // Set the initial state
@@ -42,14 +42,6 @@ public class main extends ApplicationAdapter {
     @Override
     public void render() {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        localLeaderBoardView.render(batch);
-    }
-
-    @Override
-    public void resize(int width, int height) {
-        localLeaderBoardView.resize(width, height);
-
-        // Update and render current state
         float dt = Gdx.graphics.getDeltaTime();
         stateManager.update(dt);
         stateManager.render(batch);
@@ -58,7 +50,6 @@ public class main extends ApplicationAdapter {
     @Override
     public void dispose() {
         batch.dispose();
-        localLeaderBoardView.dispose();
         stateManager.dispose();
     }
 }

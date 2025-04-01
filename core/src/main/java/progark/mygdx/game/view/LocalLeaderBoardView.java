@@ -24,17 +24,14 @@ public class LocalLeaderBoardView {
     private Texture exitButton;
     private Texture leaderboardTitle;
     private BitmapFont playerFont;
-    private Map<String, Integer> playerScoresMap = new HashMap<String, Integer>() {{
-        put("Rebekka", 1000);
-        put("Thea", 989);
-        put("Marcus", 913);
-    }};;
+    private Map<String, Integer> playerScoresMap;
     private Rectangle exitButtonBounds;
+    private Boolean isExitButtonPressed = false;
     private Stage stage;
 
 
-    public LocalLeaderBoardView() {
-        camera = new OrthographicCamera();
+    public LocalLeaderBoardView(OrthographicCamera camera) {
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
@@ -48,7 +45,12 @@ public class LocalLeaderBoardView {
         playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         playerFont.getData().setScale(2.5f);
 
-        exitButtonBounds = new Rectangle(100, 80, main.WIDTH / 2, 50);
+        float buttonWidth = main.WIDTH / 2;
+        float buttonHeight = exitButton.getHeight() * (buttonWidth / exitButton.getWidth());
+        float buttonX = (main.WIDTH - buttonWidth) / 2;
+        float buttonY = (main.HEIGHT - main.HEIGHT * 0.9f) - buttonHeight - 20;
+
+        exitButtonBounds = new Rectangle(buttonX, buttonY, buttonWidth, buttonHeight);
     }
 
     public void render(SpriteBatch batch) {
@@ -74,11 +76,13 @@ public class LocalLeaderBoardView {
         float titleY = frameY + frameHeight + 10;
         batch.draw(leaderboardTitle, titleX, titleY, titleWidth, titleHeight);
 
-        float buttonWidth = frameWidth * 0.6f;
-        float buttonHeight = main.HEIGHT * 0.05f;
-        float buttonX = frameX + (frameWidth - buttonWidth) / 2;
-        float buttonY = frameY - buttonHeight - 40;
-        batch.draw(exitButton, buttonX, buttonY, buttonWidth, buttonHeight);
+        if (isExitButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
+        } else {
+            batch.setColor(1, 1, 1, 1); // Normal color
+        }
+        batch.draw(exitButton, exitButtonBounds.x, exitButtonBounds.y, exitButtonBounds.width, exitButtonBounds.height);
+        batch.setColor(1, 1, 1, 1);
 
         if (playerScoresMap != null) {
             float yPos = titleY - 120;
@@ -101,6 +105,7 @@ public class LocalLeaderBoardView {
                 place++;
             }
         }
+
         batch.end();
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
@@ -112,6 +117,10 @@ public class LocalLeaderBoardView {
 
     public Rectangle getExitButtonBounds() {
         return exitButtonBounds;
+    }
+
+    public void setExitButtonPressed(boolean pressed) {
+        isExitButtonPressed = pressed;
     }
 
     public void dispose() {
