@@ -27,6 +27,7 @@ public class StartMenuView {
     private boolean isNewGamePressed = false;
     private boolean isJoinGamePressed = false;
     private boolean isTutorialBtnPressed = false;
+    private boolean isSettingsBtnPressed = false;
 
     public StartMenuView(OrthographicCamera camera) {
         //camera = new OrthographicCamera();
@@ -97,9 +98,15 @@ public class StartMenuView {
             batch.setColor(1, 1, 1, 1);
         }
         batch.draw(tutorialButtonTexture, tutorialButtonBounds.x, tutorialButtonBounds.y, tutorialButtonBounds.width, tutorialButtonBounds.height);
-        batch.setColor(1, 1, 1, 1);
+
+        if (isSettingsBtnPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {
+            batch.setColor(1, 1, 1, 1);
+        }
         batch.draw(settingsButtonTexture, settingsButtonBounds.x, settingsButtonBounds.y, settingsButtonBounds.width, settingsButtonBounds.height);
 
+        batch.setColor(1, 1, 1, 1);
         batch.end();
     }
 
@@ -119,6 +126,21 @@ public class StartMenuView {
         return tutorialButtonBounds;
     }
 
+    public void setNewGamePressed(boolean pressed){
+        this.isNewGamePressed = pressed;
+    }
+    public void setJoinGamePressed(boolean pressed){
+        this.isJoinGamePressed = pressed;
+    }
+
+    public void setTutorialBtnPressed(boolean pressed) {
+        this.isTutorialBtnPressed = pressed;
+    }
+
+    public void setSettingsBtnPressed(boolean pressed) {
+        this.isSettingsBtnPressed = pressed;
+    }
+
     public void dispose() {
         backgroundTexture.dispose();
         buttonTexture.dispose();
@@ -136,10 +158,4 @@ public class StartMenuView {
         stage.getViewport().update(width, height, true);
     }
 
-    public void setNewGamePressed(boolean pressed){
-        this.isNewGamePressed = pressed;
-    }
-    public void setJoinGamePressed(boolean pressed){
-        this.isJoinGamePressed = pressed;
-    }
 }
