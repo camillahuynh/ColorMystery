@@ -22,9 +22,9 @@ public class CreateGameView {
     private Stage stage;
     private TextField nicknameField;
     private String nickname;
-    private String selectedMode;
-    private String selectedLevel;
-    private String selectedPlayer;
+    private String selectedMode = "time";
+    private String selectedLevel = "easy";
+    private String selectedPlayer = "single";
 
 
     // Textures
@@ -50,6 +50,13 @@ public class CreateGameView {
     private float createBtnX, createBtnY, createBtnWidth, createBtnHeight;
     private float backBtnX, backBtnY, backBtnWidth, backBtnHeight;
     private float settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight;
+
+    // colors for the buttons
+    private final Color buttonNormalColor = new Color(1, 1, 1, 1);
+    private final Color buttonSelectedColor = new Color(0.6f, 0.6f, 0.6f, 1);
+    private boolean isCreateGamePressed = false;
+    private boolean isBackButtonPressed = false;
+    private boolean isSettingsButtonPressed = false;
 
     public CreateGameView(OrthographicCamera camera) {
         this.camera = camera;
@@ -173,22 +180,88 @@ public class CreateGameView {
         batch.setProjectionMatrix(camera.combined);
 
         batch.begin();
+        // Textures
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(titleTexture, titleX, titleY, titleWidth, titleHeight);
         batch.draw(nicknameTexture, nicknameX, nicknameY, nicknameWidth, nicknameHeight);
         batch.draw(plainBtnTexture, plainBtnX, plainBtnY, plainBtnWidth, plainBtnHeight);
         batch.draw(modeTexture, modeTextX, modeTextY, modeTextWidth, modeTextHeight);
+
+        // Time or classic mode
+        if (selectedMode.equals("time")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(timeModeTexture, timeBtnBound.x, timeBtnBound.y, timeBtnBound.width, timeBtnBound.height);
+        if (selectedMode.equals("classic")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(classicModeTexture, classicBtnBound.x, classicBtnBound.y, classicBtnBound.width, classicBtnBound.height);
+        batch.setColor(buttonNormalColor);
+
+        // Level
         batch.draw(levelTexture, levelTextX, levelTextY, levelTextWidth, levelTextHeight);
+        if (selectedLevel.equals("easy")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(easyBtnTexture, easyBtnX, difficultyY, buttonWidth, buttonHeight);
+        if (selectedLevel.equals("medium")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(mediumBtnTexture, mediumBtnX, difficultyY, buttonWidth, buttonHeight);
+        if (selectedLevel.equals("hard")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(hardBtnTexture, hardBtnX, difficultyY, buttonWidth, buttonHeight);
+        batch.setColor(buttonNormalColor);
+
+        // Single or multiplayer
+        if (selectedPlayer.equals("single")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(singleBtnTexture, singleBtnX, playerY, buttonWidth, buttonHeight);
+        if (selectedPlayer.equals("multi")) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(multiBtnTexture, multiBtnX, playerY, buttonWidth, buttonHeight);
+        batch.setColor(buttonNormalColor);
+
+        // Create game
+        if (isCreateGamePressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(createBtnTexture, createBtnX, createBtnY, createBtnWidth, createBtnHeight);
+        batch.setColor(buttonNormalColor);
+
+        // Back and settings-buttons
+        if (isBackButtonPressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(backBtnTexture, backBtnX, backBtnY, backBtnWidth, backBtnHeight);
+        if (isSettingsButtonPressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(settingsBtnTexture, settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
+        batch.setColor(buttonNormalColor);
         batch.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
@@ -250,6 +323,18 @@ public class CreateGameView {
 
     public void setSelectedPlayer(String player) {
         this.selectedPlayer = player;
+    }
+
+    public void setCreateGamePressed(boolean pressed){
+        this.isCreateGamePressed = pressed;
+    }
+
+    public void setBackButtonPressed(boolean pressed){
+        this.isBackButtonPressed = pressed;
+    }
+
+    public void setSettingsButtonPressed(boolean pressed){
+        this.isSettingsButtonPressed = pressed;
     }
 
 
