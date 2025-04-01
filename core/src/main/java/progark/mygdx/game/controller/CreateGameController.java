@@ -55,6 +55,9 @@ public class CreateGameController {
             if (createGameView.getMultiBtnBound().contains(touchPos.x, touchPos.y)) {
                 createGameView.setSelectedPlayer("multi");
             }
+            if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
+
+            }
         }
     }
 
