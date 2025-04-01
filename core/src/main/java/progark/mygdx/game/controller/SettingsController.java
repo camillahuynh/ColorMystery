@@ -7,58 +7,70 @@ import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.view.SettingsView;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
 
+import com.badlogic.gdx.utils.Timer;
+
 import progark.mygdx.game.manager.MusicManager;
-import progark.mygdx.game.view.SettingsView;
 
 public class SettingsController {
-    private SettingsState state;
     private SettingsView settingsView;
-    FirebaseInterface _FBIC;
+    private SettingsState state;
+    private FirebaseInterface _FBIC;
 
     public SettingsController(SettingsState state, FirebaseInterface _FBIC) {
         this.state = state;
+        this._FBIC = _FBIC;
         this.settingsView = new SettingsView(state.getCamera());
+        Gdx.input.setInputProcessor(settingsView.getStage());
+    }
+
+    public void handleInput() {
+        if (Gdx.input.justTouched()) {
+            Vector3 touchPosition = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
+            state.getCamera().unproject(touchPosition);
+
+            if (settingsView.getToggleMusicBounds().contains(touchPosition.x, touchPosition.y)) {
+                settingsView.toggleMusic();
+                MusicManager.getInstance().toggleMusic();
+                System.out.println("Music toggled.");
+            }
+
+            if (settingsView.getToggleColorBlindBounds().contains(touchPosition.x, touchPosition.y)) {
+                settingsView.toggleColorBlind();
+                System.out.println("Colorblind mode changed."); // placeholder for colorblind mode handling
+            }
+
+            if (settingsView.getCrossButtonBounds().contains(touchPosition.x, touchPosition.y)) {
+                state.getStateManager().returnToPreviousState();
+                System.out.println("Closing settings..");
+                settingsView.setXbuttonpressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        //hei
+                    }
+                }, 0.2f);
+            }
+        }
     }
 
     public void update(float dt) {
         handleInput();
     }
+
     public void render(SpriteBatch sb) {
         settingsView.render(sb);
+    }
+
+    public void enter() {
     }
 
     public void dispose() {
         settingsView.dispose();
     }
 
-    public void enter() {
-
-    }
-
     public void exit() {
         dispose();
-    }
-
-    public void handleInput() {
-        if (Gdx.input.justTouched()) {
-            Vector3 touchPosition = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
-            camera.unproject(touchPosition);
-
-            if (settingsView.getToggleMusicBounds().contains(touchPosition.x, touchPosition.y)) {
-                MusicManager.getInstance().toggleMusic();
-            }
-
-            if (settingsView.getToggleColorBlindBounds().contains(touchPosition.x, touchPosition.y)) {
-                System.out.print("Colorblind mode changed."); // placeholder for colorblind mode handling
-            }
-
-            if (settingsView.getCrossButtonBounds().contains(touchPosition.x, touchPosition.y)) {
-                System.out.println("Closing settings.."); // placeholder for state handling
-                // state.getStateManager().returnToPreviousState();
-            }
-        }
     }
 }
