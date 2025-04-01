@@ -14,6 +14,10 @@ public class KeyPeg implements PegInterface {
         setColor(color);
     }
 
+    /**
+     * @param color
+     * @return whether the input is a valid color for key pegs
+     */
     public boolean isAllowedColor(String color) {
         try {
             return ALLOWED_COLORS.contains(Color.of(color));
@@ -22,10 +26,17 @@ public class KeyPeg implements PegInterface {
         }
     }
 
+    /**
+     * @return the color of this key peg
+     */
     public Color getColor() {
         return this.color;
     }
 
+    /**
+     * @param color
+     * sets the color of this key peg as the input
+     */
     public void setColor(String color) {
         if (!isAllowedColor(color)) {
             throw new IllegalArgumentException("Invalid color as code peg: " + color);

@@ -88,6 +88,8 @@ public class DecodingBoard {
     /**
      * @param codePegCombination
      * add a guess (combination of code pegs) related to this game by this.player
+     * update the decoding board whether it is solved or not
+     * update whether the player is finished with the game
      */
     public void addCodePegCombination(PegCombination codePegCombination) {
         codePegs.add(codePegCombination);

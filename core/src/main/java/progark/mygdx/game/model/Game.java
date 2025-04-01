@@ -58,20 +58,32 @@ public class Game {
         return secretCode;
     }
 
+    /**
+     * @return the code evaluator that evaluates the game
+     */
     public CodeEvaluator getCodeEvaluator(){
         return this.codeEvaluator;
     }
 
+    /**
+     * @return a list of available colors (colors as string)
+     */
     public List<String> getAvailableColors(){
         return this.availableColors;
     }
 
+    /**
+     * @return a list of players of this game
+     */
     public List<Player> getPlayers() {
         return decodingBoards.stream()
             .map(DecodingBoard::getPlayer)
             .collect(Collectors.toList());
     }
 
+    /**
+     * @return the names of the players of this game
+     */
     public List<String> getPlayersName() {
         return this.getPlayers().stream()
             .map(Player::getName)
