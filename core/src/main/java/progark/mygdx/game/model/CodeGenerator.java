@@ -73,6 +73,6 @@ public class CodeGenerator {
 
     @Override
     public String toString() {
-        return "CodeGenerator{game=" + game + "}";
+        return "CodeGenerator{game=" + game.getMode().getClass().getSimpleName() + "}";
     }
 }

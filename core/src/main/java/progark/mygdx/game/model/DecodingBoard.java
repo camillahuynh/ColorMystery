@@ -13,7 +13,7 @@ public class DecodingBoard {
     private List<PegCombination> keyPegs;
     private List<PegCombination> codePegs;
     private boolean isSolved;
-    private int score;
+    private Score score;
 
     public DecodingBoard(Game game, Player player) {
         this.game = game;
@@ -21,7 +21,7 @@ public class DecodingBoard {
         this.keyPegs = new ArrayList<>();
         this.codePegs = new ArrayList<>();
         this.isSolved = false;
-        this.score = 0;
+        this.score = new Score();
     }
 
     /**
@@ -40,7 +40,7 @@ public class DecodingBoard {
     }
 
     /**
-     * @return the playerId of the player of this decoding board
+     * @return the player of this decoding board
      */
     public Player getPlayer() {
         return player;
@@ -92,27 +92,25 @@ public class DecodingBoard {
      * update whether the player is finished with the game
      */
     public void addCodePegCombination(PegCombination codePegCombination) {
-        if (isSolved){
-            throw new IllegalStateException("The decoding board is solved and it is not possible to add new code pegs");
-        }
         codePegs.add(codePegCombination);
         addKeyPegCombination(getGame().getCodeEvaluator().evaluate(this));
+        incrementScore();
 
         if (!keyPegs.isEmpty()) {
             PegCombination lastKeyPegCombination = keyPegs.get(keyPegs.size() - 1);
 
+            //checks whether the decoding board is now solved or not (for all code pegs are equal to key pegs)
             boolean solved = true;
             for (PegInterface peg : lastKeyPegCombination.getCombination().values()) {
                 if (peg == null || peg.getColor() == null) {
-                    continue;
+                    continue; // Skip null pegs to prevent NullPointerException
                 }
                 if (!peg.getColor().getColorName().equals("black")) {
-                    solved = false;
+                    solved = false; // Not all pegs are black, so the game is not solved
                 }
             }
 
-            this.isSolved = solved;
-            this.player.setFinished(solved);
+            this.isSolved = solved; // Update game state if fully solved
         }
     }
 
@@ -134,7 +132,7 @@ public class DecodingBoard {
     /**
      * @return the score of the decoding
      */
-    public int getScore() {
+    public Score getScore() {
         return score;
     }
 
@@ -143,7 +141,11 @@ public class DecodingBoard {
      *              update the score of the decoding board
      */
     public void setScore(int score) {
-        this.score = score;
+        this.score.setScoreNum(score);
+    }
+
+    private void incrementScore(){
+        this.score.incrementScoreNum();
     }
 
     @Override
@@ -171,7 +173,7 @@ public class DecodingBoard {
     @Override
     public String toString() {
         return "DecodingBoard {" +
-            "game=" + game +
+            //"game=" + game +
             ", player=" + player +
             ", keyPegs=" + keyPegs +
             ", codePegs=" + codePegs +
