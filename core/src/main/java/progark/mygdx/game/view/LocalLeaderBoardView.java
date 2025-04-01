@@ -11,7 +11,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -48,7 +47,7 @@ public class LocalLeaderBoardView {
         float buttonWidth = main.WIDTH / 2;
         float buttonHeight = exitButton.getHeight() * (buttonWidth / exitButton.getWidth());
         float buttonX = (main.WIDTH - buttonWidth) / 2;
-        float buttonY = (main.HEIGHT - main.HEIGHT * 0.9f) - buttonHeight - 20;
+        float buttonY = (main.HEIGHT - main.HEIGHT * 0.9f) - buttonHeight;
 
         exitButtonBounds = new Rectangle(buttonX, buttonY, buttonWidth, buttonHeight);
     }
@@ -65,7 +64,7 @@ public class LocalLeaderBoardView {
         float frameWidth = main.WIDTH * 0.8f;
         float frameHeight = main.HEIGHT * 0.7f;
         float frameX = (main.WIDTH - frameWidth) / 2;
-        float frameY = (main.HEIGHT - frameHeight) / 2 - 40;
+        float frameY = (main.HEIGHT - frameHeight) / 2;
         batch.draw(leaderboardFrame, frameX, frameY, frameWidth, frameHeight);
 
         float originalTitleWidth = leaderboardTitle.getWidth();
@@ -73,7 +72,7 @@ public class LocalLeaderBoardView {
         float titleWidth = frameWidth * 1.2f;
         float titleHeight = (originalTitleHeight / originalTitleWidth) * titleWidth;
         float titleX = frameX + (frameWidth - titleWidth) / 2;
-        float titleY = frameY + frameHeight + 10;
+        float titleY = frameY + frameHeight;
         batch.draw(leaderboardTitle, titleX, titleY, titleWidth, titleHeight);
 
         if (isExitButtonPressed) {
@@ -85,7 +84,7 @@ public class LocalLeaderBoardView {
         batch.setColor(1, 1, 1, 1);
 
         if (playerScoresMap != null) {
-            float yPos = titleY - 120;
+            float yPos = titleY - exitButtonBounds.y;
             int place = 1;
 
             // Sort the player scores by score (high to low)
@@ -97,11 +96,11 @@ public class LocalLeaderBoardView {
                 String playerName = entry.getKey();
                 int playerScore = entry.getValue();
 
-                playerFont.draw(batch, String.valueOf(place), frameX + 60, yPos);
-                playerFont.draw(batch, playerName, frameX + 180, yPos);
-                playerFont.draw(batch, String.valueOf(playerScore), frameX + frameWidth - 200, yPos);
+                playerFont.draw(batch, String.valueOf(place) + ".", main.WIDTH/6, yPos);
+                playerFont.draw(batch, playerName, main.WIDTH/3.5f, yPos);
+                playerFont.draw(batch, String.valueOf(playerScore), main.WIDTH/1.35f, yPos);
 
-                yPos -= 80;
+                yPos -= titleHeight / 2;
                 place++;
             }
         }
