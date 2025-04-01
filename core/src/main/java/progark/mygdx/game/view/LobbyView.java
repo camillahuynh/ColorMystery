@@ -12,8 +12,6 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class LobbyView {
-    //hei
-
     private Texture backgroundTexture;
     private Texture lobbyTitleTexture;
     private Texture pinTextTexture;
@@ -34,6 +32,10 @@ public class LobbyView {
 
     private BitmapFont font;
     private Stage stage;
+    private boolean isBackButtonPressed = false;
+    private boolean isSettingsButtonPressed = false;
+    private boolean isStartGameButtonPressed = false;
+    private boolean isExitButtonPressed = false;
 
     public LobbyView(OrthographicCamera camera) {
         // Load the textures (images)
@@ -54,7 +56,7 @@ public class LobbyView {
         Gdx.input.setInputProcessor(stage);
 
         // Define selfmade font
-        font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData();
     }
 
@@ -77,12 +79,20 @@ public class LobbyView {
         // Size and placing of backbutton
         float backButtonWidth = main.WIDTH * 0.18f;
         float backBtnHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth());
+        if (isBackButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {batch.setColor(1, 1, 1, 1);}
         batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
+        batch.setColor(1, 1, 1, 1);
 
         // Size and placing of settingsbutton
         float settingsButtonWidth = main.WIDTH * 0.09f;
         float settingsBtnHeight = settingsButtonTexture.getHeight() * (settingsButtonWidth / settingsButtonTexture.getWidth()) -10;
+        if (isSettingsButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {batch.setColor(1, 1, 1, 1);}
         batch.draw(settingsButtonTexture, main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
+        batch.setColor(1, 1, 1, 1);
 
         // Size of other buttons
         float buttonWidth = main.WIDTH / 2;
@@ -91,11 +101,19 @@ public class LobbyView {
 
         // Placing of startGameButton
         float startButtonY = main.HEIGHT / 4;
+        if (isStartGameButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {batch.setColor(1, 1, 1, 1);}
         batch.draw(startGameButtonTexture, buttonX, startButtonY, buttonWidth, buttonHeight);
+        batch.setColor(1, 1, 1, 1);
 
         // Placing of exitGameButton
         float exitButtonY = startButtonY - buttonHeight - main.HEIGHT / 100;
+        if (isExitButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
+        } else {batch.setColor(1, 1, 1, 1);}
         batch.draw(exitButtonTexture, buttonX, exitButtonY, buttonWidth, buttonHeight);
+        batch.setColor(1, 1, 1, 1);
 
         // Size and placing of "Pin"-text
         float textWidth = main.WIDTH / 2;
@@ -143,6 +161,22 @@ public class LobbyView {
 
     public Rectangle getSettingsButtonBounds() {
         return settingsButtonBounds;
+    }
+
+    public void setBackButtonPressed(boolean pressed){
+        this.isBackButtonPressed = pressed;
+    }
+
+    public void setSettingsButtonPressed(boolean pressed){
+        this.isSettingsButtonPressed = pressed;
+    }
+
+    public void setStartGameButtonPressed(boolean pressed){
+        this.isStartGameButtonPressed = pressed;
+    }
+
+    public void setExitButtonPressed(boolean pressed){
+        this.isExitButtonPressed = pressed;
     }
 
     public void dispose() {
