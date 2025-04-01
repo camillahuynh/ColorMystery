@@ -24,7 +24,6 @@ public class AvailableColorsGenerator {
     public AvailableColorsGenerator(Game game) {
         this.game = Objects.requireNonNull(game, "Game cannot be null");
     }
-
     /**
      * @return list of colors as string possible to choose as code peg in the game
      */
@@ -33,5 +32,25 @@ public class AvailableColorsGenerator {
         List<String> availableColors = new ArrayList<>(VALID_COLORS);
         Collections.shuffle(availableColors, rand);
         return availableColors.subList(0, numColors);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        AvailableColorsGenerator that = (AvailableColorsGenerator) o;
+        return Objects.equals(game, that.game);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(game);
+    }
+
+    @Override
+    public String toString() {
+        return "AvailableColorsGenerator{" +
+            "game=" + game +
+            '}';
     }
 }
