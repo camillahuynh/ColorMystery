@@ -22,9 +22,11 @@ public class CodeGenerator {
             "purple",
             "pink"}));
     private static final Random rand = new Random();
+    private AvailableColorsGenerator availableColorsGenerator;
 
     public CodeGenerator(Game game) {
         this.game = Objects.requireNonNull(game, "Game cannot be null");
+        this.availableColorsGenerator = new AvailableColorsGenerator(game);
     }
 
     /**
@@ -34,6 +36,10 @@ public class CodeGenerator {
         return game;
     }
 
+    public AvailableColorsGenerator getAvailableColorsGenerator(){
+        return this.availableColorsGenerator;
+    }
+
     /**
      * @return peg combination for secret code
      */
@@ -41,8 +47,10 @@ public class CodeGenerator {
         int numColors = game.getMode().getNumColors();
         int numPegs = game.getMode().getNumPegs();
 
-        List<String> gameColors = selectGameColors(numColors);
-        List<String> secretCodeColors = generateSecretColors(gameColors, numPegs);
+        List<String> gameColors = availableColorsGenerator.selectGameColors();
+        List<String> secretCodeColors = generateSecretCodeColors(gameColors);
+        this.game.setAvailableColors(gameColors);
+
 
         PegCombination pegCombination = new PegCombination(numPegs);
         for (int i = 0; i < numPegs; i++) {
@@ -52,18 +60,10 @@ public class CodeGenerator {
     }
 
     /**
-     * @return list of colors as string possible to choose as code peg in the game
-     */
-    public List<String> selectGameColors(int numColors) {
-        List<String> availableColors = new ArrayList<>(VALID_COLORS);
-        Collections.shuffle(availableColors, rand);
-        return availableColors.subList(0, numColors);
-    }
-
-    /**
      * @return list of color for each peg in the secret code (may contain multiple of the same color)
      */
-    private List<String> generateSecretColors(List<String> gameColors, int numPegs) {
+    private List<String> generateSecretCodeColors(List<String> gameColors) {
+        int numPegs = game.getMode().getNumPegs();
         List<String> secretCodeColors = new ArrayList<>();
         for (int i = 0; i < numPegs; i++) {
             secretCodeColors.add(gameColors.get(rand.nextInt(gameColors.size())));

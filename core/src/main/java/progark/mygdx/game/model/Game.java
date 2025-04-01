@@ -18,7 +18,8 @@ public class Game {
     private final PegCombination secretCode;
     private final CodeGenerator codeGenerator;
     private final CodeEvaluator codeEvaluator;
-    private final List<String> availableColors;
+    private List<String> availableColors;
+
 
     public Game(Mode mode){
         this.decodingBoards = new ArrayList<>();
@@ -26,8 +27,9 @@ public class Game {
         this.codeGenerator = new CodeGenerator(this);
         this.secretCode = codeGenerator.generateCode();
         this.codeEvaluator = new CodeEvaluator(this);
-        this.availableColors = codeGenerator.selectGameColors(mode.getNumPegs());
+        this.availableColors = new ArrayList<>();
     }
+
 
     /**
      * @return all the decoding boards related to this game in an unmodifiable list (read-only)
@@ -70,6 +72,14 @@ public class Game {
      */
     public List<String> getAvailableColors(){
         return this.availableColors;
+    }
+
+    /**
+     * @param availableColors
+     * set the list of available colors to the given input
+     */
+    public void setAvailableColors(List<String> availableColors){
+        this.availableColors = availableColors;
     }
 
     /**
@@ -123,7 +133,7 @@ public class Game {
 
     public static void main(String[] args) {
         // Step 1: Initialize the game with a mode
-        Mode easy = new EasyMode();  // Assuming EasyMode extends Mode
+        Mode easy = new EasyMode();
         Game myGame = new Game(easy);
         Player player = new Player();
         player.setName("Nath");
