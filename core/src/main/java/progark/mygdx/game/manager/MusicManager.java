@@ -33,11 +33,12 @@ public class MusicManager {
     }
 
     public void toggleMusic() {
-        isMusicOn = !isMusicOn;
         if (isMusicOn) {
-            playMusic();
-        } else {
+            isMusicOn = false;
             stopMusic();
+        } else {
+            isMusicOn = true;
+            playMusic();
         }
     }
 
