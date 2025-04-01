@@ -26,6 +26,7 @@ public class GameView {
     private final int pegSelectorSize = 100;
     private final int numHolesPerGuess;
     private final int totalRows = 12;
+    private float codePegHoleSize;
 
     public GameView(int numHolesPerGuess) {
         camera = new OrthographicCamera();
@@ -81,7 +82,7 @@ public class GameView {
         batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
-        batch.draw(colorMysteryLogo, 30, (main.HEIGHT / 7f) * 6, main.WIDTH - 50, 200);
+        batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT/14);
         batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
         batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
     }
@@ -93,7 +94,7 @@ public class GameView {
         float screenWidth = main.WIDTH;
         float screenHeight = main.HEIGHT;
 
-        float codePegHoleSize = screenHeight / 25f;
+        codePegHoleSize = main.HEIGHT / 25f;
         float keyPegHoleSize = screenHeight / 65f;
         float gapX = codePegHoleSize / 3;
         float gapY = codePegHoleSize / 2;
@@ -128,13 +129,13 @@ public class GameView {
     private void drawColorSelection() {
         float screenWidth = main.WIDTH;
         int spacing = 40;
-        int totalWidth = colorPegs.length * pegSelectorSize + (colorPegs.length - 1) * spacing;
+        int totalWidth = colorPegs.length * (int)codePegHoleSize + (colorPegs.length - 1) * spacing;
         float startX = (screenWidth - totalWidth) / 2f;
         int y = 80;
 
         for (int i = 0; i < colorPegs.length; i++) {
-            float x = startX + i * (pegSelectorSize + spacing);
-            batch.draw(colorPegs[i], x, y, pegSelectorSize, pegSelectorSize);
+            float x = startX + i * (codePegHoleSize + spacing);
+            batch.draw(colorPegs[i], x, y, codePegHoleSize, codePegHoleSize);
         }
     }
 
