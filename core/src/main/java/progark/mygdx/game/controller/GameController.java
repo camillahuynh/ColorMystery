@@ -51,6 +51,7 @@ public class GameController extends InputAdapter {
     }
 
     public void update(float dt) {
+        gameView.setPegRows(board.getCodePegs());
         gameView.getStage().act(dt);
     }
 
@@ -73,8 +74,7 @@ public class GameController extends InputAdapter {
         gameView.getCamera().unproject(touchPos);
 
         if (checkHoleSelection(touchPos.x, touchPos.y)) return true;
-
-        return false;
+        return checkColorSelection(touchPos.x, touchPos.y);
     }
 
     private boolean checkHoleSelection(float x, float y) {
@@ -89,6 +89,35 @@ public class GameController extends InputAdapter {
                     gameView.setSelectedHole(row, col);
                     return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    //Todo: Look at this again after availableColors are fixed
+    private boolean checkColorSelection(float x, float y) {
+        if (selectedRow == -1 || selectedCol == -1) return false;
+
+        float screenWidth = Gdx.graphics.getWidth();
+        int spacing = 40;
+        int colorCount = game.getAvailableColors().size();
+        float totalWidth = colorCount * (codePegHoleSize) + (colorCount - 1) * spacing;
+        float startX = (screenWidth - totalWidth) / 2f;
+        float yPos = 80;
+
+        for (int i = 0; i < colorCount; i++) {
+            float xPeg = startX + i * (codePegHoleSize + spacing);
+            if (x >= xPeg && x <= xPeg + codePegHoleSize && y >= yPos && y <= yPos + codePegHoleSize) {
+                String selectedColor = game.getAvailableColors().get(i);
+                PegCombination currentRow;
+
+                while (board.getCodePegs().size() <= selectedRow) {
+                    board.getCodePegs().add(new PegCombination(game.getMode().getNumPegs()));
+                }
+                currentRow = board.getCodePegs().get(selectedRow);
+                currentRow.setPegPosition(new CodePeg(selectedColor), selectedCol);
+                gameView.setPegRows(board.getCodePegs());
+                return true;
             }
         }
         return false;

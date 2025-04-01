@@ -8,6 +8,10 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
+import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
+import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
+import progark.mygdx.game.model.PegCombination.PegCombination;
+import java.util.List;
 
 public class GameView {
     private SpriteBatch batch;
@@ -31,6 +35,7 @@ public class GameView {
 
     private int selectedRow = -1;
     private int selectedCol = -1;
+    private List<PegCombination> pegRows;
 
     public GameView(int numHolesPerGuess) {
         camera = new OrthographicCamera();
@@ -62,6 +67,10 @@ public class GameView {
         };
     }
 
+    public void setPegRows(List<PegCombination> pegRows) {
+        this.pegRows = pegRows;
+    }
+
     public void render(SpriteBatch batch) {
         this.batch = batch;
         Gdx.gl.glClearColor(1, 1, 1, 1);
@@ -88,6 +97,8 @@ public class GameView {
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT/14);
+        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
+        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
     }
 
     private void drawBoard() {
@@ -112,15 +123,55 @@ public class GameView {
                 float y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
                 batch.draw(holeTexture, x, y, codePegHoleSize, codePegHoleSize);
 
-                // Draw highlight ring if this is the selected hole
+                if (pegRows != null && row < pegRows.size()) {
+                    PegCombination combination = pegRows.get(row);
+                    List<PegInterface> pegs = combination.getPegCombination();
+
+                    if (col < pegs.size()) {
+                        PegInterface pegInterface = pegs.get(col);
+                        if (pegInterface instanceof CodePeg) {
+                            CodePeg peg = (CodePeg) pegInterface;
+                            Texture pegTexture = getTextureForColor(peg.getColor().getColorName());
+                            if (pegTexture != null) {
+                                batch.draw(pegTexture, x, y, codePegHoleSize, codePegHoleSize);
+                            }
+                        }
+                    }
+                }
+
                 if (row == selectedRow && col == selectedCol) {
                     float ringSize = codePegHoleSize + 10;
                     batch.draw(ringAroundHoleTexture, x - 5, y - 5, ringSize, ringSize);
                 }
             }
+
             float y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
             drawKeyPegs(startX + boardWidth + 50, y, row, codePegHoleSize, keyPegHoleSize);
         }
+
+    }
+
+    //TODO: Look at this again after availableColors is fixed
+    private Texture getTextureForColor(String colorName) {
+        if (colorName == null) return null;
+        String lower = colorName.toLowerCase();
+        switch (lower) {
+            case "red":
+                return colorPegs[0];
+            case "green":
+                return colorPegs[1];
+            case "blue":
+                return colorPegs[2];
+            case "yellow":
+                return colorPegs[3];
+            case "orange":
+                return colorPegs[4];
+            case "purple":
+                return colorPegs[5];
+            case "pink":
+                return colorPegs[6];
+        }
+        return null;
     }
 
     private void drawKeyPegs(float startX, float startY, int row, float codePegHoleSize, float keyPegHoleSize) {
