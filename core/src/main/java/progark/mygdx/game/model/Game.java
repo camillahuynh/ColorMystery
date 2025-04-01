@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import progark.mygdx.game.model.Mode.EasyMode;
 import progark.mygdx.game.model.Mode.Mode;
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
+import progark.mygdx.game.model.PegCombination.Peg.Color;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 
 public class Game {
@@ -109,10 +110,16 @@ public class Game {
     public String toString() {
         return "Game{" +
             "players=" + getPlayers() +
-            ", mode=" + mode.toString() +
-            ", available colors=" + availableColors.toString() +
+            ", mode=" + (mode != null ? mode.toString() : "null") +
+            ", available colors=" + (availableColors != null ? availableColors.toString() : "null") +
+            ", decoding boards=" + (getDecodingBoards() != null ?
+            getDecodingBoards().stream()
+                .map(DecodingBoard::toString)
+                .collect(Collectors.joining(", "))
+            : "null") +
             '}';
     }
+
 
     public static void main(String[] args) {
         // Step 1: Initialize the game with a mode
@@ -147,9 +154,25 @@ public class Game {
         guess.setPegPosition(peg3, 2);
         guess.setPegPosition(peg4, 3);
 
+        // Example usage of codepeg.setColor() method
+        PegCombination guess2 = new PegCombination(easy.getNumPegs());
+        CodePeg peg12 = new CodePeg("pink");
+        peg12.setColor("red");
+        CodePeg peg22 = new CodePeg("yellow");
+        CodePeg peg32 = new CodePeg("blue");
+        CodePeg peg42 = new CodePeg("pink");
+
+
+        //Create a code peg combination that will be the guess
+        guess2.setPegPosition(peg12, 0);
+        guess2.setPegPosition(peg22, 1);
+        guess2.setPegPosition(peg32, 2);
+        guess2.setPegPosition(peg42, 3);
+
         board.addCodePegCombination(guess);
+        board.addCodePegCombination(guess2);
         System.out.println("PegCombination: " + guess);
-        //System.out.println("Board: " + board.getCodePegs());
+        System.out.println("PegCombination: " + guess2);
         System.out.println("KeyPegs: " + board.getKeyPegs());
 
 
@@ -157,7 +180,6 @@ public class Game {
         Game anotherGame = new Game(easy);
         System.out.println("Games are equal: " + myGame.equals(anotherGame));
         System.out.println("Game Details: " + myGame);
-
     }
 
 }
