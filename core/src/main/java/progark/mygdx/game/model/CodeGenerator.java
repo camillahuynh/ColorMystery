@@ -36,6 +36,9 @@ public class CodeGenerator {
         return game;
     }
 
+    /**
+     * @return the game's available colors generator
+     */
     public AvailableColorsGenerator getAvailableColorsGenerator(){
         return this.availableColorsGenerator;
     }
@@ -69,6 +72,19 @@ public class CodeGenerator {
             secretCodeColors.add(gameColors.get(rand.nextInt(gameColors.size())));
         }
         return secretCodeColors;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CodeGenerator that = (CodeGenerator) o;
+        return Objects.equals(game, that.game) && Objects.equals(availableColorsGenerator, that.availableColorsGenerator);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(game, availableColorsGenerator);
     }
 
     @Override
