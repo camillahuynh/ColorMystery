@@ -24,6 +24,11 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     }
 
     @Override
+    public void createGame(String nickname, String mode, String level, String player) {
+
+    }
+
+    @Override
     public void SomeFunction() {
         System.out.println("Just some function");
 

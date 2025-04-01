@@ -26,8 +26,9 @@ public class SettingsView {
     private Rectangle toggleColorBlindBounds;
     private Stage stage;
 
-    public SettingsView() {
-        camera = new OrthographicCamera();
+    public SettingsView(OrthographicCamera camera) {
+        //camera = new OrthographicCamera();
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
