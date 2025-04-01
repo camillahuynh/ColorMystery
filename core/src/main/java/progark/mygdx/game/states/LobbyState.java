@@ -11,12 +11,11 @@ public class LobbyState extends BaseState {
     private LobbyController lobbyController;
     private FirebaseInterface _FBIC;
 
-    public LobbyState(StateManager stateManager, FirebaseInterface _FBIC) {
+    public LobbyState(StateManager stateManager, FirebaseInterface _FBIC, String nickname, String pin, String mode, String level, String player) {
         super(stateManager);
         this._FBIC = _FBIC;
         Gdx.app.log("DEBUG", "StartMenuState created!");
-        this.lobbyController = new LobbyController(this, _FBIC);
-
+        this.lobbyController = new LobbyController(this, _FBIC, nickname, pin, mode, level, player);
     }
 
     @Override

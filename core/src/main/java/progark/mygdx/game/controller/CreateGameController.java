@@ -1,11 +1,13 @@
 package progark.mygdx.game.controller;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
+import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.CreateGameView;
@@ -14,6 +16,7 @@ public class CreateGameController {
     private CreateGameState state;
     private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
+    private Game game;
 
     public CreateGameController(CreateGameState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -56,7 +59,12 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
-
+                state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, createGameView.getNickname(), createGameView.getPin(), createGameView.getSelectedMode(), createGameView.getSelectedLevel(), createGameView.getSelectedPlayer()));
+                System.out.println(createGameView.getNickname());
+                System.out.println(createGameView.getPin());
+                System.out.println(createGameView.getSelectedLevel());
+                System.out.println(createGameView.getSelectedMode());
+                System.out.println(createGameView.getSelectedPlayer());
             }
         }
     }

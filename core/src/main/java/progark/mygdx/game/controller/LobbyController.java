@@ -17,9 +17,11 @@ public class LobbyController {
     private LobbyView lobbyView;
     FirebaseInterface _FBIC;
 
-    public LobbyController(LobbyState state, FirebaseInterface _FBIC) {
+    public LobbyController(LobbyState state, FirebaseInterface _FBIC, String nickname, String pin, String mode, String level, String player) {
         this.state = state;
+        this._FBIC = _FBIC;
         this.lobbyView = new LobbyView(state.getCamera());
+        _FBIC.createGame(nickname, pin, mode, level, player);
     }
 
     public void handleInput() {

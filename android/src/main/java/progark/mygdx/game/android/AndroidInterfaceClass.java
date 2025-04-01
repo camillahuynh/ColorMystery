@@ -10,6 +10,9 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import progark.mygdx.game.DataHolderClass;
 import progark.mygdx.game.FirebaseInterface;
 
@@ -24,8 +27,24 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     }
 
     @Override
-    public void createGame(String nickname, String mode, String level, String player) {
+    public void createGame(String nickname, String pin, String mode, String level, String player) {
+        DatabaseReference lobbyReference = database.getReference("lobby").child(pin);
 
+        Map<String, Object> newGamedata = new HashMap<>();
+        newGamedata.put("pin", pin);
+        newGamedata.put("hostNickname", nickname);
+        newGamedata.put("gameStarted", false);
+        newGamedata.put("mode", mode);   // You had "level" here but should store mode separately
+        newGamedata.put("level", level);
+        newGamedata.put("playerType", player); // Store player mode: single/multi
+
+        lobbyReference.setValue(newGamedata)
+            .addOnSuccessListener(aVoid -> {
+                Log.d("FIREBASE", "Game created successfully!");
+            })
+            .addOnFailureListener(e -> {
+                Log.e("FIREBASE", "Failed to create game", e);
+            });
     }
 
     @Override
