@@ -36,8 +36,9 @@ public class GameView {
     private int selectedRow = -1;
     private int selectedCol = -1;
     private List<PegCombination> pegRows;
+    private List<String> availableColorNames;
 
-    public GameView(int numHolesPerGuess) {
+    public GameView(int numHolesPerGuess, List<String> availableColorNames) {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
@@ -45,6 +46,7 @@ public class GameView {
         Gdx.input.setInputProcessor(stage);
 
         this.numHolesPerGuess = numHolesPerGuess;
+        this.availableColorNames = availableColorNames;
 
         colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
@@ -189,13 +191,19 @@ public class GameView {
     private void drawColorSelection() {
         float screenWidth = main.WIDTH;
         int spacing = 40;
-        int totalWidth = colorPegs.length * (int)codePegHoleSize + (colorPegs.length - 1) * spacing;
+
+        int colorCount = availableColorNames.size();
+        float totalWidth = colorCount * codePegHoleSize + (colorCount - 1) * spacing;
         float startX = (screenWidth - totalWidth) / 2f;
         int y = 80;
 
-        for (int i = 0; i < colorPegs.length; i++) {
-            float x = startX + i * (codePegHoleSize + spacing);
-            batch.draw(colorPegs[i], x, y, codePegHoleSize, codePegHoleSize);
+        for (int i = 0; i < colorCount; i++) {
+            String colorName = availableColorNames.get(i);
+            Texture pegTexture = getTextureForColor(colorName);
+            if (pegTexture != null) {
+                float x = startX + i * (codePegHoleSize + spacing);
+                batch.draw(pegTexture, x, y, codePegHoleSize, codePegHoleSize);
+            }
         }
     }
 

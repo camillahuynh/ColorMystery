@@ -36,7 +36,7 @@ public class GameController extends InputAdapter {
         this.player = player;
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
-        this.gameView = new GameView(mode.getNumPegs());
+        this.gameView = new GameView(mode.getNumPegs(), game.getAvailableColors());
 
         Gdx.input.setInputProcessor(this);
 
