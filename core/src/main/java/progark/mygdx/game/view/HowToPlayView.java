@@ -1,6 +1,7 @@
 package progark.mygdx.game.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
@@ -23,9 +24,16 @@ public class HowToPlayView {
     private Rectangle settingsButtonBounds;
     private Rectangle backButtonBounds;
 
+    private boolean isExitButtonPressed = false;
+    private boolean isSettingsButtonPressed = false;
+    private boolean isBackButtonPressed = false;
+
     private OrthographicCamera camera;
 
     private Stage stage;
+
+    private final Color buttonNormalColor = new Color(1, 1, 1, 1);
+    private final Color buttonSelectedColor = new Color(0.6f, 0.6f, 0.6f, 1);
 
     public HowToPlayView(OrthographicCamera camera) {
         // Load the textures (images)
@@ -62,12 +70,25 @@ public class HowToPlayView {
         // Size and placing of backbutton
         float backButtonWidth = main.WIDTH * 0.18f;
         float backBtnHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth());
+
+        if (isBackButtonPressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
+        batch.setColor(buttonNormalColor);
 
         // Size and placing of settingsbutton
         float settingsButtonWidth = main.WIDTH * 0.09f;
         float settingsBtnHeight = settingsButtonTexture.getHeight() * (settingsButtonWidth / settingsButtonTexture.getWidth()) -10;
+        if (isSettingsButtonPressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(settingsButtonTexture, main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
+        batch.setColor(buttonNormalColor);
 
         // Size of exit button
         float buttonWidth = main.WIDTH / 2;
@@ -76,7 +97,13 @@ public class HowToPlayView {
 
         // Placing of exitButton
         float buttonY = main.HEIGHT / 4;
+        if (isExitButtonPressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
         batch.draw(exitButtonTexture, buttonX, buttonY, buttonWidth, buttonHeight);
+        batch.setColor(buttonNormalColor);
 
         // Initialize button bounds
         exitButtonBounds = new Rectangle(buttonX, buttonY, buttonWidth, buttonHeight);
@@ -88,13 +115,24 @@ public class HowToPlayView {
     public Rectangle getExitButtonBounds() {
         return exitButtonBounds;
     }
+    public void setExitButtonPressed(boolean pressed){
+        this.isExitButtonPressed = pressed;
+    }
 
     public Rectangle getBackButtonBounds() {
         return backButtonBounds;
     }
 
+    public void setBackButtonPressed(boolean pressed){
+        this.isBackButtonPressed = pressed;
+    }
+
     public Rectangle getSettingsButtonBounds() {
         return settingsButtonBounds;
+    }
+
+    public void setSettingsButtonPressed(boolean pressed){
+        this.isSettingsButtonPressed = pressed;
     }
 
     public void dispose() {
