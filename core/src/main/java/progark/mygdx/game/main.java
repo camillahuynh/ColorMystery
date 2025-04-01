@@ -6,14 +6,9 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.manager.MusicManager;
-import progark.mygdx.game.states.LeaderboardState;
 import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.states.StateManager;
 
-import progark.mygdx.game.controller.LocalLeaderBoardController;
-import progark.mygdx.game.view.LocalLeaderBoardView;
-
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class main extends ApplicationAdapter {
     public static float WIDTH;
     public static float HEIGHT;
@@ -32,7 +27,6 @@ public class main extends ApplicationAdapter {
 
         batch = new SpriteBatch();
         MusicManager.getInstance().playMusic();
-        _FBIC.SomeFunction();
         stateManager = new StateManager();
 
         // Set the initial state
