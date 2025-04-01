@@ -4,8 +4,7 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import progark.mygdx.game.states.CreateGameState;
+import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.states.StateManager;
 
 public class main extends ApplicationAdapter {
@@ -28,7 +27,7 @@ public class main extends ApplicationAdapter {
         stateManager = new StateManager();
 
         // Set the initial state
-        stateManager.setState(new CreateGameState(stateManager, _FBIC));
+        stateManager.setState(new StartMenuState(stateManager, _FBIC));
     }
 
     @Override
