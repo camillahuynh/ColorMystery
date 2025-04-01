@@ -4,13 +4,13 @@ import java.util.Objects;
 
 public class Player {
     private String name;
-    private int score;
+    private Score score;
     private boolean isFinished;
     private boolean isColorblind;
 
     public Player() {
         this.name = "";
-        this.score = 0;
+        this.score = new Score();
         this.isFinished = false;
         this.isColorblind = false;
     }
@@ -34,17 +34,10 @@ public class Player {
     /**
      * @return the score of the player (in a game)
      */
-    public int getScore() {
+    public Score getScore() {
         return score;
     }
 
-    /**
-     * @param score
-     * updates the score of the player
-     */
-    public void setScore(int score) {
-        this.score = score;
-    }
 
     /**
      * @return whether the player has finished the game

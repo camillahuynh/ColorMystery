@@ -20,10 +20,6 @@ public class CodeEvaluator {
         this.secretCode = this.game.getSecretCode();
     }
 
-    /**
-     * @param decodingBoard
-     * @return PegCombination of key pegs related to the last guess of the decoding board
-     */
     public PegCombination evaluate(DecodingBoard decodingBoard) {
         if (!game.getDecodingBoards().contains(decodingBoard)) {
             throw new IllegalArgumentException("Decoding board " + decodingBoard + " is not a part of this game.");
