@@ -5,30 +5,59 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.graphics.Color;
+
+
+import org.w3c.dom.css.Rect;
+
 import progark.mygdx.game.main;
 
 public class CreateGameView {
     private OrthographicCamera camera;
-    private Texture backgroundTexture;
-    private Texture backBtnTexture;
-    private Texture settingsBtnTexture;
-    private Texture titleTexture;
-    private Texture nicknameTexture;
-    private Texture plainBtnTexture;
-    private Texture easyBtnTexture;
-    private Texture mediumBtnTexture;
-    private Texture hardBtnTexture;
-    private Texture timeModeTexture;
-    private Texture classicModeTexture;
-    private Texture singleBtnTexture;
-    private Texture multiBtnTexture;
-    private Texture createBtnTexture;
-    private Texture levelTexture;
-    private Texture modeTexture;
+    private Stage stage;
+    private TextField nicknameField;
+    private String nickname;
+    private String selectedMode;
+    private String selectedLevel;
+    private String selectedPlayer;
 
-    public CreateGameView() {
-        camera = new OrthographicCamera();
-        camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+
+    // Textures
+    private Texture backgroundTexture, backBtnTexture, settingsBtnTexture, titleTexture, nicknameTexture;
+    private Texture plainBtnTexture, easyBtnTexture, mediumBtnTexture, hardBtnTexture;
+    private Texture timeModeTexture, classicModeTexture, singleBtnTexture, multiBtnTexture, createBtnTexture;
+    private Texture levelTexture, modeTexture;
+
+    // Bounds
+    private Rectangle backBtn, settingsBtn, nicknameFieldBound, timeBtnBound, classicBtnBound;
+    private Rectangle easyBtnBound, mediumBtnBound, hardBtnBound, singleBtnBound, multiBtnBound, createBtnBound;
+
+    // Positions and sizes
+    private float titleX, titleY, titleWidth, titleHeight;
+    private float nicknameX, nicknameY, nicknameWidth, nicknameHeight;
+    private float plainBtnX, plainBtnY, plainBtnWidth, plainBtnHeight;
+    private float modeTextX, modeTextY, modeTextWidth, modeTextHeight;
+    private float buttonWidth, buttonHeight, buttonSpacing, startXMode, modeY;
+    private float levelTextX, levelTextY, levelTextWidth, levelTextHeight;
+    private float startXDiff, difficultyY;
+    private float easyBtnX, mediumBtnX, hardBtnX;
+    private float playerY, singleBtnX, multiBtnX;
+    private float createBtnX, createBtnY, createBtnWidth, createBtnHeight;
+    private float backBtnX, backBtnY, backBtnWidth, backBtnHeight;
+    private float settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight;
+
+    public CreateGameView(OrthographicCamera camera) {
+        this.camera = camera;
+        //camera = new OrthographicCamera();
+        stage = new Stage(new ScreenViewport(camera));
+        //stage = new Stage(new FitViewport(main.WIDTH, main.HEIGHT, camera));
+        //stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Gdx.input.setInputProcessor(stage);
 
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
         backBtnTexture = new Texture("gui/Buttons/BackButton.png");
@@ -46,6 +75,96 @@ public class CreateGameView {
         nicknameTexture = new Texture("gui/Texts/NicknameText.png");
         modeTexture = new Texture("gui/Texts/ModeText.png");
         levelTexture = new Texture("gui/Texts/LevelText.png");
+
+        BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        font.getData().setScale(1.5f);
+
+        TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
+        textFieldStyle.font = font;
+        textFieldStyle.messageFontColor = Color.PINK;
+        textFieldStyle.fontColor = Color.PINK;
+
+        nicknameField = new TextField("", textFieldStyle);
+        nicknameField.setMessageText("Enter nickname");
+        nicknameField.setMaxLength(20);
+        nicknameField.setAlignment(1);
+
+
+        // Layout calculations
+        titleWidth = main.WIDTH;
+        titleHeight = titleTexture.getHeight() * (titleWidth / titleTexture.getWidth()) - 20;
+        titleX = 0;
+        titleY = main.HEIGHT - titleHeight - 150;
+
+        // Nickname
+        nicknameWidth = main.WIDTH * 0.3f;
+        nicknameHeight = nicknameTexture.getHeight() * (nicknameWidth / nicknameTexture.getWidth());
+        nicknameX = (main.WIDTH - nicknameWidth) / 2;
+        nicknameY = main.HEIGHT - titleHeight - 250;
+
+        plainBtnWidth = main.WIDTH * 0.7f;
+        plainBtnHeight = plainBtnTexture.getHeight() * (plainBtnWidth / plainBtnTexture.getWidth()) + 10;
+        plainBtnX = (main.WIDTH - plainBtnWidth) / 2;
+        plainBtnY = nicknameY - plainBtnHeight - 10;
+
+        nicknameField.setPosition(plainBtnX, plainBtnY);
+        nicknameField.setSize(plainBtnWidth, plainBtnHeight);
+        stage.addActor(nicknameField);
+
+        // Mode
+        modeTextWidth = main.WIDTH * 0.18f;
+        modeTextHeight = modeTexture.getHeight() * (modeTextWidth / modeTexture.getWidth());
+        modeTextX = (main.WIDTH - modeTextWidth) / 2;
+        modeTextY = plainBtnY - modeTextHeight - 70;
+
+        // Button dimensions
+        buttonWidth = main.WIDTH * 0.31f;
+        buttonHeight = timeModeTexture.getHeight() * (buttonWidth / timeModeTexture.getWidth()) + 25;
+        buttonSpacing = 25f;
+        startXMode = (main.WIDTH - (2 * buttonWidth + buttonSpacing)) / 2;
+        modeY = modeTextY - buttonHeight - 10;
+
+        levelTextWidth = main.WIDTH * 0.2f;
+        levelTextHeight = levelTexture.getHeight() * (levelTextWidth / levelTexture.getWidth());
+        levelTextX = (main.WIDTH - levelTextWidth) / 2;
+        levelTextY = modeY - levelTextHeight - 70;
+
+        difficultyY = levelTextY - buttonHeight - 10;
+        startXDiff = (main.WIDTH - (3 * buttonWidth + 2 * buttonSpacing)) / 2;
+        easyBtnX = startXDiff;
+        mediumBtnX = startXDiff + buttonWidth + buttonSpacing;
+        hardBtnX = startXDiff + 2 * (buttonWidth + buttonSpacing);
+
+        playerY = difficultyY - buttonHeight - 120;
+        singleBtnX = startXMode;
+        multiBtnX = startXMode + buttonWidth + buttonSpacing;
+
+        createBtnWidth = main.WIDTH * 0.50f;
+        createBtnHeight = createBtnTexture.getHeight() * (createBtnWidth / createBtnTexture.getWidth()) + 20;
+        createBtnX = (main.WIDTH - createBtnWidth) / 2;
+        createBtnY = playerY - createBtnHeight - 140;
+
+        backBtnWidth = main.WIDTH * 0.18f;
+        backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
+        backBtnX = 15;
+        backBtnY = main.HEIGHT - backBtnHeight - 10;
+
+        settingsBtnWidth = main.WIDTH * 0.09f;
+        settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) - 10;
+        settingsBtnX = main.WIDTH - settingsBtnWidth - 10;
+        settingsBtnY = main.HEIGHT - settingsBtnHeight - 5;
+
+        // Rectangle bounds
+        createBtnBound = new Rectangle(createBtnX, createBtnY, createBtnWidth, createBtnHeight);
+        backBtn = new Rectangle(backBtnX, backBtnY, backBtnWidth, backBtnHeight);
+        easyBtnBound = new Rectangle(easyBtnX, difficultyY, buttonWidth, buttonHeight);
+        mediumBtnBound = new Rectangle(mediumBtnX, difficultyY, buttonWidth, buttonHeight);
+        hardBtnBound = new Rectangle(hardBtnX, difficultyY, buttonWidth, buttonHeight);
+        singleBtnBound = new Rectangle(singleBtnX, playerY, buttonWidth, buttonHeight);
+        multiBtnBound = new Rectangle(multiBtnX, playerY, buttonWidth, buttonHeight);
+        timeBtnBound = new Rectangle(startXMode, modeY, buttonWidth, buttonHeight);
+        classicBtnBound = new Rectangle(startXMode + buttonWidth + buttonSpacing, modeY, buttonWidth, buttonHeight);
+        settingsBtn = new Rectangle(settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
     }
 
     public void render(SpriteBatch batch) {
@@ -55,73 +174,25 @@ public class CreateGameView {
 
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
-
-        float titleWidth = main.WIDTH;
-        float titleHeight = titleTexture.getHeight() * (titleWidth / titleTexture.getWidth()) - 20;
-        float titleX = 0;
-        float titleY = main.HEIGHT - titleHeight - 45;
         batch.draw(titleTexture, titleX, titleY, titleWidth, titleHeight);
-
-        float nicknameWidth = main.WIDTH * 0.3f;
-        float nicknameHeight = nicknameTexture.getHeight() * (nicknameWidth / nicknameTexture.getWidth());
-        float nicknameX = (main.WIDTH - nicknameWidth) / 2;
-        float nicknameY = main.HEIGHT - titleHeight - 110;
         batch.draw(nicknameTexture, nicknameX, nicknameY, nicknameWidth, nicknameHeight);
-
-        float plainBtnWidth = main.WIDTH * 0.6f;
-        float plainBtnHeight = plainBtnTexture.getHeight() * (plainBtnWidth / plainBtnTexture.getWidth());
-        float plainBtnX = (main.WIDTH - plainBtnWidth) / 2;
-        float plainBtnY = nicknameY - plainBtnHeight - 10;
         batch.draw(plainBtnTexture, plainBtnX, plainBtnY, plainBtnWidth, plainBtnHeight);
-
-        float modeTextWidth = main.WIDTH * 0.18f;
-        float modeTextHeight = modeTexture.getHeight() * (modeTextWidth / modeTexture.getWidth());
-        float modeTextX = (main.WIDTH - modeTextWidth) / 2;
-        float modeTextY = plainBtnY - modeTextHeight - 40;
         batch.draw(modeTexture, modeTextX, modeTextY, modeTextWidth, modeTextHeight);
-
-        float buttonWidth = main.WIDTH * 0.31f;
-        float buttonHeight = timeModeTexture.getHeight() * (buttonWidth / timeModeTexture.getWidth());
-        float buttonSpacing = 10f;
-        float modeTotalWidth = 2 * buttonWidth + buttonSpacing;
-        float startXMode = (main.WIDTH - modeTotalWidth) / 2;
-        float modeY = modeTextY - buttonHeight - 10;
-
-        batch.draw(timeModeTexture, startXMode, modeY, buttonWidth, buttonHeight);
-        batch.draw(classicModeTexture, startXMode + buttonWidth + buttonSpacing, modeY, buttonWidth, buttonHeight);
-
-        float levelTextWidth = main.WIDTH * 0.2f;
-        float levelTextHeight = levelTexture.getHeight() * (levelTextWidth / levelTexture.getWidth());
-        float levelTextX = (main.WIDTH - levelTextWidth) / 2;
-        float levelTextY = modeY - levelTextHeight - 40;
+        batch.draw(timeModeTexture, timeBtnBound.x, timeBtnBound.y, timeBtnBound.width, timeBtnBound.height);
+        batch.draw(classicModeTexture, classicBtnBound.x, classicBtnBound.y, classicBtnBound.width, classicBtnBound.height);
         batch.draw(levelTexture, levelTextX, levelTextY, levelTextWidth, levelTextHeight);
-
-        float difficultyY = levelTextY - buttonHeight - 10;
-        float difficultyTotalWidth = 3 * buttonWidth + 2 * buttonSpacing;
-        float startXDiff = (main.WIDTH - difficultyTotalWidth) / 2;
-        batch.draw(easyBtnTexture, startXDiff, difficultyY, buttonWidth, buttonHeight);
-        batch.draw(mediumBtnTexture, startXDiff + buttonWidth + buttonSpacing, difficultyY, buttonWidth, buttonHeight);
-        batch.draw(hardBtnTexture, startXDiff + 2 * (buttonWidth + buttonSpacing), difficultyY, buttonWidth, buttonHeight);
-
-        float playerY = difficultyY - buttonHeight - 60;
-        batch.draw(singleBtnTexture, startXMode, playerY, buttonWidth, buttonHeight);
-        batch.draw(multiBtnTexture, startXMode + buttonWidth + buttonSpacing, playerY, buttonWidth, buttonHeight);
-
-        float createButtonWidth = main.WIDTH * 0.45f;
-        float createButtonHeight = createBtnTexture.getHeight() * (createButtonWidth / createBtnTexture.getWidth());
-        float createButtonX = (main.WIDTH - createButtonWidth) / 2;
-        float createButtonY = playerY - createButtonHeight - 50;
-        batch.draw(createBtnTexture, createButtonX, createButtonY, createButtonWidth, createButtonHeight);
-
-        float backBtnWidth = main.WIDTH * 0.18f;
-        float backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
-        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
-
-        float settingsBtnWidth = main.WIDTH * 0.09f;
-        float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) -10;
-        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
-
+        batch.draw(easyBtnTexture, easyBtnX, difficultyY, buttonWidth, buttonHeight);
+        batch.draw(mediumBtnTexture, mediumBtnX, difficultyY, buttonWidth, buttonHeight);
+        batch.draw(hardBtnTexture, hardBtnX, difficultyY, buttonWidth, buttonHeight);
+        batch.draw(singleBtnTexture, singleBtnX, playerY, buttonWidth, buttonHeight);
+        batch.draw(multiBtnTexture, multiBtnX, playerY, buttonWidth, buttonHeight);
+        batch.draw(createBtnTexture, createBtnX, createBtnY, createBtnWidth, createBtnHeight);
+        batch.draw(backBtnTexture, backBtnX, backBtnY, backBtnWidth, backBtnHeight);
+        batch.draw(settingsBtnTexture, settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
         batch.end();
+
+        stage.act(Gdx.graphics.getDeltaTime());
+        stage.draw();
     }
 
     public void dispose() {
@@ -141,5 +212,45 @@ public class CreateGameView {
         nicknameTexture.dispose();
         modeTexture.dispose();
         levelTexture.dispose();
+        stage.dispose();
     }
+
+    public OrthographicCamera getCamera() {
+        return camera;
+    }
+
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
+    }
+
+    public Stage getStage() {
+        return stage;
+    }
+
+
+    // Add getters for button bounds so the controller can use them
+    public Rectangle getBackBtnBound() { return backBtn; }
+    public Rectangle getSettingsBtn() { return settingsBtn; }
+    public String getNickname() { return nicknameField.getText(); }
+    public Rectangle getTimeBtnBound() { return timeBtnBound; }
+    public Rectangle getClassicBtnBound() { return classicBtnBound; }
+    public Rectangle getEasyBtnBound() { return easyBtnBound; }
+    public Rectangle getMediumBtnBound() { return mediumBtnBound; }
+    public Rectangle getHardBtnBound() { return hardBtnBound; }
+    public Rectangle getSingleBtnBound() { return singleBtnBound; }
+    public Rectangle getMultiBtnBound() { return multiBtnBound; }
+    public Rectangle getCreateBtnBound() { return createBtnBound; }
+
+    public void setSelectedMode(String mode) {
+        this.selectedMode = mode;
+    }
+    public void setSelectedLevel(String level) {
+        this.selectedLevel = level;
+    }
+
+    public void setSelectedPlayer(String player) {
+        this.selectedPlayer = player;
+    }
+
+
 }

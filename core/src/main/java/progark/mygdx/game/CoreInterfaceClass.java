@@ -2,6 +2,11 @@ package progark.mygdx.game;
 
 public class CoreInterfaceClass implements FirebaseInterface {
     @Override
+    public void createGame(String nickname, String mode, String level, String player) {
+
+    }
+
+    @Override
     public void SomeFunction() {
         System.out.println("Wubbbadubbbbba");
     }

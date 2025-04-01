@@ -12,6 +12,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class LobbyView {
+    //hei
 
     private Texture backgroundTexture;
     private Texture lobbyTitleTexture;
@@ -34,7 +35,7 @@ public class LobbyView {
     private BitmapFont font;
     private Stage stage;
 
-    public LobbyView() {
+    public LobbyView(OrthographicCamera camera) {
         // Load the textures (images)
         backgroundTexture = new Texture("gui/Backgrounds/Background2.png");
         lobbyTitleTexture = new Texture("gui/Titles/LobbyTitle.png");
@@ -46,7 +47,7 @@ public class LobbyView {
         backButtonTexture = new Texture("gui/Buttons/BackButton.png");
 
         // Setting up camera
-        camera = new OrthographicCamera();
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
