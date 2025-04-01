@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
@@ -23,11 +24,13 @@ public class LocalLeaderBoardView {
     private Texture leaderboardTitle;
     private BitmapFont playerFont;
     private Map<String, Integer> playerScoresMap;
+    private Rectangle exitButtonBounds;
+    private Boolean isExitButtonPressed = false;
     private Stage stage;
 
 
-    public LocalLeaderBoardView() {
-        camera = new OrthographicCamera();
+    public LocalLeaderBoardView(OrthographicCamera camera) {
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
@@ -38,8 +41,15 @@ public class LocalLeaderBoardView {
         exitButton = new Texture("gui/Buttons/ExitButton.png");
         leaderboardTitle = new Texture("gui/Titles/LeaderboardTitle.png");
 
-        playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
-        playerFont.getData();
+        playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
+        playerFont.getData().setScale(2.5f);
+
+        float buttonWidth = main.WIDTH / 2;
+        float buttonHeight = exitButton.getHeight() * (buttonWidth / exitButton.getWidth());
+        float buttonX = (main.WIDTH - buttonWidth) / 2;
+        float buttonY = (main.HEIGHT - main.HEIGHT * 0.9f) - buttonHeight;
+
+        exitButtonBounds = new Rectangle(buttonX, buttonY, buttonWidth, buttonHeight);
     }
 
     public void render(SpriteBatch batch) {
@@ -50,12 +60,31 @@ public class LocalLeaderBoardView {
 
         batch.begin();
         batch.draw(background, 0, 0, main.WIDTH, main.HEIGHT);
-        batch.draw(leaderboardFrame, 50, 200, 380, 500);
-        batch.draw(leaderboardTitle, 70, 615, 340, 60);
-        batch.draw(exitButton, 100, 80, 270, 50);
+
+        float frameWidth = main.WIDTH * 0.8f;
+        float frameHeight = main.HEIGHT * 0.7f;
+        float frameX = (main.WIDTH - frameWidth) / 2;
+        float frameY = (main.HEIGHT - frameHeight) / 2;
+        batch.draw(leaderboardFrame, frameX, frameY, frameWidth, frameHeight);
+
+        float originalTitleWidth = leaderboardTitle.getWidth();
+        float originalTitleHeight = leaderboardTitle.getHeight();
+        float titleWidth = frameWidth * 1.2f;
+        float titleHeight = (originalTitleHeight / originalTitleWidth) * titleWidth;
+        float titleX = frameX + (frameWidth - titleWidth) / 2;
+        float titleY = frameY + frameHeight;
+        batch.draw(leaderboardTitle, titleX, titleY, titleWidth, titleHeight);
+
+        if (isExitButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
+        } else {
+            batch.setColor(1, 1, 1, 1); // Normal color
+        }
+        batch.draw(exitButton, exitButtonBounds.x, exitButtonBounds.y, exitButtonBounds.width, exitButtonBounds.height);
+        batch.setColor(1, 1, 1, 1);
 
         if (playerScoresMap != null) {
-            int yPos = 590;
+            float yPos = titleY - exitButtonBounds.y;
             int place = 1;
 
             // Sort the player scores by score (high to low)
@@ -67,19 +96,30 @@ public class LocalLeaderBoardView {
                 String playerName = entry.getKey();
                 int playerScore = entry.getValue();
 
-                playerFont.draw(batch, String.valueOf(place), 80, yPos);
-                playerFont.draw(batch, playerName, 110, yPos);
-                playerFont.draw(batch, String.valueOf(playerScore), 350, yPos);
+                playerFont.draw(batch, String.valueOf(place) + ".", main.WIDTH/6, yPos);
+                playerFont.draw(batch, playerName, main.WIDTH/3.5f, yPos);
+                playerFont.draw(batch, String.valueOf(playerScore), main.WIDTH/1.35f, yPos);
 
-                yPos -= 30;
+                yPos -= titleHeight / 2;
                 place++;
             }
         }
+
         batch.end();
+        stage.act(Gdx.graphics.getDeltaTime());
+        stage.draw();
     }
 
     public void setMap(Map<String, Integer> playerScores) {
         this.playerScoresMap = playerScores;
+    }
+
+    public Rectangle getExitButtonBounds() {
+        return exitButtonBounds;
+    }
+
+    public void setExitButtonPressed(boolean pressed) {
+        isExitButtonPressed = pressed;
     }
 
     public void dispose() {
@@ -87,6 +127,7 @@ public class LocalLeaderBoardView {
         leaderboardTitle.dispose();
         leaderboardFrame.dispose();
         exitButton.dispose();
+        stage.dispose();
     }
 
     public Stage getStage(){
