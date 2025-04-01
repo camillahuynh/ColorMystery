@@ -42,13 +42,12 @@ public class SettingsController {
             }
 
             if (settingsView.getCrossButtonBounds().contains(touchPosition.x, touchPosition.y)) {
-                state.getStateManager().returnToPreviousState();
                 System.out.println("Closing settings..");
                 settingsView.setXbuttonpressed(true);
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        //hei
+                        state.getStateManager().returnToPreviousState();
                     }
                 }, 0.2f);
             }
