@@ -23,11 +23,11 @@ public class Game {
 
     public Game(Mode mode){
         this.decodingBoards = new ArrayList<>();
+        this.availableColors = new ArrayList<>();
         this.mode = mode;
         this.codeGenerator = new CodeGenerator(this);
         this.secretCode = codeGenerator.generateCode();
         this.codeEvaluator = new CodeEvaluator(this);
-        this.availableColors = new ArrayList<>();
     }
 
 
