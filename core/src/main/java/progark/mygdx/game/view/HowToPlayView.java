@@ -16,15 +16,12 @@ public class HowToPlayView {
 
     private Texture backgroundTexture;
     private Texture tutorialTitleTexture;
-    private Texture exitButtonTexture;
     private Texture settingsButtonTexture;
     private Texture backButtonTexture;
 
-    private Rectangle exitButtonBounds;
     private Rectangle settingsButtonBounds;
     private Rectangle backButtonBounds;
 
-    private boolean isExitButtonPressed = false;
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
 
@@ -39,7 +36,6 @@ public class HowToPlayView {
         // Load the textures (images)
         backgroundTexture = new Texture("gui/Backgrounds/Background3.png");
         tutorialTitleTexture = new Texture("gui/Titles/TutorialTitle.png");
-        exitButtonTexture = new Texture("gui/Buttons/ExitButton.png");
         settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
         backButtonTexture = new Texture("gui/Buttons/BackButton.png");
 
@@ -90,33 +86,11 @@ public class HowToPlayView {
         batch.draw(settingsButtonTexture, main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
         batch.setColor(buttonNormalColor);
 
-        // Size of exit button
-        float buttonWidth = main.WIDTH / 2;
-        float buttonHeight = exitButtonTexture.getHeight() * (buttonWidth / exitButtonTexture.getWidth());
-        float buttonX = (main.WIDTH - buttonWidth) / 2;
-
-        // Placing of exitButton
-        float buttonY = main.HEIGHT / 4;
-        if (isExitButtonPressed) {
-            batch.setColor(buttonSelectedColor);
-        } else {
-            batch.setColor(buttonNormalColor);
-        }
-        batch.draw(exitButtonTexture, buttonX, buttonY, buttonWidth, buttonHeight);
-        batch.setColor(buttonNormalColor);
 
         // Initialize button bounds
-        exitButtonBounds = new Rectangle(buttonX, buttonY, buttonWidth, buttonHeight);
         settingsButtonBounds = new Rectangle(main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
         backButtonBounds = new Rectangle(15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
         batch.end();
-    }
-
-    public Rectangle getExitButtonBounds() {
-        return exitButtonBounds;
-    }
-    public void setExitButtonPressed(boolean pressed){
-        this.isExitButtonPressed = pressed;
     }
 
     public Rectangle getBackButtonBounds() {
@@ -137,7 +111,6 @@ public class HowToPlayView {
 
     public void dispose() {
         backgroundTexture.dispose();
-        exitButtonTexture.dispose();
         settingsButtonTexture.dispose();
     }
 

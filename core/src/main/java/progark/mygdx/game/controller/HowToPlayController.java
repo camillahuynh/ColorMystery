@@ -45,16 +45,6 @@ public class HowToPlayController {
                     }
                 }, 0.2f);
             }
-
-            if (howToPlayView.getExitButtonBounds().contains(touchPos.x,touchPos.y)){
-                howToPlayView.setExitButtonPressed(true);
-                Timer.schedule(new Timer.Task() {
-                    @Override
-                    public void run() {
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
-                    }
-                }, 0.2f);
-            }
         }
     }
 
