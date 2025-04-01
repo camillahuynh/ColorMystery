@@ -1,5 +1,11 @@
 package progark.mygdx.game.controller;
 
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.states.SettingsState;
+import progark.mygdx.game.view.SettingsView;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
@@ -8,12 +14,32 @@ import progark.mygdx.game.manager.MusicManager;
 import progark.mygdx.game.view.SettingsView;
 
 public class SettingsController {
-    private final SettingsView settingsView;
-    private OrthographicCamera camera;
+    private SettingsState state;
+    private SettingsView settingsView;
+    FirebaseInterface _FBIC;
 
-    public SettingsController(SettingsView settingsView) {
-        this.settingsView = settingsView;
-        camera = new OrthographicCamera(); // endre til at camera hentes fra state?
+    public SettingsController(SettingsState state, FirebaseInterface _FBIC) {
+        this.state = state;
+        this.settingsView = new SettingsView(state.getCamera());
+    }
+
+    public void update(float dt) {
+        handleInput();
+    }
+    public void render(SpriteBatch sb) {
+        settingsView.render(sb);
+    }
+
+    public void dispose() {
+        settingsView.dispose();
+    }
+
+    public void enter() {
+
+    }
+
+    public void exit() {
+        dispose();
     }
 
     public void handleInput() {

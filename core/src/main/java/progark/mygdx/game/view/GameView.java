@@ -1,20 +1,23 @@
 package progark.mygdx.game.view;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import progark.mygdx.game.main;
 
-public class GameView implements Screen {
-    private final SpriteBatch batch;
+public class GameView {
+    private SpriteBatch batch;
     private final OrthographicCamera camera;
+    private final Stage stage;
+
     private final Texture colorMysteryLogo;
     private final Texture backgroundTexture;
-    private final Texture backButtonTexture;
-    private final Texture settingsButtonTexture;
-
+    private final Texture backBtnTexture;
+    private final Texture settingsBtnTexture;
     private final Texture holeTexture;
     private final Texture boardTexture;
     private final Texture chooseColorTexture;
@@ -23,24 +26,27 @@ public class GameView implements Screen {
     private final int pegSelectorSize = 100;
     private final int numHolesPerGuess;
     private final int totalRows = 12;
+    private float codePegHoleSize;
 
     public GameView(int numHolesPerGuess) {
-        this.numHolesPerGuess = numHolesPerGuess;
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
+        stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Gdx.input.setInputProcessor(stage);
 
-        this.batch = new SpriteBatch();
-        this.camera = new OrthographicCamera();
-        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        this.numHolesPerGuess = numHolesPerGuess;
 
         colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
-        backButtonTexture = new Texture("gui/Buttons/BackButton.png");
-        settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
+        backBtnTexture = new Texture("gui/Buttons/BackButton.png");
+        settingsBtnTexture = new Texture("gui/Buttons/SettingsButton.png");
 
         holeTexture = new Texture("gui/Pegs/PegHole.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
         chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
 
-        colorPegs = new Texture[] {
+        colorPegs = new Texture[]{
             new Texture("gui/Pegs/RedPeg.png"),
             new Texture("gui/Pegs/GreenPeg.png"),
             new Texture("gui/Pegs/BluePeg.png"),
@@ -51,8 +57,8 @@ public class GameView implements Screen {
         };
     }
 
-    @Override
-    public void render(float delta) {
+    public void render(SpriteBatch batch) {
+        this.batch = batch;
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
@@ -67,83 +73,80 @@ public class GameView implements Screen {
     }
 
     private void drawInitialization() {
-        float backBtnWidth = Gdx.graphics.getWidth()/8;
-        float backBtnHeight = 130;
+        float backBtnWidth = main.WIDTH * 0.18f;
+        float backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
+        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
 
-        float settingsBtnWidth = Gdx.graphics.getWidth()/10;
-        float settingsBtnHeight = Gdx.graphics.getWidth()/10;
+        float settingsBtnWidth = main.WIDTH * 0.09f;
+        float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) -10;
+        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
 
-        batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        batch.draw(colorMysteryLogo, 30, (Gdx.graphics.getHeight()/7)*6, Gdx.graphics.getWidth()-50, 200);
-        batch.draw(backButtonTexture, 15, Gdx.graphics.getHeight() - backBtnHeight - 10, backBtnWidth, backBtnHeight);
-        batch.draw(settingsButtonTexture, Gdx.graphics.getWidth() - settingsBtnWidth - 10, Gdx.graphics.getHeight() - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
-
+        batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
+        batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT/14);
+        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
+        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
     }
 
     private void drawBoard() {
-        batch.draw(boardTexture, 50, Gdx.graphics.getHeight()/8, Gdx.graphics.getWidth() - 100, (Gdx.graphics.getHeight()/4)*3);
-        batch.draw(chooseColorTexture, 50, Gdx.graphics.getWidth()/20, Gdx.graphics.getWidth() - 100, Gdx.graphics.getWidth()/7);
+        batch.draw(boardTexture, 50, main.HEIGHT / 8f, main.WIDTH - 100, (main.HEIGHT / 4f) * 3);
+        batch.draw(chooseColorTexture, 50, main.WIDTH / 20f, main.WIDTH - 100, main.WIDTH / 7f);
 
-        int screenWidth = Gdx.graphics.getWidth();
-        int screenHeight = Gdx.graphics.getHeight();
+        float screenWidth = main.WIDTH;
+        float screenHeight = main.HEIGHT;
 
-        int codePegHoleSize = screenHeight / 25;
-        int keyPegHoleSize = screenHeight / 65;
-        int gapX = codePegHoleSize / 3;
-        int gapY = codePegHoleSize / 2;
+        codePegHoleSize = main.HEIGHT / 25f;
+        float keyPegHoleSize = screenHeight / 65f;
+        float gapX = codePegHoleSize / 3;
+        float gapY = codePegHoleSize / 2;
 
-        int boardWidth = numHolesPerGuess * codePegHoleSize + (numHolesPerGuess - 1) * gapX;
-        int startX = (screenWidth - boardWidth - 150) / 2;
-
-        int boardHeight = totalRows * codePegHoleSize + (totalRows - 1) * gapY;
-        int startY = screenHeight/7;
+        float boardWidth = numHolesPerGuess * codePegHoleSize + (numHolesPerGuess - 1) * gapX;
+        float startX = (screenWidth - boardWidth - 150) / 2;
+        float startY = screenHeight / 7f;
 
         for (int row = 0; row < totalRows; row++) {
             for (int col = 0; col < numHolesPerGuess; col++) {
-                int x = startX + col * (codePegHoleSize + gapX);
-                int y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
+                float x = startX + col * (codePegHoleSize + gapX);
+                float y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
                 batch.draw(holeTexture, x, y, codePegHoleSize, codePegHoleSize);
             }
-            drawKeyPegs(startX + boardWidth + 50, startY + row * (codePegHoleSize + gapY), row, codePegHoleSize, keyPegHoleSize);
+            float y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
+            drawKeyPegs(startX + boardWidth + 50, y, row, codePegHoleSize, keyPegHoleSize);
         }
     }
 
-    private void drawKeyPegs(int startX, int startY, int row, int codePegHoleSize, int keyPegHoleSize) {
-        int pegsInRow = (numHolesPerGuess == 4) ? 2 : (numHolesPerGuess == 5 ? 3 : 3);
-        int pegsInColumn = numHolesPerGuess / pegsInRow;
-
-        int xBase = startX;
-        int yBase = startY + (codePegHoleSize - keyPegHoleSize);
+    private void drawKeyPegs(float startX, float startY, int row, float codePegHoleSize, float keyPegHoleSize) {
+        int pegsInRow = (numHolesPerGuess == 4) ? 2 : 3;
+        float xBase = startX;
+        float yBase = startY + (codePegHoleSize - keyPegHoleSize);
 
         for (int i = 0; i < numHolesPerGuess; i++) {
-            int x = xBase + (i % pegsInRow) * (keyPegHoleSize + 10);
-            int y = yBase - (i / pegsInRow) * (keyPegHoleSize + 10);
+            float x = xBase + (i % pegsInRow) * (keyPegHoleSize + 10);
+            float y = yBase - (i / pegsInRow) * (keyPegHoleSize + 10);
             batch.draw(holeTexture, x, y, keyPegHoleSize, keyPegHoleSize);
         }
     }
 
     private void drawColorSelection() {
-        int screenWidth = Gdx.graphics.getWidth();
-        int screenHeight = Gdx.graphics.getHeight();
-
+        float screenWidth = main.WIDTH;
         int spacing = 40;
-        int totalWidth = colorPegs.length * pegSelectorSize + (colorPegs.length - 1) * spacing;
-        int startX = (screenWidth - totalWidth) / 2;
+        int totalWidth = colorPegs.length * (int)codePegHoleSize + (colorPegs.length - 1) * spacing;
+        float startX = (screenWidth - totalWidth) / 2f;
         int y = 80;
 
         for (int i = 0; i < colorPegs.length; i++) {
-            int x = startX + i * (pegSelectorSize + spacing);
-            batch.draw(colorPegs[i], x, y, pegSelectorSize, pegSelectorSize);
+            float x = startX + i * (codePegHoleSize + spacing);
+            batch.draw(colorPegs[i], x, y, codePegHoleSize, codePegHoleSize);
         }
     }
 
-    @Override public void resize(int width, int height) {}
-    @Override public void show() {}
-    @Override public void hide() {}
-    @Override public void pause() {}
-    @Override public void resume() {}
+    public Stage getStage() {
+        return this.stage;
+    }
 
-    @Override
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
+    }
+
     public void dispose() {
         batch.dispose();
         holeTexture.dispose();

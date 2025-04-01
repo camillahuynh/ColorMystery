@@ -4,23 +4,23 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.HashMap;
 
+
 public class Color {
     private static final Map<String, Color> COLORS = new HashMap<>();
     private static final Map<String, String> COLOR_TO_FIGURE = Map.of(
-            "red", "circle",
-            "white", "diamond",
-            "blue", "square",
-            "green", "triangle",
-            "yellow", "star",
-            "orange", "hexagon",
-            "purple", "pentagon",
-            "black", "cross",
-            "pink", "heart");
+        "red", "circle",
+        "white", "diamond",
+        "blue", "square",
+        "green", "triangle",
+        "yellow", "star",
+        "orange", "hexagon",
+        "purple", "pentagon",
+        "black", "cross",
+        "pink", "heart");
 
     private final String colorName;
     private final String figure;
 
-    // Private constructor to prevent direct instantiation
     private Color(String colorName) {
         this.colorName = colorName;
         this.figure = COLOR_TO_FIGURE.get(colorName);
@@ -33,10 +33,16 @@ public class Color {
         return COLORS.computeIfAbsent(colorName, Color::new);
     }
 
+    /**
+     * @return the name of this color
+     */
     public String getColorName() {
         return this.colorName;
     }
 
+    /**
+     * @return the figure of this color
+     */
     public String getFigure() {
         return this.figure;
     }

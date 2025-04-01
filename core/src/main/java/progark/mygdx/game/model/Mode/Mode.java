@@ -99,7 +99,6 @@ public abstract class Mode {
             "mode='" + mode + '\'' +
             ", numColors=" + numColors +
             ", numPegs=" + numPegs +
-            ", isColorBlind=" +
             '}';
     }
 }

@@ -45,7 +45,7 @@ public class CodePeg implements PegInterface {
      */
     public void setColor(String color) {
         if (!isAllowedColor(color)) {
-            throw new IllegalArgumentException("Invalid color as codepeg: " + color);
+            throw new IllegalArgumentException("Invalid color as code peg: " + color);
         }
         this.color = ALLOWED_COLORS.stream()
             .filter(c -> c.getColorName().equals(color))

@@ -46,7 +46,7 @@ public class CodeGenerator {
 
         PegCombination pegCombination = new PegCombination(numPegs);
         for (int i = 0; i < numPegs; i++) {
-            pegCombination.setCodePeg(new CodePeg(secretCodeColors.get(i)), i);
+            pegCombination.setPegPosition(new CodePeg(secretCodeColors.get(i)), i);
         }
         return pegCombination;
     }
@@ -54,7 +54,7 @@ public class CodeGenerator {
     /**
      * @return list of colors as string possible to choose as code peg in the game
      */
-    private List<String> selectGameColors(int numColors) {
+    public List<String> selectGameColors(int numColors) {
         List<String> availableColors = new ArrayList<>(VALID_COLORS);
         Collections.shuffle(availableColors, rand);
         return availableColors.subList(0, numColors);
@@ -73,6 +73,6 @@ public class CodeGenerator {
 
     @Override
     public String toString() {
-        return "CodeGenerator{game=" + game.getMode().getClass().getSimpleName() + "}";
+        return "CodeGenerator{game=" + game + "}";
     }
 }
