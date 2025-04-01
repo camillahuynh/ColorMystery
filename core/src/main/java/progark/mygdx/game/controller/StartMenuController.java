@@ -14,8 +14,6 @@ import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.StartMenuView;
 
 public class StartMenuController{
-    private boolean howToPlayIsClicked;
-    private boolean goToGameIsClicked;
     private StartMenuView startMenuView;
     private StartMenuState state;
     private FirebaseInterface _FBIC;
