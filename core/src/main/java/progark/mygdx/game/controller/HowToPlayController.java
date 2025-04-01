@@ -8,7 +8,6 @@ import com.badlogic.gdx.utils.Timer;
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.HowToPlayState;
 import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.HowToPlayView;
 
 public class HowToPlayController {

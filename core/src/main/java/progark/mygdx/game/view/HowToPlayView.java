@@ -12,8 +12,6 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class HowToPlayView {
-    //hei
-
     private Texture backgroundTexture;
     private Texture tutorialTitleTexture;
     private Texture settingsButtonTexture;
