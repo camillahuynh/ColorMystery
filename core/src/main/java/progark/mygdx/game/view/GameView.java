@@ -19,6 +19,7 @@ public class GameView {
     private final Texture backBtnTexture;
     private final Texture settingsBtnTexture;
     private final Texture holeTexture;
+    private final Texture ringAroundHoleTexture;
     private final Texture boardTexture;
     private final Texture chooseColorTexture;
     private final Texture[] colorPegs;
@@ -27,6 +28,9 @@ public class GameView {
     private final int numHolesPerGuess;
     private final int totalRows = 12;
     private float codePegHoleSize;
+
+    private int selectedRow = -1;
+    private int selectedCol = -1;
 
     public GameView(int numHolesPerGuess) {
         camera = new OrthographicCamera();
@@ -43,6 +47,7 @@ public class GameView {
         settingsBtnTexture = new Texture("gui/Buttons/SettingsButton.png");
 
         holeTexture = new Texture("gui/Pegs/PegHole.png");
+        ringAroundHoleTexture = new Texture("gui/Pegs/BlackRing.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
         chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
 
@@ -83,8 +88,6 @@ public class GameView {
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT/14);
-        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
-        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
     }
 
     private void drawBoard() {
@@ -108,6 +111,12 @@ public class GameView {
                 float x = startX + col * (codePegHoleSize + gapX);
                 float y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
                 batch.draw(holeTexture, x, y, codePegHoleSize, codePegHoleSize);
+
+                // Draw highlight ring if this is the selected hole
+                if (row == selectedRow && col == selectedCol) {
+                    float ringSize = codePegHoleSize + 10;
+                    batch.draw(ringAroundHoleTexture, x - 5, y - 5, ringSize, ringSize);
+                }
             }
             float y = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
             drawKeyPegs(startX + boardWidth + 50, y, row, codePegHoleSize, keyPegHoleSize);
@@ -150,10 +159,20 @@ public class GameView {
     public void dispose() {
         batch.dispose();
         holeTexture.dispose();
+        ringAroundHoleTexture.dispose();
         boardTexture.dispose();
         backgroundTexture.dispose();
         for (Texture peg : colorPegs) {
             peg.dispose();
         }
+    }
+
+    public OrthographicCamera getCamera() {
+        return camera;
+    }
+
+    public void setSelectedHole(int row, int col) {
+        this.selectedRow = row;
+        this.selectedCol = col;
     }
 }
