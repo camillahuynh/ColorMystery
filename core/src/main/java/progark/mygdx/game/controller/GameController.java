@@ -96,15 +96,39 @@ public class GameController extends InputAdapter {
         float buttonHeight = gameView.getGuessButtonHeight();
 
         if (x >= buttonX && x <= buttonX + buttonWidth && y >= buttonY && y <= buttonY + buttonHeight) {
+            // Create a completely new PegCombination with new CodePeg objects
             PegCombination completedRow = new PegCombination(game.getMode().getNumPegs());
             for (int i = 0; i < game.getMode().getNumPegs(); i++) {
-                completedRow.setPegPosition(currentRow.getPegCombination().get(i), i);
+                CodePeg originalPeg = (CodePeg) currentRow.getPegCombination().get(i);
+                if (originalPeg != null) {
+                    CodePeg newPeg = new CodePeg(originalPeg.getColor().getColorName());
+                    completedRow.setPegPosition(newPeg, i);
+                }
             }
 
+            // Submit the completed row
             board.addCodePegCombination(completedRow);
 
+            // Clear the old row and add a new empty one
+            board.getCodePegs().remove(selectedRow);
+            board.getCodePegs().add(selectedRow, completedRow);
+
+            // Move to next row and ensure it's empty
             selectedRow++;
             selectedCol = -1;
+
+            // Create a new empty row if needed
+            if (selectedRow < totalRows) {
+                while (board.getCodePegs().size() <= selectedRow) {
+                    board.getCodePegs().add(new PegCombination(game.getMode().getNumPegs()));
+                }
+                // Replace the new row width an emty one
+                PegCombination emptyRow = new PegCombination(game.getMode().getNumPegs());
+                if (board.getCodePegs().size() > selectedRow) {
+                    board.getCodePegs().remove(selectedRow);
+                }
+                board.getCodePegs().add(selectedRow, emptyRow);
+            }
 
             gameView.setSelectedHole(-1, -1);
             gameView.setPegRows(board.getCodePegs());
