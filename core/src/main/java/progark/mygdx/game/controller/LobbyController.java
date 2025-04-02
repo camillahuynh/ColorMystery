@@ -3,23 +3,29 @@ package progark.mygdx.game.controller;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.Player;
 import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.LobbyView;
-import progark.mygdx.game.view.SettingsView;
 
 public class LobbyController {
     private LobbyState state;
     private LobbyView lobbyView;
+
     FirebaseInterface _FBIC;
 
-    public LobbyController(LobbyState state, FirebaseInterface _FBIC) {
+    public LobbyController(LobbyState state, FirebaseInterface _FBIC, Game game) {
         this.state = state;
+        this._FBIC = _FBIC;
         this.lobbyView = new LobbyView(state.getCamera());
+        _FBIC.createGame(game.getPin(), game);
     }
 
     public void handleInput() {
@@ -28,15 +34,47 @@ public class LobbyController {
             state.getCamera().unproject(touchPos);
 
             if (lobbyView.getBackButtonBounds().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().returnToPreviousState();
+                lobbyView.setBackButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        lobbyView.setBackButtonPressed(false);
+                        state.getStateManager().returnToPreviousState();
+                    }
+                }, 0.5f);
             }
 
             if (lobbyView.getSettingsButtonBounds().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                lobbyView.setSettingsButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        lobbyView.setSettingsButtonPressed(false);
+                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
             }
 
             if (lobbyView.getExitButtonBounds().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                lobbyView.setExitButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        lobbyView.setExitButtonPressed(false);
+                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
+            }
+
+            if (lobbyView.getStartGameButtonBounds().contains(touchPos.x, touchPos.y)) {
+                lobbyView.setStartGameButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        lobbyView.setStartGameButtonPressed(false);
+                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
             }
         }
     }
