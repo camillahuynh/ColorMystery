@@ -19,7 +19,7 @@ public class Game {
     private final PegCombination secretCode;
     private final CodeGenerator codeGenerator;
     private final CodeEvaluator codeEvaluator;
-    private final List<String> availableColors;
+    private List<String> availableColors;
     private boolean singleplayer;
     private final String pincode;
 
@@ -27,13 +27,14 @@ public class Game {
     public Game(Mode mode){
         this.decodingBoards = new ArrayList<>();
         this.mode = mode;
+        this.availableColors = new ArrayList<>();
         this.codeGenerator = new CodeGenerator(this);
         this.secretCode = codeGenerator.generateCode();
         this.codeEvaluator = new CodeEvaluator(this);
-        this.availableColors = codeGenerator.selectGameColors(mode.getNumPegs());
         this.singleplayer = true;
         this.pincode = generatePincode();
     }
+
 
     /**
      * @return all the decoding boards related to this game in an unmodifiable list (read-only)
@@ -107,6 +108,15 @@ public class Game {
     }
 
     /**
+     * @param availableColors
+     * set the list of available colors to the given input
+     */
+    public void setAvailableColors(List<String> availableColors){
+        this.availableColors = availableColors;
+    }
+
+
+    /**
      * @return a list of players of this game
      */
     public List<Player> getPlayers() {
@@ -145,6 +155,7 @@ public class Game {
         return "Game{" +
             "players=" + getPlayers() +
             ", mode=" + (mode != null ? mode.toString() : "null") +
+            ", secret code=" + secretCode +
             ", available colors=" + (availableColors != null ? availableColors.toString() : "null") +
             ", decoding boards=" + (getDecodingBoards() != null ?
             getDecodingBoards().stream()
@@ -157,7 +168,7 @@ public class Game {
 
     public static void main(String[] args) {
         // Step 1: Initialize the game with a mode
-        Mode easy = new EasyMode();  // Assuming EasyMode extends Mode
+        Mode easy = new EasyMode();
         Game myGame = new Game(easy);
         Player player = new Player();
         player.setName("Nath");
