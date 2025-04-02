@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.Random;
 
 import progark.mygdx.game.model.Mode.EasyMode;
 import progark.mygdx.game.model.Mode.Mode;
@@ -19,6 +20,9 @@ public class Game {
     private final CodeGenerator codeGenerator;
     private final CodeEvaluator codeEvaluator;
     private final List<String> availableColors;
+    private boolean singleplayer;
+    private final String pincode;
+
 
     public Game(Mode mode){
         this.decodingBoards = new ArrayList<>();
@@ -27,6 +31,8 @@ public class Game {
         this.secretCode = codeGenerator.generateCode();
         this.codeEvaluator = new CodeEvaluator(this);
         this.availableColors = codeGenerator.selectGameColors(mode.getNumPegs());
+        this.singleplayer = true;
+        this.pincode = generatePincode();
     }
 
     /**
@@ -43,6 +49,13 @@ public class Game {
     public void addDecodingBoard(DecodingBoard decodingBoard) {
         this.decodingBoards.add(decodingBoard);
     }
+    /**
+     * @return a generated random pincode.
+     */
+    public String generatePincode(){
+        Random random = new Random();
+        return String.format("%04d", random.nextInt(10000));
+    }
 
     /**
      * @return the mode of the game
@@ -51,6 +64,27 @@ public class Game {
         return mode;
     }
 
+    /**
+     * @return the pincode
+     */
+    public String getPin() {
+        return this.pincode;
+    }
+
+    /**
+     * @param isSingleplayer
+     * Sets multiplayer or singleplayer
+     */
+    public void setSingleplayer(boolean isSingleplayer){
+        this.singleplayer = isSingleplayer;
+    }
+
+    /**
+     * @return singleplayer or multiplayer
+     */
+    public boolean getSingleplayer(){
+        return this.singleplayer;
+    }
     /**
      * @return the secret code of the game
      */
