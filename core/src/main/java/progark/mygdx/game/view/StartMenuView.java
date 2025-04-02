@@ -30,7 +30,6 @@ public class StartMenuView {
     private boolean isSettingsBtnPressed = false;
 
     public StartMenuView(OrthographicCamera camera) {
-        //camera = new OrthographicCamera();
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
