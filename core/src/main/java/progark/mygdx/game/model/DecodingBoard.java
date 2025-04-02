@@ -173,8 +173,7 @@ public class DecodingBoard {
     @Override
     public String toString() {
         return "DecodingBoard {" +
-            //"game=" + game +
-            ", player=" + player +
+            "player=" + player +
             ", keyPegs=" + keyPegs +
             ", codePegs=" + codePegs +
             ", isSolved=" + isSolved +

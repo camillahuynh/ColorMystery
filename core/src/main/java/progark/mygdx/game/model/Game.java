@@ -121,6 +121,7 @@ public class Game {
         return "Game{" +
             "players=" + getPlayers() +
             ", mode=" + (mode != null ? mode.toString() : "null") +
+            ", secret code=" + secretCode +
             ", available colors=" + (availableColors != null ? availableColors.toString() : "null") +
             ", decoding boards=" + (getDecodingBoards() != null ?
             getDecodingBoards().stream()
