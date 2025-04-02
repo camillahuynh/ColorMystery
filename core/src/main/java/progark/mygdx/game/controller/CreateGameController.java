@@ -1,11 +1,17 @@
 package progark.mygdx.game.controller;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.DecodingBoard;
+import progark.mygdx.game.model.Mode.EasyMode;
+import progark.mygdx.game.model.Mode.HardMode;
+import progark.mygdx.game.model.Mode.MediumMode;
+import progark.mygdx.game.model.Mode.Mode;
+import progark.mygdx.game.model.Player;
+import progark.mygdx.game.model.Game;
 import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
@@ -17,6 +23,9 @@ public class CreateGameController {
     private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
     private Game game;
+    private Mode selectedMode;
+    private Player player;
+    private DecodingBoard board;
 
     public CreateGameController(CreateGameState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -59,12 +68,30 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, createGameView.getNickname(), createGameView.getPin(), createGameView.getSelectedMode(), createGameView.getSelectedLevel(), createGameView.getSelectedPlayer()));
+                switch (createGameView.getSelectedLevel()) {
+                    case "easy":
+                        selectedMode = new EasyMode();
+                        break;
+                    case "medium":
+                        selectedMode = new MediumMode();
+                        break;
+                    case "hard":
+                        selectedMode = new HardMode();
+                        break;
+                    default:
+                        selectedMode = new EasyMode(); // fallback
+                }
                 System.out.println(createGameView.getNickname());
                 System.out.println(createGameView.getPin());
                 System.out.println(createGameView.getSelectedLevel());
                 System.out.println(createGameView.getSelectedMode());
                 System.out.println(createGameView.getSelectedPlayer());
+                game = new Game(selectedMode);
+                player = new Player();
+                player.setName(createGameView.getNickname());
+                board = new DecodingBoard(game, player);
+                game.addDecodingBoard(board);
+                state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, game));
             }
         }
     }

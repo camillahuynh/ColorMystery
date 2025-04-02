@@ -15,6 +15,8 @@ import java.util.Map;
 
 import progark.mygdx.game.DataHolderClass;
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.Player;
 
 public class AndroidInterfaceClass implements FirebaseInterface {
     FirebaseDatabase database;
@@ -27,23 +29,31 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     }
 
     @Override
-    public void createGame(String nickname, String pin, String mode, String level, String player) {
-        DatabaseReference lobbyReference = database.getReference("lobby").child(pin);
+    public void createGame(String pin, Game game) {
+        DatabaseReference gameRef = database.getReference("games").child(pin);
+        Map<String, Object> gameData = new HashMap<>();
+        gameData.put("pin", pin);
+        gameData.put("mode", game.getMode().getMode());
+        gameData.put("numColors", game.getMode().getNumColors());
+        gameData.put("numPegs", game.getMode().getNumPegs());
+        gameData.put("availableColors", game.getAvailableColors());
+        if (!game.getPlayers().isEmpty()) {
+            Player host = game.getPlayers().get(0);
+            Map<String, Object> hostData = new HashMap<>();
+            hostData.put("name", host.getName());
+            hostData.put("score", host.getScore());
+            hostData.put("isColorblind", host.getIsColorblind());
+            gameData.put("host", hostData);
+        }
+        // Store secret code as list of peg colors (if needed)
+        //gameData.put("secretCode", game.getSecretCode());
 
-        Map<String, Object> newGamedata = new HashMap<>();
-        newGamedata.put("pin", pin);
-        newGamedata.put("hostNickname", nickname);
-        newGamedata.put("gameStarted", false);
-        newGamedata.put("mode", mode);   // You had "level" here but should store mode separately
-        newGamedata.put("level", level);
-        newGamedata.put("playerType", player); // Store player mode: single/multi
-
-        lobbyReference.setValue(newGamedata)
+        gameRef.setValue(gameData)
             .addOnSuccessListener(aVoid -> {
-                Log.d("FIREBASE", "Game created successfully!");
+                Log.d("FIREBASE", "Game model saved successfully.");
             })
             .addOnFailureListener(e -> {
-                Log.e("FIREBASE", "Failed to create game", e);
+                Log.e("FIREBASE", "Failed to save game model", e);
             });
     }
 
