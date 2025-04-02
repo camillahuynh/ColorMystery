@@ -7,8 +7,10 @@ import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.CreateGameState;
+import progark.mygdx.game.states.HowToPlayState;
 import progark.mygdx.game.states.JoinGameState;
 import progark.mygdx.game.states.LobbyState;
+import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.StartMenuView;
@@ -17,7 +19,6 @@ public class StartMenuController{
     private StartMenuView startMenuView;
     private StartMenuState state;
     private FirebaseInterface _FBIC;
-
 
     public StartMenuController(StartMenuState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -53,6 +54,27 @@ public class StartMenuController{
                 }, 0.5f);
             }
 
+            if (startMenuView.getTutorialButtonBounds().contains(touchPos.x, touchPos.y)) {
+                startMenuView.setTutorialBtnPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        startMenuView.setTutorialBtnPressed(false);
+                        state.getStateManager().setState(new HowToPlayState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
+            }
+
+            if (startMenuView.getSettingsButtonBounds().contains(touchPos.x, touchPos.y)) {
+                startMenuView.setSettingsBtnPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        startMenuView.setSettingsBtnPressed(false);
+                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.5f);
+            }
         }
     }
 

@@ -16,8 +16,6 @@ import progark.mygdx.game.view.JoinGameView;
 import progark.mygdx.game.view.StartMenuView;
 
 public class JoinGameController{
-    private boolean howToPlayIsClicked;
-    private boolean goToGameIsClicked;
     private JoinGameView joinGameView;
     private JoinGameState state;
     private FirebaseInterface _FBIC;
@@ -36,12 +34,27 @@ public class JoinGameController{
             state.getCamera().unproject(touchPos);
 
             if (joinGameView.getBackButtonBounds().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                joinGameView.setBackButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        joinGameView.setBackButtonPressed(false);
+                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.2f);
             }
 
             if (joinGameView.getSettingsButtonBounds().contains(touchPos.x,touchPos.y)){
-                state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                joinGameView.setSettingsButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        joinGameView.setSettingsButtonPressed(false);
+                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.2f);
             }
+
             if (joinGameView.getJoinGameBounds().contains(touchPos.x, touchPos.y)){
                 if (joinGameView.isNicknameEntered() && joinGameView.isPinEntered()){
                     joinGameView.setJoinButtonPressed(true);
@@ -51,13 +64,9 @@ public class JoinGameController{
                             joinGameView.setJoinButtonPressed(false);
                             state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
-                    }, 0.5f);
+                    }, 0.2f);
                 }
-
-
             }
-
-
         }
     }
 
