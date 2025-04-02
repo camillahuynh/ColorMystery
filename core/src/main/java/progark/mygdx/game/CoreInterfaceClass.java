@@ -34,4 +34,9 @@ public class CoreInterfaceClass implements FirebaseInterface {
     public void SetValueInDb(String target, String value) {
 
     }
+
+    @Override
+    public void listenForPlayers(String pin, PlayerUpdateListener listener) {
+
+    }
 }

@@ -113,7 +113,15 @@ public class CreateGameController {
                 player.setName(createGameView.getNickname());
                 board = new DecodingBoard(game, player);
                 game.addDecodingBoard(board);
-                state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, game));
+                if (createGameView.getSelectedPlayer().equals("multi")){
+                    game.setSingleplayer(false);
+                    state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, game));
+                }
+                if (createGameView.getSelectedPlayer().equals("single")){
+                    //state.getStateManager().setState(new GamePlayState(state.getStateManager(), -FBIC));
+                }
+
+
             }
         }
     }
