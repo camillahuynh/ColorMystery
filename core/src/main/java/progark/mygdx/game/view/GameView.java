@@ -13,6 +13,7 @@ import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 
 import java.util.List;
+import java.util.Objects;
 
 public class GameView {
     private SpriteBatch batch;
@@ -40,6 +41,7 @@ public class GameView {
     private List<String> availableColorNames;
 
     private float guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight;
+    private int activeGuessRow = -1;
 
     public GameView(int numHolesPerGuess, List<String> availableColorNames) {
         camera = new OrthographicCamera();
@@ -152,16 +154,23 @@ public class GameView {
             drawKeyPegs(startX + boardWidth + 50, y, row, codePegHoleSize, keyPegHoleSize);
         }
 
-        if (selectedRow >= 0 && selectedRow < totalRows) {
-            guessButtonHeight = codePegHoleSize;
-            float aspectRatio = (float) guessBtnTexture.getWidth() / guessBtnTexture.getHeight();
-            guessButtonWidth = guessButtonHeight * aspectRatio;
+        if (pegRows != null && activeGuessRow >= 0 && activeGuessRow < pegRows.size()) {
+            PegCombination row = pegRows.get(activeGuessRow);
+            boolean isFilled = row.getPegCombination().stream().allMatch(Objects::nonNull);
 
-            guessButtonX = startX + boardWidth + 50;
-            guessButtonY = startY + (totalRows - 1 - selectedRow) * (codePegHoleSize + gapY);
+            if (isFilled) {
+                guessButtonHeight = codePegHoleSize;
+                float aspectRatio = (float) guessBtnTexture.getWidth() / guessBtnTexture.getHeight();
+                guessButtonWidth = guessButtonHeight * aspectRatio;
 
-            batch.draw(guessBtnTexture, guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight);
+                guessButtonX = startX + boardWidth + 50;
+                guessButtonY = startY + (totalRows - 1 - activeGuessRow) * (codePegHoleSize + gapY);
+
+                batch.draw(guessBtnTexture, guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight);
+            }
+
         }
+
     }
 
     private void drawKeyPegs(float startX, float startY, int row, float codePegHoleSize, float keyPegHoleSize) {
@@ -227,6 +236,11 @@ public class GameView {
         this.selectedRow = row;
         this.selectedCol = col;
     }
+
+    public void setActiveGuessRow(int row) {
+        this.activeGuessRow = row;
+    }
+
     public float getGuessButtonX() { return guessButtonX; }
     public float getGuessButtonY() { return guessButtonY; }
     public float getGuessButtonWidth() { return guessButtonWidth; }

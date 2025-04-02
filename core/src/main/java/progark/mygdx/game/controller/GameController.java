@@ -30,6 +30,7 @@ public class GameController extends InputAdapter {
 
     private int selectedRow = -1;
     private int selectedCol = -1;
+    private int activeGuessRow = 0;
 
     public GameController(GamePlayState gameState, Mode mode, Player player) {
         this.gameState = gameState;
@@ -51,8 +52,10 @@ public class GameController extends InputAdapter {
         startY = screenHeight / 7f;
 
         selectedRow = 0;
-        selectedCol = -1;
-        gameView.setSelectedHole(-1, -1);
+        selectedCol = 0;
+        activeGuessRow = 0;
+        gameView.setSelectedHole(0, 0);
+        gameView.setActiveGuessRow(activeGuessRow);
     }
 
     public void update(float dt) {
@@ -84,9 +87,9 @@ public class GameController extends InputAdapter {
     }
 
     private boolean checkGuessButtonPress(float x, float y) {
-        if (selectedRow == -1 || board.getCodePegs().size() <= selectedRow) return false;
+        if (activeGuessRow == -1 || board.getCodePegs().size() <= activeGuessRow) return false;
 
-        PegCombination currentRow = board.getCodePegs().get(selectedRow);
+        PegCombination currentRow = board.getCodePegs().get(activeGuessRow);
         boolean isRowFilled = currentRow.getPegCombination().stream().allMatch(Objects::nonNull);
         if (!isRowFilled) return false;
 
@@ -96,7 +99,6 @@ public class GameController extends InputAdapter {
         float buttonHeight = gameView.getGuessButtonHeight();
 
         if (x >= buttonX && x <= buttonX + buttonWidth && y >= buttonY && y <= buttonY + buttonHeight) {
-            // Create a completely new PegCombination with new CodePeg objects
             PegCombination completedRow = new PegCombination(game.getMode().getNumPegs());
             for (int i = 0; i < game.getMode().getNumPegs(); i++) {
                 CodePeg originalPeg = (CodePeg) currentRow.getPegCombination().get(i);
@@ -106,32 +108,26 @@ public class GameController extends InputAdapter {
                 }
             }
 
-            // Submit the completed row
             board.addCodePegCombination(completedRow);
+            board.getCodePegs().remove(activeGuessRow);
+            board.getCodePegs().add(activeGuessRow, completedRow);
 
-            // Clear the old row and add a new empty one
-            board.getCodePegs().remove(selectedRow);
-            board.getCodePegs().add(selectedRow, completedRow);
+            activeGuessRow++;
+            selectedRow = activeGuessRow;
+            selectedCol = 0;
 
-            // Move to next row and ensure it's empty
-            selectedRow++;
-            selectedCol = -1;
-
-            // Create a new empty row if needed
-            if (selectedRow < totalRows) {
-                while (board.getCodePegs().size() <= selectedRow) {
+            if (activeGuessRow < totalRows) {
+                while (board.getCodePegs().size() <= activeGuessRow) {
                     board.getCodePegs().add(new PegCombination(game.getMode().getNumPegs()));
                 }
-                // Replace the new row width an emty one
                 PegCombination emptyRow = new PegCombination(game.getMode().getNumPegs());
-                if (board.getCodePegs().size() > selectedRow) {
-                    board.getCodePegs().remove(selectedRow);
-                }
-                board.getCodePegs().add(selectedRow, emptyRow);
+                board.getCodePegs().remove(activeGuessRow);
+                board.getCodePegs().add(activeGuessRow, emptyRow);
             }
 
-            gameView.setSelectedHole(-1, -1);
+            gameView.setSelectedHole(selectedRow, selectedCol);
             gameView.setPegRows(board.getCodePegs());
+            gameView.setActiveGuessRow(activeGuessRow);
 
             if (board.isSolved() || selectedRow >= totalRows) {
                 Gdx.app.log("Game", board.isSolved() ? "Solved!" : "Game Over");
@@ -159,7 +155,6 @@ public class GameController extends InputAdapter {
         return false;
     }
 
-    //Todo: Look at this again after availableColors are fixed
     private boolean checkColorSelection(float x, float y) {
         if (selectedRow == -1 || selectedCol == -1) return false;
 
@@ -180,7 +175,17 @@ public class GameController extends InputAdapter {
                     board.getCodePegs().add(new PegCombination(game.getMode().getNumPegs()));
                 }
                 currentRow = board.getCodePegs().get(selectedRow);
+
                 currentRow.setPegPosition(new CodePeg(selectedColor), selectedCol);
+
+                if (selectedCol + 1 < game.getMode().getNumPegs()) {
+                    selectedCol++;
+                    gameView.setSelectedHole(selectedRow, selectedCol);
+                } else {
+                    selectedCol = -1;
+                    gameView.setSelectedHole(-1, -1);
+                }
+
                 gameView.setPegRows(board.getCodePegs());
                 return true;
             }
