@@ -3,6 +3,7 @@ package progark.mygdx.game.controller;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.DecodingBoard;
@@ -40,17 +41,31 @@ public class CreateGameController {
             Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
             state.getCamera().unproject(touchPos);
 
-            if (createGameView.getBackBtnBound().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC ));
+            if (createGameView.getBackBtnBound().contains(touchPos.x,touchPos.y)){
+                createGameView.setBackButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.2f);
             }
-            if (createGameView.getSettingsBtn().contains(touchPos.x, touchPos.y)) {
-                state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+
+            if (createGameView.getSettingsBtn().contains(touchPos.x,touchPos.y)){
+                createGameView.setSettingsButtonPressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.2f);
             }
+
             if (createGameView.getTimeBtnBound().contains(touchPos.x, touchPos.y)) {
                 createGameView.setSelectedMode("time");
             }
             if (createGameView.getClassicBtnBound().contains(touchPos.x, touchPos.y)) {
-                createGameView.setSelectedLevel("classic");
+                createGameView.setSelectedMode("classic");
             }
             if (createGameView.getEasyBtnBound().contains(touchPos.x, touchPos.y)) {
                 createGameView.setSelectedLevel("easy");
@@ -68,6 +83,13 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
+                createGameView.setCreateGamePressed(true);
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                    }
+                }, 0.2f);
                 switch (createGameView.getSelectedLevel()) {
                     case "easy":
                         selectedMode = new EasyMode();
