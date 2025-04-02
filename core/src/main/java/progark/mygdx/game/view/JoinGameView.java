@@ -85,7 +85,7 @@ public class JoinGameView{
         joinButtonY = pinButtonY - joinButtonHeight - 300;
         joinGameBounds = new Rectangle(joinButtonX,joinButtonY,joinButtonWidth,joinButtonHeight);
 
-        font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData().setScale(1.5f);
         TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
         textFieldStyle.messageFontColor = Color.PURPLE;
@@ -102,7 +102,7 @@ public class JoinGameView{
         pinField = new TextField("",textFieldStyle);
         pinField.setMessageText("Enter pin");
         pinField.setSize(plainButtonWidth, plainButtonHeight);
-        pinField.setPosition((main.WIDTH - pinWidth) / 2, pinY - plainButtonHeight - 20);
+        pinField.setPosition((main.WIDTH - plainButtonWidth) / 2, pinY - plainButtonHeight - 20);
         pinField.setMaxLength(4);
         pinField.setAlignment(1);
 
