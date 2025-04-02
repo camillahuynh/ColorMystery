@@ -300,6 +300,9 @@ public class CreateGameView {
         return stage;
     }
 
+    public String generatePin() {
+        return "1235";
+    }
 
     // Add getters for button bounds so the controller can use them
     public Rectangle getBackBtnBound() { return backBtn; }
@@ -314,6 +317,21 @@ public class CreateGameView {
     public Rectangle getMultiBtnBound() { return multiBtnBound; }
     public Rectangle getCreateBtnBound() { return createBtnBound; }
 
+    public String getPin() {
+      return generatePin();
+    }
+
+    public String getSelectedMode() {
+        return selectedMode;
+    }
+
+    public String getSelectedLevel() {
+        return selectedLevel;
+    }
+
+    public String getSelectedPlayer() {
+        return selectedPlayer;
+    }
     public void setSelectedMode(String mode) {
         this.selectedMode = mode;
     }
@@ -336,6 +354,8 @@ public class CreateGameView {
     public void setSettingsButtonPressed(boolean pressed){
         this.isSettingsButtonPressed = pressed;
     }
+
+
 
 
 }

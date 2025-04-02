@@ -6,19 +6,26 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.Player;
+import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.LobbyView;
 
 public class LobbyController {
     private LobbyState state;
     private LobbyView lobbyView;
+
     FirebaseInterface _FBIC;
 
-    public LobbyController(LobbyState state, FirebaseInterface _FBIC) {
+    public LobbyController(LobbyState state, FirebaseInterface _FBIC, Game game) {
         this.state = state;
+        this._FBIC = _FBIC;
         this.lobbyView = new LobbyView(state.getCamera());
+        _FBIC.createGame(game.getPin(), game);
     }
 
     public void handleInput() {
