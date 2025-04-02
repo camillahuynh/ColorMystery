@@ -99,4 +99,24 @@ public class CodeEvaluator {
         return keyPegCombination;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CodeEvaluator that = (CodeEvaluator) o;
+        return Objects.equals(game, that.game) && Objects.equals(secretCode, that.secretCode);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(game, secretCode);
+    }
+
+    @Override
+    public String toString() {
+        return "CodeEvaluator{" +
+            "game=" + game +
+            ", secretCode=" + secretCode +
+            '}';
+    }
 }
