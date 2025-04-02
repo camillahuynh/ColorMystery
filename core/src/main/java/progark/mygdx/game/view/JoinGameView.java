@@ -30,6 +30,8 @@ public class JoinGameView{
     private float nicknameWidth, nicknameHeight, nicknameX, nicknameY, plainButtonWidth, plainButtonHeight, nicknameButtonX, nicknameButtonY;
     private float pinWidth, pinHeight, pinX, pinY, pinButtonY, joinButtonWidth, joinButtonHeight, joinButtonX, joinButtonY;
     private boolean isJoinBtnPressed = false;
+    private boolean isSettingsButtonPressed = false;
+    private boolean isBackButtonPressed = false;
 
 
     public JoinGameView(OrthographicCamera camera){
@@ -47,7 +49,6 @@ public class JoinGameView{
         plainButtonTexture = new Texture("gui/Buttons/PlainButton.png");
         settingsTexture = new Texture("gui/Buttons/SettingsButton.png");
         backButtonTexture = new Texture("gui/Buttons/BackButton.png");
-
 
         settingsBtnWidth = main.WIDTH * 0.09f;
         settingsBtnHeight = settingsTexture.getHeight() * (settingsBtnWidth / settingsTexture.getWidth()) -10;
@@ -84,7 +85,7 @@ public class JoinGameView{
         joinButtonY = pinButtonY - joinButtonHeight - 300;
         joinGameBounds = new Rectangle(joinButtonX,joinButtonY,joinButtonWidth,joinButtonHeight);
 
-        font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData().setScale(1.5f);
         TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
         textFieldStyle.messageFontColor = Color.PURPLE;
@@ -101,7 +102,7 @@ public class JoinGameView{
         pinField = new TextField("",textFieldStyle);
         pinField.setMessageText("Enter pin");
         pinField.setSize(plainButtonWidth, plainButtonHeight);
-        pinField.setPosition((main.WIDTH - pinWidth) / 2, pinY - plainButtonHeight - 20);
+        pinField.setPosition((main.WIDTH - plainButtonWidth) / 2, pinY - plainButtonHeight - 20);
         pinField.setMaxLength(4);
         pinField.setAlignment(1);
 
@@ -128,23 +129,40 @@ public class JoinGameView{
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         camera.update();
         batch.setProjectionMatrix(camera.combined);
+
         batch.begin();
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(joinGameTitle, titleX, titleY, titleWidth, titleHeight);
-        batch.draw(settingsTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
-        batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
         batch.draw(nicknameTexture, nicknameX, nicknameY, nicknameWidth, nicknameHeight);
         batch.draw(pinTexture, pinX, pinY, pinWidth, pinHeight);
         batch.setColor(1, 1, 1, 0.8f);
         batch.draw(plainButtonTexture, nicknameButtonX, nicknameButtonY, plainButtonWidth, plainButtonHeight);
         batch.draw(plainButtonTexture, nicknameButtonX, pinButtonY, plainButtonWidth, plainButtonHeight);
         batch.setColor(1, 1, 1, 1);
+
         if (isJoinBtnPressed) {
             batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
         } else {
             batch.setColor(1, 1, 1, 1); // Normal color
         }
         batch.draw(joinButtonTexture, joinButtonX, joinButtonY, joinButtonWidth, joinButtonHeight);
+        batch.setColor(1, 1, 1, 1);
+
+        if (isSettingsButtonPressed) {
+             batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
+         } else {
+             batch.setColor(1, 1, 1, 1); // Normal color
+         }
+        batch.draw(settingsTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
+        batch.setColor(1, 1, 1, 1);
+
+        if (isBackButtonPressed) {
+            batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
+        } else {
+            batch.setColor(1, 1, 1, 1); // Normal color
+        }
+        batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
+
         batch.setColor(1, 1, 1, 1);
         batch.end();
         stage.act(Gdx.graphics.getDeltaTime());
@@ -191,6 +209,14 @@ public class JoinGameView{
     }
     public void setJoinButtonPressed(boolean pressed) {
         isJoinBtnPressed = pressed;
+    }
+
+    public void setSettingsButtonPressed(boolean pressed) {
+        isSettingsButtonPressed = pressed;
+    }
+
+    public void setBackButtonPressed(boolean pressed) {
+        isBackButtonPressed = pressed;
     }
 
 }

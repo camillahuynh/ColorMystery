@@ -10,8 +10,13 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import progark.mygdx.game.DataHolderClass;
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.Player;
 
 public class AndroidInterfaceClass implements FirebaseInterface {
     FirebaseDatabase database;
@@ -24,8 +29,32 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     }
 
     @Override
-    public void createGame(String nickname, String mode, String level, String player) {
+    public void createGame(String pin, Game game) {
+        DatabaseReference gameRef = database.getReference("games").child(pin);
+        Map<String, Object> gameData = new HashMap<>();
+        gameData.put("pin", pin);
+        gameData.put("mode", game.getMode().getMode());
+        gameData.put("numColors", game.getMode().getNumColors());
+        gameData.put("numPegs", game.getMode().getNumPegs());
+        gameData.put("availableColors", game.getAvailableColors());
+        if (!game.getPlayers().isEmpty()) {
+            Player host = game.getPlayers().get(0);
+            Map<String, Object> hostData = new HashMap<>();
+            hostData.put("name", host.getName());
+            hostData.put("score", host.getScore());
+            hostData.put("isColorblind", host.getIsColorblind());
+            gameData.put("host", hostData);
+        }
+        // Store secret code as list of peg colors (if needed)
+        //gameData.put("secretCode", game.getSecretCode());
 
+        gameRef.setValue(gameData)
+            .addOnSuccessListener(aVoid -> {
+                Log.d("FIREBASE", "Game model saved successfully.");
+            })
+            .addOnFailureListener(e -> {
+                Log.e("FIREBASE", "Failed to save game model", e);
+            });
     }
 
     @Override
