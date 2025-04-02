@@ -83,7 +83,7 @@ public class CreateGameView {
         modeTexture = new Texture("gui/Texts/ModeText.png");
         levelTexture = new Texture("gui/Texts/LevelText.png");
 
-        BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData().setScale(1.5f);
 
         TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
