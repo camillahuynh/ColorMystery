@@ -187,6 +187,7 @@ public class Game {
         guess.setPegPosition(peg2, 1);
         guess.setPegPosition(peg3, 2);
         guess.setPegPosition(peg4, 3);
+        System.out.println("HERE" + guess.getColorBlindCombination().toString());
 
         // Example usage of codepeg.setColor() method
         PegCombination guess2 = new PegCombination(easy.getNumPegs());

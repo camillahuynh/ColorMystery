@@ -25,6 +25,17 @@ public class PegCombination {
         return new HashMap<>(combination);
     }
 
+    public Map<Integer, String> getColorBlindCombination() {
+        if(combination.isEmpty()){
+            throw new IllegalStateException("The combination is empty");
+        }
+        Map<Integer, String> map = new HashMap<>();
+        for(Integer i : getCombination().keySet()) {
+            map.put(i, getCombination().get(i).getFigure());
+        }
+        return map;
+    }
+
     /**
      * @return a list of the pegs in an ordered manner (null for empty slots)
      */

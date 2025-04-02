@@ -43,6 +43,13 @@ public class KeyPeg implements PegInterface {
         }
     }
 
+    /**
+     * @return the figure the color of the key peg are mapped to
+     */
+    public String getFigure(){
+        return this.color.getFigure();
+    }
+
 
     @Override
     public boolean equals(Object o) {
