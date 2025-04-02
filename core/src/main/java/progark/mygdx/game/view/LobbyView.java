@@ -207,7 +207,9 @@ public class LobbyView {
 
     public void updatePlayers(List<String> players){
         this.players.clear();
+        this.players.add(hostNickname);
         this.players.addAll(players);
+
     }
 
     public void resize(int width, int height) {
