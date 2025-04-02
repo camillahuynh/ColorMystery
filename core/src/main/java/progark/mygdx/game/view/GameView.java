@@ -29,7 +29,11 @@ public class GameView {
     private final Texture boardTexture;
     private final Texture chooseColorTexture;
     private final Texture[] colorPegs;
+    private final Texture blackKeyPegTexture;
+    private final Texture whiteKeyPegTexture;
     private final Texture guessBtnTexture;
+
+    private List<PegCombination> keyPegs;
 
     private final int numHolesPerGuess;
     private final int totalRows = 12;
@@ -62,6 +66,9 @@ public class GameView {
         boardTexture = new Texture("gui/Pegs/Board.png");
         chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
         guessBtnTexture = new Texture("gui/Buttons/GuessButton.png");
+        blackKeyPegTexture = new Texture("gui/Pegs/BlackPeg.png");
+        whiteKeyPegTexture = new Texture("gui/Pegs/WhitePeg.png");
+
 
         colorPegs = new Texture[]{
             new Texture("gui/Pegs/RedPeg.png"),
@@ -178,10 +185,36 @@ public class GameView {
         float xBase = startX;
         float yBase = startY + (codePegHoleSize - keyPegHoleSize);
 
+        // First: draw holes
         for (int i = 0; i < numHolesPerGuess; i++) {
             float x = xBase + (i % pegsInRow) * (keyPegHoleSize + 10);
             float y = yBase - (i / pegsInRow) * (keyPegHoleSize + 10);
             batch.draw(holeTexture, x, y, keyPegHoleSize, keyPegHoleSize);
+        }
+
+        // Second: draw key pegs if available for this row
+        if (pegRows != null && row < pegRows.size()) {
+            if (keyPegs == null || row >= keyPegs.size()) return;
+            PegCombination combination = keyPegs.get(row);
+
+            List<PegInterface> pegs = combination.getPegCombination();
+
+            int keyPegIndex = 0;
+            for (PegInterface peg : pegs) {
+                if (peg instanceof progark.mygdx.game.model.PegCombination.Peg.KeyPeg && peg.getColor() != null) {
+                    Texture texture = null;
+                    String color = peg.getColor().getColorName();
+                    if (color.equals("black")) texture = blackKeyPegTexture;
+                    else if (color.equals("white")) texture = whiteKeyPegTexture;
+
+                    if (texture != null) {
+                        float x = xBase + (keyPegIndex % pegsInRow) * (keyPegHoleSize + 10);
+                        float y = yBase - (keyPegIndex / pegsInRow) * (keyPegHoleSize + 10);
+                        batch.draw(texture, x, y, keyPegHoleSize, keyPegHoleSize);
+                        keyPegIndex++;
+                    }
+                }
+            }
         }
     }
 
@@ -221,22 +254,15 @@ public class GameView {
 
     public Stage getStage() { return stage; }
     public void resize(int width, int height) { stage.getViewport().update(width, height, true); }
-    public void dispose() {
-        batch.dispose();
-        holeTexture.dispose();
-        ringAroundHoleTexture.dispose();
-        boardTexture.dispose();
-        backgroundTexture.dispose();
-        guessBtnTexture.dispose();
-        for (Texture peg : colorPegs) peg.dispose();
-    }
 
     public OrthographicCamera getCamera() { return camera; }
     public void setSelectedHole(int row, int col) {
         this.selectedRow = row;
         this.selectedCol = col;
     }
-
+    public void setKeyPegs(List<PegCombination> keyPegs) {
+        this.keyPegs = keyPegs;
+    }
     public void setActiveGuessRow(int row) {
         this.activeGuessRow = row;
     }
@@ -245,4 +271,16 @@ public class GameView {
     public float getGuessButtonY() { return guessButtonY; }
     public float getGuessButtonWidth() { return guessButtonWidth; }
     public float getGuessButtonHeight() { return guessButtonHeight; }
+
+    public void dispose() {
+        batch.dispose();
+        holeTexture.dispose();
+        ringAroundHoleTexture.dispose();
+        boardTexture.dispose();
+        backgroundTexture.dispose();
+        guessBtnTexture.dispose();
+        for (Texture peg : colorPegs) peg.dispose();
+        blackKeyPegTexture.dispose();
+        whiteKeyPegTexture.dispose();
+    }
 }

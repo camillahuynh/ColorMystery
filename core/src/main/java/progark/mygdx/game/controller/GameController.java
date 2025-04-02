@@ -4,11 +4,13 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import java.util.List;
 import java.util.Objects;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Mode.Mode;
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
+import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.view.GameView;
@@ -56,10 +58,23 @@ public class GameController extends InputAdapter {
         activeGuessRow = 0;
         gameView.setSelectedHole(0, 0);
         gameView.setActiveGuessRow(activeGuessRow);
+
+        // TODO: Remove later, only for debugging
+        List<PegInterface> secret = game.getSecretCode().getPegCombination();
+        StringBuilder secretLog = new StringBuilder("Secret Code: ");
+        for (PegInterface peg : secret) {
+            if (peg == null) {
+                secretLog.append("[empty] ");
+            } else {
+                secretLog.append(peg.getColor().getColorName()).append(" ");
+            }
+        }
+        Gdx.app.log("GuessDebug - GameStart", secretLog.toString());
     }
 
     public void update(float dt) {
         gameView.setPegRows(board.getCodePegs());
+        gameView.setKeyPegs(board.getKeyPegs());
         gameView.getStage().act(dt);
     }
 
@@ -109,6 +124,20 @@ public class GameController extends InputAdapter {
             }
 
             board.addCodePegCombination(completedRow);
+
+            // TODO: Remove later, only for debugging
+            PegCombination lastKeyPegs = board.getKeyPegs().get(board.getKeyPegs().size() - 1);
+            List<PegInterface> feedbackPegs = lastKeyPegs.getPegCombination();
+            StringBuilder feedbackDebug = new StringBuilder("Feedback: ");
+            for (PegInterface peg : feedbackPegs) {
+                if (peg == null) {
+                    feedbackDebug.append("[empty] ");
+                } else {
+                    feedbackDebug.append(peg.getColor().getColorName()).append(" ");
+                }
+            }
+            Gdx.app.log("GuessDebug", feedbackDebug.toString());
+
             board.getCodePegs().remove(activeGuessRow);
             board.getCodePegs().add(activeGuessRow, completedRow);
 
@@ -127,6 +156,7 @@ public class GameController extends InputAdapter {
 
             gameView.setSelectedHole(selectedRow, selectedCol);
             gameView.setPegRows(board.getCodePegs());
+            gameView.setKeyPegs(board.getKeyPegs());
             gameView.setActiveGuessRow(activeGuessRow);
 
             if (board.isSolved() || selectedRow >= totalRows) {
@@ -187,6 +217,7 @@ public class GameController extends InputAdapter {
                 }
 
                 gameView.setPegRows(board.getCodePegs());
+                gameView.setKeyPegs(board.getKeyPegs());
                 return true;
             }
         }
