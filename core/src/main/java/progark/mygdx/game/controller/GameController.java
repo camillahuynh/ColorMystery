@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import java.util.Objects;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Mode.Mode;
@@ -48,6 +49,10 @@ public class GameController extends InputAdapter {
         float boardWidth = mode.getNumPegs() * codePegHoleSize + (mode.getNumPegs() - 1) * gapX;
         startX = (screenWidth - boardWidth - 150) / 2;
         startY = screenHeight / 7f;
+
+        selectedRow = 0;
+        selectedCol = -1;
+        gameView.setSelectedHole(-1, -1);
     }
 
     public void update(float dt) {
@@ -74,21 +79,57 @@ public class GameController extends InputAdapter {
         gameView.getCamera().unproject(touchPos);
 
         if (checkHoleSelection(touchPos.x, touchPos.y)) return true;
-        return checkColorSelection(touchPos.x, touchPos.y);
+        if (checkColorSelection(touchPos.x, touchPos.y)) return true;
+        return checkGuessButtonPress(touchPos.x, touchPos.y);
+    }
+
+    private boolean checkGuessButtonPress(float x, float y) {
+        if (selectedRow == -1 || board.getCodePegs().size() <= selectedRow) return false;
+
+        PegCombination currentRow = board.getCodePegs().get(selectedRow);
+        boolean isRowFilled = currentRow.getPegCombination().stream().allMatch(Objects::nonNull);
+        if (!isRowFilled) return false;
+
+        float buttonX = gameView.getGuessButtonX();
+        float buttonY = gameView.getGuessButtonY();
+        float buttonWidth = gameView.getGuessButtonWidth();
+        float buttonHeight = gameView.getGuessButtonHeight();
+
+        if (x >= buttonX && x <= buttonX + buttonWidth && y >= buttonY && y <= buttonY + buttonHeight) {
+            PegCombination completedRow = new PegCombination(game.getMode().getNumPegs());
+            for (int i = 0; i < game.getMode().getNumPegs(); i++) {
+                completedRow.setPegPosition(currentRow.getPegCombination().get(i), i);
+            }
+
+            board.addCodePegCombination(completedRow);
+
+            selectedRow++;
+            selectedCol = -1;
+
+            gameView.setSelectedHole(-1, -1);
+            gameView.setPegRows(board.getCodePegs());
+
+            if (board.isSolved() || selectedRow >= totalRows) {
+                Gdx.app.log("Game", board.isSolved() ? "Solved!" : "Game Over");
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     private boolean checkHoleSelection(float x, float y) {
-        for (int row = 0; row < totalRows; row++) {
-            for (int col = 0; col < game.getMode().getNumPegs(); col++) {
-                float holeX = startX + col * (codePegHoleSize + gapX);
-                float holeY = startY + (totalRows - 1 - row) * (codePegHoleSize + gapY);
+        if (selectedRow < 0 || selectedRow >= totalRows) return false;
 
-                if (x >= holeX && x <= holeX + codePegHoleSize && y >= holeY && y <= holeY + codePegHoleSize) {
-                    selectedRow = row;
-                    selectedCol = col;
-                    gameView.setSelectedHole(row, col);
-                    return true;
-                }
+        for (int col = 0; col < game.getMode().getNumPegs(); col++) {
+            float holeX = startX + col * (codePegHoleSize + gapX);
+            float holeY = startY + (totalRows - 1 - selectedRow) * (codePegHoleSize + gapY);
+
+            if (x >= holeX && x <= holeX + codePegHoleSize && y >= holeY && y <= holeY + codePegHoleSize) {
+                selectedCol = col;
+                gameView.setSelectedHole(selectedRow, col);
+                return true;
             }
         }
         return false;

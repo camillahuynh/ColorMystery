@@ -11,6 +11,7 @@ import progark.mygdx.game.main;
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
 import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 import progark.mygdx.game.model.PegCombination.PegCombination;
+
 import java.util.List;
 
 public class GameView {
@@ -27,8 +28,8 @@ public class GameView {
     private final Texture boardTexture;
     private final Texture chooseColorTexture;
     private final Texture[] colorPegs;
+    private final Texture guessBtnTexture;
 
-    private final int pegSelectorSize = 100;
     private final int numHolesPerGuess;
     private final int totalRows = 12;
     private float codePegHoleSize;
@@ -37,6 +38,8 @@ public class GameView {
     private int selectedCol = -1;
     private List<PegCombination> pegRows;
     private List<String> availableColorNames;
+
+    private float guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight;
 
     public GameView(int numHolesPerGuess, List<String> availableColorNames) {
         camera = new OrthographicCamera();
@@ -52,11 +55,11 @@ public class GameView {
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
         backBtnTexture = new Texture("gui/Buttons/BackButton.png");
         settingsBtnTexture = new Texture("gui/Buttons/SettingsButton.png");
-
         holeTexture = new Texture("gui/Pegs/PegHole.png");
         ringAroundHoleTexture = new Texture("gui/Pegs/BlackRing.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
         chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
+        guessBtnTexture = new Texture("gui/Buttons/GuessButton.png");
 
         colorPegs = new Texture[]{
             new Texture("gui/Pegs/RedPeg.png"),
@@ -94,13 +97,11 @@ public class GameView {
         batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
 
         float settingsBtnWidth = main.WIDTH * 0.09f;
-        float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) -10;
+        float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) - 10;
         batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
-        batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT/14);
-        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
-        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
+        batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT / 14);
     }
 
     private void drawBoard() {
@@ -151,29 +152,16 @@ public class GameView {
             drawKeyPegs(startX + boardWidth + 50, y, row, codePegHoleSize, keyPegHoleSize);
         }
 
-    }
+        if (selectedRow >= 0 && selectedRow < totalRows) {
+            guessButtonHeight = codePegHoleSize;
+            float aspectRatio = (float) guessBtnTexture.getWidth() / guessBtnTexture.getHeight();
+            guessButtonWidth = guessButtonHeight * aspectRatio;
 
-    //TODO: Look at this again after availableColors is fixed
-    private Texture getTextureForColor(String colorName) {
-        if (colorName == null) return null;
-        String lower = colorName.toLowerCase();
-        switch (lower) {
-            case "red":
-                return colorPegs[0];
-            case "green":
-                return colorPegs[1];
-            case "blue":
-                return colorPegs[2];
-            case "yellow":
-                return colorPegs[3];
-            case "orange":
-                return colorPegs[4];
-            case "purple":
-                return colorPegs[5];
-            case "pink":
-                return colorPegs[6];
+            guessButtonX = startX + boardWidth + 50;
+            guessButtonY = startY + (totalRows - 1 - selectedRow) * (codePegHoleSize + gapY);
+
+            batch.draw(guessBtnTexture, guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight);
         }
-        return null;
     }
 
     private void drawKeyPegs(float startX, float startY, int row, float codePegHoleSize, float keyPegHoleSize) {
@@ -207,31 +195,40 @@ public class GameView {
         }
     }
 
-    public Stage getStage() {
-        return this.stage;
+    private Texture getTextureForColor(String colorName) {
+        if (colorName == null) return null;
+
+        switch (colorName.toLowerCase()) {
+            case "red": return colorPegs[0];
+            case "green": return colorPegs[1];
+            case "blue": return colorPegs[2];
+            case "yellow": return colorPegs[3];
+            case "orange": return colorPegs[4];
+            case "purple": return colorPegs[5];
+            case "pink": return colorPegs[6];
+            default: return null;
+        }
     }
 
-    public void resize(int width, int height) {
-        stage.getViewport().update(width, height, true);
-    }
-
+    public Stage getStage() { return stage; }
+    public void resize(int width, int height) { stage.getViewport().update(width, height, true); }
     public void dispose() {
         batch.dispose();
         holeTexture.dispose();
         ringAroundHoleTexture.dispose();
         boardTexture.dispose();
         backgroundTexture.dispose();
-        for (Texture peg : colorPegs) {
-            peg.dispose();
-        }
+        guessBtnTexture.dispose();
+        for (Texture peg : colorPegs) peg.dispose();
     }
 
-    public OrthographicCamera getCamera() {
-        return camera;
-    }
-
+    public OrthographicCamera getCamera() { return camera; }
     public void setSelectedHole(int row, int col) {
         this.selectedRow = row;
         this.selectedCol = col;
     }
+    public float getGuessButtonX() { return guessButtonX; }
+    public float getGuessButtonY() { return guessButtonY; }
+    public float getGuessButtonWidth() { return guessButtonWidth; }
+    public float getGuessButtonHeight() { return guessButtonHeight; }
 }
