@@ -9,7 +9,12 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import progark.mygdx.game.main;
+import progark.mygdx.game.model.Game;
 
 public class LobbyView {
     private Texture backgroundTexture;
@@ -27,8 +32,9 @@ public class LobbyView {
     private Rectangle backButtonBounds;
 
     private OrthographicCamera camera;
-    private String gamepin = "1234"; // Placeholder
-    private String[] players = {"Sindy", "Camilla", "Thea", "Anna", "Nathania", "Johanne"}; // Placeholder
+    private String gamepin;
+    private List<String> players = new ArrayList<>();
+    private String hostNickname;
 
     private BitmapFont font;
     private Stage stage;
@@ -36,8 +42,10 @@ public class LobbyView {
     private boolean isSettingsButtonPressed = false;
     private boolean isStartGameButtonPressed = false;
     private boolean isExitButtonPressed = false;
+    private Game game;
 
-    public LobbyView(OrthographicCamera camera) {
+
+    public LobbyView(OrthographicCamera camera, Game game) {
         // Load the textures (images)
         backgroundTexture = new Texture("gui/Backgrounds/Background2.png");
         lobbyTitleTexture = new Texture("gui/Titles/LobbyTitle.png");
@@ -48,6 +56,10 @@ public class LobbyView {
         settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
         backButtonTexture = new Texture("gui/Buttons/BackButton.png");
 
+        this.game = game;
+        this.gamepin = game.getPin();
+        this.hostNickname = game.getPlayersName().get(0);
+        this.players.add(this.hostNickname);
         // Setting up camera
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
@@ -191,6 +203,11 @@ public class LobbyView {
 
     public Stage getStage(){
         return this.stage;
+    }
+
+    public void updatePlayers(List<String> players){
+        this.players.clear();
+        this.players.addAll(players);
     }
 
     public void resize(int width, int height) {

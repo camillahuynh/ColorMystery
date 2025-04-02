@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import java.util.List;
+
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
@@ -18,14 +20,28 @@ import progark.mygdx.game.view.LobbyView;
 public class LobbyController {
     private LobbyState state;
     private LobbyView lobbyView;
+    private Game game;
 
     FirebaseInterface _FBIC;
 
     public LobbyController(LobbyState state, FirebaseInterface _FBIC, Game game) {
         this.state = state;
         this._FBIC = _FBIC;
-        this.lobbyView = new LobbyView(state.getCamera());
+        this.game = game;
+        this.lobbyView = new LobbyView(state.getCamera(), game);
         _FBIC.createGame(game.getPin(), game);
+        listenForPlayers();
+    }
+
+    private void listenForPlayers(){
+        _FBIC.listenForPlayers(game.getPin(), new FirebaseInterface.PlayerUpdateListener() {
+            @Override
+            public void onPlayersUpdated(List<String> playerNames) {
+                Gdx.app.postRunnable(() -> {
+                    lobbyView.updatePlayers(playerNames);
+                });
+            }
+        });
     }
 
     public void handleInput() {
