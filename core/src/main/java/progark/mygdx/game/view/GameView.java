@@ -107,10 +107,11 @@ public class GameView {
 
         float settingsBtnWidth = main.WIDTH * 0.09f;
         float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) - 10;
-        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT / 14);
+        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
+        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
     }
 
     private void drawBoard() {
