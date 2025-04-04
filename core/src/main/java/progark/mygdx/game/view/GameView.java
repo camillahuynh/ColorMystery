@@ -1,9 +1,12 @@
 package progark.mygdx.game.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -34,6 +37,8 @@ public class GameView {
     private final Texture guessBtnTexture;
     private Texture winPopupTexture;
     private Texture losePopupTexture;
+    private BitmapFont font;
+
     private List<PegCombination> keyPegs;
 
     private final int numHolesPerGuess;
@@ -84,6 +89,10 @@ public class GameView {
             new Texture("gui/Pegs/PurplePeg.png"),
             new Texture("gui/Pegs/PinkPeg.png")
         };
+
+        font = new BitmapFont();
+        font.getData().setScale(3f); //TODO: maybe fix later
+        font.setColor(Color.WHITE);
     }
 
     public void setPegRows(List<PegCombination> pegRows) {
@@ -109,9 +118,9 @@ public class GameView {
         drawColorSelection();
 
         if (showWinPopup && winPopupTexture != null) {
-            batch.draw(winPopupTexture, popupX, popupY, popupWidth, popupHeight);
+            drawPopup(batch, winPopupTexture, "Attempts: " + activeGuessRow);
         } else if (showLosePopup && losePopupTexture != null) {
-            batch.draw(losePopupTexture, popupX, popupY, popupWidth, popupHeight);
+            drawPopup(batch, losePopupTexture, "Attempts: " + activeGuessRow);
         }
 
         batch.end();
@@ -275,6 +284,23 @@ public class GameView {
         losePopupTexture = new Texture("gui/PopUps/GameOverPopUp.png");
     }
 
+    private void drawPopup(SpriteBatch batch, Texture popupTexture, String attemptsText) {
+        float popupWidth = main.WIDTH * 0.7f;
+        float popupHeight = main.HEIGHT * 0.35f;
+        float popupX = (main.WIDTH - popupWidth) / 2f;
+        float popupY = (main.HEIGHT - popupHeight) / 2f;
+
+        batch.draw(popupTexture, popupX, popupY, popupWidth, popupHeight);
+
+        GlyphLayout layout = new GlyphLayout(font, attemptsText);
+
+        float textX = popupX + popupWidth / 2f - layout.width / 2f;
+        float textY = popupY + popupHeight * 0.41f;
+
+        font.draw(batch, layout, textX, textY);
+    }
+
+
     public Stage getStage() { return stage; }
     public void resize(int width, int height) { stage.getViewport().update(width, height, true); }
 
@@ -306,5 +332,6 @@ public class GameView {
         for (Texture peg : colorPegs) peg.dispose();
         blackKeyPegTexture.dispose();
         whiteKeyPegTexture.dispose();
+        font.dispose();
     }
 }
