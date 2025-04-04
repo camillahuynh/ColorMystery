@@ -6,10 +6,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Mode.Mode;
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
+import progark.mygdx.game.model.PegCombination.Peg.KeyPeg;
 import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 import progark.mygdx.game.model.Player;
@@ -159,10 +161,50 @@ public class GameController extends InputAdapter {
             gameView.setKeyPegs(board.getKeyPegs());
             gameView.setActiveGuessRow(activeGuessRow);
 
-            if (board.isSolved() || selectedRow >= totalRows) {
-                Gdx.app.log("Game", board.isSolved() ? "Solved!" : "Game Over");
-            }
+            List<PegInterface> keyPegList = lastKeyPegs.getPegCombination();
+            boolean solvedThisTurn = keyPegList.stream()
+                .allMatch(peg ->
+                    peg instanceof KeyPeg &&
+                        ((KeyPeg) peg).getColor() != null &&
+                        ((KeyPeg) peg).getColor().getColorName().equals("black")
+                );
 
+            boolean lastGuessWasWrong = !solvedThisTurn && activeGuessRow >= totalRows;
+
+            if (solvedThisTurn || lastGuessWasWrong) {
+                Gdx.app.log("Game", board.isSolved() ? "Solved!" : "Game Over");
+
+                player.setFinished(true);
+
+                if (game.getSingleplayer()) {
+                    if (solvedThisTurn) {
+                        gameView.setShowWinPopup(true);
+                    } else {
+                        gameView.setShowLosePopup(true);
+                    }
+                } else {
+                    // Multiplayer - wait for all players
+                    boolean allFinished = game.getPlayers().stream().allMatch(Player::getIsFinished);
+
+                    if (allFinished) {
+                        List<DecodingBoard> boards = game.getDecodingBoards();
+                        int minScore = boards.stream()
+                            .mapToInt(b -> b.getScore().getScoreNum())
+                            .min().orElse(Integer.MAX_VALUE);
+
+                        List<Player> winners = boards.stream()
+                            .filter(b -> b.getScore().getScoreNum() == minScore)
+                            .map(DecodingBoard::getPlayer)
+                            .collect(Collectors.toList());
+
+                        if (winners.contains(player)) {
+                            gameView.setShowWinPopup(true);
+                        } else {
+                            gameView.setShowLosePopup(true);
+                        }
+                    }
+                }
+            }
             return true;
         }
 

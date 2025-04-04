@@ -32,7 +32,8 @@ public class GameView {
     private final Texture blackKeyPegTexture;
     private final Texture whiteKeyPegTexture;
     private final Texture guessBtnTexture;
-
+    private Texture winPopupTexture;
+    private Texture losePopupTexture;
     private List<PegCombination> keyPegs;
 
     private final int numHolesPerGuess;
@@ -47,6 +48,9 @@ public class GameView {
     private float guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight;
     private int activeGuessRow = -1;
 
+    private boolean showWinPopup = false;
+    private boolean showLosePopup = false;
+
     public GameView(int numHolesPerGuess, List<String> availableColorNames) {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
@@ -56,6 +60,8 @@ public class GameView {
 
         this.numHolesPerGuess = numHolesPerGuess;
         this.availableColorNames = availableColorNames;
+
+        loadEndGameTextures();
 
         colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
@@ -68,7 +74,6 @@ public class GameView {
         guessBtnTexture = new Texture("gui/Buttons/GuessButton.png");
         blackKeyPegTexture = new Texture("gui/Pegs/BlackPeg.png");
         whiteKeyPegTexture = new Texture("gui/Pegs/WhitePeg.png");
-
 
         colorPegs = new Texture[]{
             new Texture("gui/Pegs/RedPeg.png"),
@@ -90,6 +95,11 @@ public class GameView {
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
+        float popupWidth = main.WIDTH * 0.7f;
+        float popupHeight = main.HEIGHT * 0.35f;
+        float popupX = (main.WIDTH - popupWidth) / 2f;
+        float popupY = (main.HEIGHT - popupHeight) / 2f;
+
         camera.update();
         batch.setProjectionMatrix(camera.combined);
 
@@ -97,6 +107,13 @@ public class GameView {
         drawInitialization();
         drawBoard();
         drawColorSelection();
+
+        if (showWinPopup && winPopupTexture != null) {
+            batch.draw(winPopupTexture, popupX, popupY, popupWidth, popupHeight);
+        } else if (showLosePopup && losePopupTexture != null) {
+            batch.draw(losePopupTexture, popupX, popupY, popupWidth, popupHeight);
+        }
+
         batch.end();
     }
 
@@ -253,6 +270,11 @@ public class GameView {
         }
     }
 
+    public void loadEndGameTextures() {
+        winPopupTexture = new Texture("gui/PopUps/YouWinPopUp.png");
+        losePopupTexture = new Texture("gui/PopUps/GameOverPopUp.png");
+    }
+
     public Stage getStage() { return stage; }
     public void resize(int width, int height) { stage.getViewport().update(width, height, true); }
 
@@ -267,6 +289,8 @@ public class GameView {
     public void setActiveGuessRow(int row) {
         this.activeGuessRow = row;
     }
+    public void setShowWinPopup(boolean show) { this.showWinPopup = show; }
+    public void setShowLosePopup(boolean show) { this.showLosePopup = show; }
 
     public float getGuessButtonX() { return guessButtonX; }
     public float getGuessButtonY() { return guessButtonY; }
@@ -274,7 +298,6 @@ public class GameView {
     public float getGuessButtonHeight() { return guessButtonHeight; }
 
     public void dispose() {
-        batch.dispose();
         holeTexture.dispose();
         ringAroundHoleTexture.dispose();
         boardTexture.dispose();
