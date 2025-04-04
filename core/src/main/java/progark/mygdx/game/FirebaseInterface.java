@@ -3,9 +3,11 @@ package progark.mygdx.game;
 import java.util.List;
 
 import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.Player;
 
 public interface FirebaseInterface {
     public void createGame(String pin, Game game);
+    public void joinLobby(String pin, Player player, Runnable onSuccess, Runnable onFail);
     public void SomeFunction();
 
     public void FirstFireBaseTest();

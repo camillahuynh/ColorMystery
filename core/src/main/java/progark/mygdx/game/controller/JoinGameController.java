@@ -6,8 +6,10 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.Player;
 import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.JoinGameState;
+import progark.mygdx.game.states.JoinLobbyState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
@@ -65,6 +67,20 @@ public class JoinGameController{
                             //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
+                    String nickname = joinGameView.getNickname();
+                    String pin = joinGameView.getPin();
+                    Player player = new Player();
+                    player.setName(nickname);
+                    _FBIC.joinLobby(pin, player, () -> {
+                        // Navigate to WaitForHostState if joining lobby was successful
+                        Gdx.app.postRunnable(() -> state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin)));
+                    }, () -> {
+                        // Stay on JoinGameState and display an error message if joining lobby failed
+                        //Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Lobby does not exist"));
+                        //legg til error message dersom pin/game ikke finnes.
+                    });
+
+
                 }
             }
         }
