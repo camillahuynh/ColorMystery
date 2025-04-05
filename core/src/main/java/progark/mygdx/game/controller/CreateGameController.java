@@ -118,7 +118,7 @@ public class CreateGameController {
                     state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, game));
                 }
                 if (createGameView.getSelectedPlayer().equals("single")){
-                    //state.getStateManager().setState(new GamePlayState(state.getStateManager(), -FBIC));
+                    //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
                 }
 
 
