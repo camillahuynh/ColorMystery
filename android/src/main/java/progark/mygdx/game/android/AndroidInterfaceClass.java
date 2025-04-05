@@ -43,11 +43,24 @@ public class AndroidInterfaceClass implements FirebaseInterface {
         gameData.put("availableColors", game.getAvailableColors());
         if (!game.getPlayers().isEmpty()) {
             Player host = game.getPlayers().get(0);
+
+            // Set host object
             Map<String, Object> hostData = new HashMap<>();
             hostData.put("name", host.getName());
             hostData.put("score", host.getScore());
             hostData.put("isColorblind", host.getIsColorblind());
             gameData.put("host", hostData);
+
+            // Set players/{hostName}
+            Map<String, Object> players = new HashMap<>();
+            Map<String, Object> playerData = new HashMap<>();
+            playerData.put("score", host.getScore());
+            playerData.put("finished", false);
+            playerData.put("name", host.getName());
+            playerData.put("isColorblind", host.getIsColorblind());
+
+            players.put(host.getName(), playerData);
+            gameData.put("players", players);
         }
         // Store secret code as list of peg colors (if needed)
         //gameData.put("secretCode", game.getSecretCode());
@@ -63,46 +76,26 @@ public class AndroidInterfaceClass implements FirebaseInterface {
 
     @Override
     public void joinLobby(String pin, Player player, Runnable onSuccess, Runnable onFail) {
-        DatabaseReference gameRef = database.getReference("games").child(pin);
-        gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(DataSnapshot dataSnapshot) {
-                Map<String, Object> gameData = (Map<String, Object>) dataSnapshot.getValue();
-                if (gameData != null) {
-                    Map<String, Object> players = (Map<String, Object>) gameData.get("players");
-                    if (players == null) {
-                        players = new HashMap<>(); // initialize if it doesn't exist
-                    }
+        DatabaseReference playerRef = database.getReference("games")
+            .child(pin)
+            .child("players")
+            .child(player.getName());
 
-                    // Add the new player
-                    Map<String, Object> playerData = new HashMap<>();
-                    playerData.put("score", 0);
-                    playerData.put("finished", false);
-                    playerData.put("name", player.getName());
-                    playerData.put("isColorblind", false); // or true if needed
+        Map<String, Object> playerData = new HashMap<>();
+        playerData.put("score", 0);
+        playerData.put("finished", false);
+        playerData.put("name", player.getName());
+        playerData.put("isColorblind", false); // Change if needed
 
-                    players.put(player.getName(), playerData);
-                    gameData.put("players", players);
-
-                    gameRef.setValue(gameData).addOnSuccessListener(aVoid -> {
-                        System.out.println(player.getName() + " joined the lobby with PIN: " + pin);
-                        onSuccess.run();
-                    }).addOnFailureListener(e -> {
-                        System.err.println("Failed to join lobby: " + e.getMessage());
-                        onFail.run();
-                    });
-                } else {
-                    System.err.println("Error: Lobby with PIN " + pin + " does not exist.");
-                    onFail.run();
-                }
-            }
-
-            @Override
-            public void onCancelled(DatabaseError databaseError) {
-                System.err.println("Error joining lobby: " + databaseError.getMessage());
+        playerRef.setValue(playerData)
+            .addOnSuccessListener(aVoid -> {
+                System.out.println(player.getName() + " joined the lobby with PIN: " + pin);
+                onSuccess.run();
+            })
+            .addOnFailureListener(e -> {
+                System.err.println("Failed to join lobby: " + e.getMessage());
                 onFail.run();
-            }
-        });
+            });
     }
 
 

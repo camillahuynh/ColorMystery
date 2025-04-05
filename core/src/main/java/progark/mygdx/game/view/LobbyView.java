@@ -58,8 +58,6 @@ public class LobbyView {
 
         this.game = game;
         this.gamepin = game.getPin();
-        this.hostNickname = game.getPlayersName().get(0);
-        this.players.add(this.hostNickname);
         // Setting up camera
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
@@ -207,7 +205,6 @@ public class LobbyView {
 
     public void updatePlayers(List<String> players){
         this.players.clear();
-        this.players.add(hostNickname);
         this.players.addAll(players);
 
     }
