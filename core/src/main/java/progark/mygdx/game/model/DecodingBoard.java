@@ -13,7 +13,6 @@ public class DecodingBoard {
     private List<PegCombination> keyPegs;
     private List<PegCombination> codePegs;
     private boolean isSolved;
-    private Score score;
 
     public DecodingBoard(Game game, Player player) {
         this.game = game;
@@ -21,7 +20,6 @@ public class DecodingBoard {
         this.keyPegs = new ArrayList<>();
         this.codePegs = new ArrayList<>();
         this.isSolved = false;
-        this.score = new Score();
     }
 
     /**
@@ -132,20 +130,13 @@ public class DecodingBoard {
     /**
      * @return the score of the decoding
      */
-    public Score getScore() {
-        return score;
+    public int getScore() {
+        return player.getScore();
     }
 
-    /**
-     * @param score
-     *              update the score of the decoding board
-     */
-    public void setScore(int score) {
-        this.score.setScoreNum(score);
-    }
 
     private void incrementScore(){
-        this.score.incrementScoreNum();
+        this.player.incrementScore();
     }
 
     @Override
@@ -161,13 +152,12 @@ public class DecodingBoard {
             Objects.equals(player, other.player) && // Fix: Compare players properly
             Objects.equals(keyPegs, other.keyPegs) &&
             Objects.equals(codePegs, other.codePegs) &&
-            isSolved == other.isSolved &&
-            score == other.score;
+            isSolved == other.isSolved;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(game, player, keyPegs, codePegs, isSolved, score);
+        return Objects.hash(game, player, keyPegs, codePegs, isSolved);
     }
 
     @Override
@@ -177,7 +167,6 @@ public class DecodingBoard {
             ", keyPegs=" + keyPegs +
             ", codePegs=" + codePegs +
             ", isSolved=" + isSolved +
-            ", score=" + score +
             '}';
     }
 }

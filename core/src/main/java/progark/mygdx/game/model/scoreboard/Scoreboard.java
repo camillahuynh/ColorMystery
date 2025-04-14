@@ -17,7 +17,7 @@ public class Scoreboard {
 
     // Sort players based on their scores (e.g., by highest score first)
     public void sortPlayersByScore() {
-        players.sort(Comparator.comparingInt(p -> -p.getScore().getScoreNum()));
+        players.sort(Comparator.comparingInt(p -> -p.getScore()));
     }
 
     // Get a list of player names sorted by score
