@@ -4,13 +4,17 @@ import static android.content.ContentValues.TAG;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import progark.mygdx.game.DataHolderClass;
@@ -100,5 +104,28 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     public void SetValueInDb(String target, String value) {
         myRef = database.getReference(target);
         myRef.setValue(value);
+    }
+
+    @Override
+    public void listenForPlayers(String pin, PlayerUpdateListener listener) {
+        myRef = database.getReference("games").child(pin).child("players");
+        myRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                List<String> playerNames = new ArrayList<>();
+                for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
+                    String playerName = playerSnapshot.child("name").getValue(String.class);
+                    if (playerName != null) {
+                        playerNames.add(playerName);
+                    }
+                }
+                listener.onPlayersUpdated(playerNames); // Notify UI that players list changed
+            }
+
+            @Override
+            public void onCancelled(DatabaseError databaseError) {
+                Log.e("FIREBASE", "Failed to listen for players", databaseError.toException());
+            }
+        });
     }
 }

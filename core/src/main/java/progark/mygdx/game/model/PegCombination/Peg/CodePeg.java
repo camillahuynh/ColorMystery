@@ -47,7 +47,6 @@ public class CodePeg implements PegInterface {
             throw new IllegalArgumentException("Invalid color as code peg: " + color);
         }
 
-        // Find the matching color
         Optional<Color> foundColor = ALLOWED_COLORS.stream()
             .filter(c -> c.getColorName().equals(color))
             .findFirst();

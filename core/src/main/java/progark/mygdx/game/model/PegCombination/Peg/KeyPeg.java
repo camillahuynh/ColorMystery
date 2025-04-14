@@ -2,6 +2,7 @@ package progark.mygdx.game.model.PegCombination.Peg;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public class KeyPeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
@@ -35,11 +36,21 @@ public class KeyPeg implements PegInterface {
 
     /**
      * @param color
-     * sets the color of this key peg as the input
+     * Set the color of a keyPeg and update the figure.
      */
     public void setColor(String color) {
         if (!isAllowedColor(color)) {
             throw new IllegalArgumentException("Invalid color as code peg: " + color);
+        }
+
+        Optional<Color> foundColor = ALLOWED_COLORS.stream()
+            .filter(c -> c.getColorName().equals(color))
+            .findFirst();
+
+        if (foundColor.isPresent()) {
+            this.color = foundColor.get();
+        } else {
+            throw new IllegalArgumentException("Color not found in allowed colors: " + color);
         }
     }
 
