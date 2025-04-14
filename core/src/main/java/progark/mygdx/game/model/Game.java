@@ -187,7 +187,6 @@ public class Game {
         guess.setPegPosition(peg2, 1);
         guess.setPegPosition(peg3, 2);
         guess.setPegPosition(peg4, 3);
-        System.out.println("HERE" + guess.getColorBlindCombination().toString());
 
         // Example usage of codepeg.setColor() method
         PegCombination guess2 = new PegCombination(easy.getNumPegs());
@@ -207,6 +206,9 @@ public class Game {
         board.addCodePegCombination(guess);
         board.addCodePegCombination(guess2);
         System.out.println("PegCombination: " + guess);
+        //System.out.println("color blind code pegs : " + myGame.decodingBoards.get(0).getColorBlindCodePegs());
+        //System.out.println("color blind key pegs : "+ myGame.decodingBoards.get(0).getColorBlindKeyPegs());
+
         System.out.println("PegCombination: " + guess2);
         System.out.println("KeyPegs: " + board.getKeyPegs());
 
