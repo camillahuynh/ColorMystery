@@ -30,17 +30,18 @@ public class PegCombination {
      * @return a string array of the combination for color blind version
      */
     public String[] getColorBlindCombination() {
-        if (combination.isEmpty()) {
-            throw new IllegalStateException("The combination is empty");
-        }
         String[] map = new String[numPegs];
-        int i = 0;
-        for(PegInterface peg: combination.values()){
-            map[i] = peg.getFigure();
-            i++;
+        for (int i = 0; i < numPegs; i++) {
+            PegInterface peg = combination.get(i);
+            if (peg != null) {
+                map[i] = peg.getFigure();
+            } else {
+                map[i] = "empty"; // Or any placeholder for empty pegs
+            }
         }
         return map;
     }
+
 
     /**
      * @return a list of the pegs in an ordered manner (null for empty slots)

@@ -24,8 +24,8 @@ public class DecodingBoard {
         this.player = player;
         this.keyPegs = new ArrayList<>();
         this.codePegs = new ArrayList<>();
-        this.colorBlindKeyPegs = new ArrayList<String[]>();  // Add this
-        this.colorBlindCodePegs = new ArrayList<String[]>(); // Add this
+        this.colorBlindKeyPegs = new ArrayList<String[]>();
+        this.colorBlindCodePegs = new ArrayList<String[]>();
         this.isSolved = false;
         this.isColorBlind = false;
         this.score = new Score();
@@ -99,13 +99,9 @@ public class DecodingBoard {
      * @return whether the peg combination doesn't contain any empty slots
      */
     public boolean isValidPegCombination(PegCombination pegCombination) {
-        for (PegInterface peg : pegCombination.getPegCombination()) {
-            if (peg == null) {
-                return false;
-            }
-        }
-        return true;
+        return pegCombination.getPegCombination().stream().noneMatch(Objects::isNull);
     }
+
 
     /**
      * @param codePegCombination
