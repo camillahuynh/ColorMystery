@@ -7,11 +7,10 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.Random;
 
-import progark.mygdx.game.model.Mode.EasyMode;
-import progark.mygdx.game.model.Mode.Mode;
-import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
-import progark.mygdx.game.model.PegCombination.Peg.Color;
-import progark.mygdx.game.model.PegCombination.PegCombination;
+import progark.mygdx.game.model.mode.EasyMode;
+import progark.mygdx.game.model.mode.Mode;
+import progark.mygdx.game.model.pegcombination.peg.CodePeg;
+import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class Game {
     private List<DecodingBoard> decodingBoards;

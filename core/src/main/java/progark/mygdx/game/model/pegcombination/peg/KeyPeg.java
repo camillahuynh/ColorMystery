@@ -1,27 +1,23 @@
-package progark.mygdx.game.model.PegCombination.Peg;
+package progark.mygdx.game.model.pegcombination.peg;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-public class CodePeg implements PegInterface {
+
+public class KeyPeg implements PegInterface {
     private static final List<Color> ALLOWED_COLORS = List.of(
-        Color.of("red"),
-        Color.of("blue"),
-        Color.of("green"),
-        Color.of("yellow"),
-        Color.of("orange"),
-        Color.of("purple"),
-        Color.of("pink"));
+        Color.of("white"),
+        Color.of("black"));
 
     private Color color;
 
-    public CodePeg(String color) {
+    public KeyPeg(String color) {
         setColor(color);
     }
 
     /**
      * @param color
-     *          Check whether a certain color is allowed for CodePeg.
+     * @return whether the input is a valid color for key pegs
      */
     public boolean isAllowedColor(String color) {
         try {
@@ -32,7 +28,7 @@ public class CodePeg implements PegInterface {
     }
 
     /**
-     * @return Color of this CodePeg.
+     * @return the color of this key peg
      */
     public Color getColor() {
         return this.color;
@@ -40,7 +36,7 @@ public class CodePeg implements PegInterface {
 
     /**
      * @param color
-     *          Set the color of a CodePeg and update the figure.
+     * Set the color of a keyPeg and update the figure.
      */
     public void setColor(String color) {
         if (!isAllowedColor(color)) {
@@ -59,13 +55,12 @@ public class CodePeg implements PegInterface {
     }
 
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        CodePeg codePeg = (CodePeg) o;
-        return Objects.equals(color, codePeg.color);
+        KeyPeg keyPeg = (KeyPeg) o;
+        return Objects.equals(color, keyPeg.color);
     }
 
     @Override
@@ -75,6 +70,6 @@ public class CodePeg implements PegInterface {
 
     @Override
     public String toString() {
-        return "CodePeg{color=" + color +"'}";
+        return "KeyPeg{color=" + color + "'}";
     }
 }

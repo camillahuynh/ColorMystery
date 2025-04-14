@@ -1,10 +1,8 @@
-package progark.mygdx.game.model.PegCombination;
+package progark.mygdx.game.model.pegcombination;
 
 import java.util.*;
 
-import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
-import progark.mygdx.game.model.PegCombination.Peg.KeyPeg;
-import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
+import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 
 public class PegCombination {
     private final Map<Integer, PegInterface> combination;

@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
-import progark.mygdx.game.model.PegCombination.PegCombination;
+import progark.mygdx.game.model.pegcombination.peg.PegInterface;
+import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class DecodingBoard {
     private Game game;
