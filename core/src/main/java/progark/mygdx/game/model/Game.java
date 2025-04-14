@@ -11,6 +11,7 @@ import progark.mygdx.game.model.mode.EasyMode;
 import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
+import progark.mygdx.game.model.Scoreboard;
 
 public class Game {
     private List<DecodingBoard> decodingBoards;
@@ -21,9 +22,13 @@ public class Game {
     private List<String> availableColors;
     private boolean singleplayer;
     private final String pincode;
+    private Player host;
+    private String status; // "waiting", "in_progress", "finished"
+    private Scoreboard localScoreboard;
 
-
-    public Game(Mode mode){
+    public Game(Mode mode){ //public Game(Player host, Mode mode){ when implementing host
+        this.host = host;
+        this.status = "waiting"; // default
         this.decodingBoards = new ArrayList<>();
         this.mode = mode;
         this.availableColors = new ArrayList<>();
@@ -32,8 +37,21 @@ public class Game {
         this.codeEvaluator = new CodeEvaluator(this);
         this.singleplayer = true;
         this.pincode = generatePincode();
+        this.localScoreboard = new Scoreboard();
     }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        if(status.equals("waiting") || status.equals("in_progress") || status.equals( "finished")){
+            this.status = status;
+        }
+        else{
+            throw new IllegalArgumentException("Not a valid state");
+        }
+    }
 
     /**
      * @return all the decoding boards related to this game in an unmodifiable list (read-only)
@@ -133,6 +151,11 @@ public class Game {
             .collect(Collectors.toList());
     }
 
+    /**
+     * @return the scoreboard of the players in this game (updated only when the game is finished)
+     */
+    public Scoreboard getLocalScoreboard() { return localScoreboard; }
+
 
     @Override
     public boolean equals(Object o) {
@@ -168,9 +191,10 @@ public class Game {
     public static void main(String[] args) {
         // Step 1: Initialize the game with a mode
         Mode easy = new EasyMode();
-        Game myGame = new Game(easy);
         Player player = new Player();
         player.setName("Nath");
+
+        Game myGame = new Game(easy);
 
         // Step 2: Verify the secret code generation
         PegCombination secretCode = myGame.getSecretCode();
@@ -221,9 +245,9 @@ public class Game {
 
 
         // Step 6: Check game equality and toString method
-        Game anotherGame = new Game(easy);
+        /*Game anotherGame = new Game(easy);
         System.out.println("Games are equal: " + myGame.equals(anotherGame));
-        System.out.println("Game Details: " + myGame);
+        System.out.println("Game Details: " + myGame);*/
     }
 
 }
