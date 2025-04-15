@@ -5,13 +5,13 @@ import com.google.gson.Gson;
 
 public class Player {
     private String name;
-    private Score score;
+    private int score;
     private boolean isFinished;
     private boolean isColorblind;
 
     public Player() {
         this.name = "";
-        this.score = new Score();
+        this.score = 0;
         this.isFinished = false;
         this.isColorblind = false;
     }
@@ -35,8 +35,12 @@ public class Player {
     /**
      * @return the score of the player (in a game)
      */
-    public Score getScore() {
+    public int getScore() {
         return score;
+    }
+
+    public void incrementScore(){
+        this.score ++;
     }
 
 

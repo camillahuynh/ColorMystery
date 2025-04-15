@@ -6,10 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
-import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
-import progark.mygdx.game.model.PegCombination.Peg.KeyPeg;
-import progark.mygdx.game.model.PegCombination.PegCombination;
+import progark.mygdx.game.model.pegcombination.peg.KeyPeg;
+import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class CodeEvaluator {
     private final Game game;

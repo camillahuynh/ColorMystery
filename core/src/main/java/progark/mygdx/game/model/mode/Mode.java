@@ -1,4 +1,4 @@
-package progark.mygdx.game.model.Mode;
+package progark.mygdx.game.model.mode;
 
 import java.util.Objects;
 

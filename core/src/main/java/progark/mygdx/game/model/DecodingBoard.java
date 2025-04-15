@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
-import progark.mygdx.game.model.PegCombination.PegCombination;
+import progark.mygdx.game.model.pegcombination.peg.PegInterface;
+import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class DecodingBoard {
     private Game game;
@@ -15,9 +15,8 @@ public class DecodingBoard {
     private List<PegCombination> codePegs;
     private List<String[]> colorBlindCodePegs;
     private boolean isSolved;
-    private final static int MAX_SCORE = 12;
-    private Score score;
     private boolean isColorBlind;
+    private final static int MAX_SCORE = 12;
 
     public DecodingBoard(Game game, Player player) {
         this.game = game;
@@ -28,7 +27,6 @@ public class DecodingBoard {
         this.colorBlindCodePegs = new ArrayList<String[]>();
         this.isSolved = false;
         this.isColorBlind = false;
-        this.score = new Score();
     }
 
     /**
@@ -110,13 +108,12 @@ public class DecodingBoard {
      * update whether the player is finished with the game
      */
     public void addCodePegCombination(PegCombination codePegCombination) {
-        if(score.getScoreNum() == MAX_SCORE){
+        if(player.getScore() >= MAX_SCORE){
             throw new IllegalStateException("You have reached maximum number of guesses.");
         }
         if(!isValidPegCombination(codePegCombination)){
             throw new IllegalArgumentException("The inserted code peg combination shouldn't contain any empty slots.");
         }
-
         codePegs.add(codePegCombination);
         colorBlindCodePegs.add(codePegCombination.getColorBlindCombination());
         PegCombination keypegs = getGame().getCodeEvaluator().evaluate(this);
@@ -160,19 +157,16 @@ public class DecodingBoard {
     /**
      * @return the score of the decoding
      */
-    public Score getScore() {
-        return score;
+    public int getScore() {
+        return player.getScore();
     }
+
 
     /**
      * Increments the score of this decoding board
      */
     private void incrementScore(){
-        if(score.getScoreNum() < MAX_SCORE) {
-            this.score.incrementScoreNum();
-        } else{
-            throw new IllegalStateException("You have reached maximum number of guesses");
-        }
+        this.player.incrementScore();
     }
 
     /**
@@ -189,6 +183,7 @@ public class DecodingBoard {
     public boolean getIsColorBlind(){
         return isColorBlind;
     }
+
 
     /**
      * @return a list of string arrays of the key pegs for color blind version
@@ -217,13 +212,12 @@ public class DecodingBoard {
             Objects.equals(player, other.player) && // Fix: Compare players properly
             Objects.equals(keyPegs, other.keyPegs) &&
             Objects.equals(codePegs, other.codePegs) &&
-            isSolved == other.isSolved &&
-            score == other.score;
+            isSolved == other.isSolved;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(game, player, keyPegs, codePegs, isSolved, score);
+        return Objects.hash(game, player, keyPegs, codePegs, isSolved);
     }
 
     @Override
@@ -233,7 +227,6 @@ public class DecodingBoard {
             ", keyPegs=" + keyPegs +
             ", codePegs=" + codePegs +
             ", isSolved=" + isSolved +
-            ", score=" + score +
             '}';
     }
 }

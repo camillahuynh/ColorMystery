@@ -1,4 +1,4 @@
-package progark.mygdx.game.model.PegCombination.Peg;
+package progark.mygdx.game.model.pegcombination.peg;
 
 public interface PegInterface {
     public Color getColor();
