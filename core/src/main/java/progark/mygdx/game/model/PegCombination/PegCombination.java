@@ -1,5 +1,6 @@
 package progark.mygdx.game.model.PegCombination;
 
+import java.sql.Array;
 import java.util.*;
 
 import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
@@ -7,7 +8,7 @@ import progark.mygdx.game.model.PegCombination.Peg.KeyPeg;
 import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 
 public class PegCombination {
-    private final Map<Integer, PegInterface> combination;
+    private Map<Integer, PegInterface> combination;
     private final int numPegs;
 
     /**
@@ -24,6 +25,23 @@ public class PegCombination {
     public Map<Integer, PegInterface> getCombination() {
         return new HashMap<>(combination);
     }
+
+    /**
+     * @return a string array of the combination for color blind version
+     */
+    public String[] getColorBlindCombination() {
+        String[] map = new String[numPegs];
+        for (int i = 0; i < numPegs; i++) {
+            PegInterface peg = combination.get(i);
+            if (peg != null) {
+                map[i] = peg.getFigure();
+            } else {
+                map[i] = "empty"; // Or any placeholder for empty pegs
+            }
+        }
+        return map;
+    }
+
 
     /**
      * @return a list of the pegs in an ordered manner (null for empty slots)

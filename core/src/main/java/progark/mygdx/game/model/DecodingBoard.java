@@ -11,16 +11,23 @@ public class DecodingBoard {
     private Game game;
     private Player player;
     private List<PegCombination> keyPegs;
+    private List<String[]> colorBlindKeyPegs;
     private List<PegCombination> codePegs;
+    private List<String[]> colorBlindCodePegs;
     private boolean isSolved;
+    private final static int MAX_SCORE = 12;
     private Score score;
+    private boolean isColorBlind;
 
     public DecodingBoard(Game game, Player player) {
         this.game = game;
         this.player = player;
         this.keyPegs = new ArrayList<>();
         this.codePegs = new ArrayList<>();
+        this.colorBlindKeyPegs = new ArrayList<String[]>();
+        this.colorBlindCodePegs = new ArrayList<String[]>();
         this.isSolved = false;
+        this.isColorBlind = false;
         this.score = new Score();
     }
 
@@ -78,6 +85,9 @@ public class DecodingBoard {
         return codePegs;
     }
 
+    /**
+     * @return the last peg combination that was added to the decoding board
+     */
     public PegCombination getLastGuess(){
         if (this.getCodePegs().isEmpty()) {
             throw new IllegalStateException("PegCombination.getLastGuess: No guesses have been made yet.");
@@ -86,14 +96,32 @@ public class DecodingBoard {
     }
 
     /**
+     * @return whether the peg combination doesn't contain any empty slots
+     */
+    public boolean isValidPegCombination(PegCombination pegCombination) {
+        return pegCombination.getPegCombination().stream().noneMatch(Objects::isNull);
+    }
+
+
+    /**
      * @param codePegCombination
      * add a guess (combination of code pegs) related to this game by this.player
      * update the decoding board whether it is solved or not
      * update whether the player is finished with the game
      */
     public void addCodePegCombination(PegCombination codePegCombination) {
+        if(score.getScoreNum() == MAX_SCORE){
+            throw new IllegalStateException("You have reached maximum number of guesses.");
+        }
+        if(!isValidPegCombination(codePegCombination)){
+            throw new IllegalArgumentException("The inserted code peg combination shouldn't contain any empty slots.");
+        }
+
         codePegs.add(codePegCombination);
-        addKeyPegCombination(getGame().getCodeEvaluator().evaluate(this));
+        colorBlindCodePegs.add(codePegCombination.getColorBlindCombination());
+        PegCombination keypegs = getGame().getCodeEvaluator().evaluate(this);
+        addKeyPegCombination(keypegs);
+        colorBlindKeyPegs.add(keypegs.getColorBlindCombination());
         incrementScore();
 
         if (!keyPegs.isEmpty()) {
@@ -137,15 +165,43 @@ public class DecodingBoard {
     }
 
     /**
-     * @param score
-     *              update the score of the decoding board
+     * Increments the score of this decoding board
      */
-    public void setScore(int score) {
-        this.score.setScoreNum(score);
+    private void incrementScore(){
+        if(score.getScoreNum() < MAX_SCORE) {
+            this.score.incrementScoreNum();
+        } else{
+            throw new IllegalStateException("You have reached maximum number of guesses");
+        }
     }
 
-    private void incrementScore(){
-        this.score.incrementScoreNum();
+    /**
+     * @param isColorBlind
+     * sets the decoding board as color blind version or not
+     */
+    public void setColorBlind(boolean isColorBlind){
+        this.isColorBlind = isColorBlind;
+    }
+
+    /**
+     * @return whether the decoding board is color blind version or not
+     */
+    public boolean getIsColorBlind(){
+        return isColorBlind;
+    }
+
+    /**
+     * @return a list of string arrays of the key pegs for color blind version
+     */
+    public List<String[]> getColorBlindKeyPegs(){
+        return colorBlindKeyPegs;
+    }
+
+    /**
+     * @return a list of string arrays of the code pegs for color blind version
+     */
+    public List<String[]> getColorBlindCodePegs(){
+        return colorBlindCodePegs;
     }
 
     @Override

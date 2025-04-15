@@ -58,7 +58,12 @@ public class CodePeg implements PegInterface {
         }
     }
 
-
+    /**
+     * @return the figure the color of the code peg are mapped to
+     */
+    public String getFigure(){
+        return this.color.getFigure();
+    }
 
     @Override
     public boolean equals(Object o) {
