@@ -1,6 +1,7 @@
 package progark.mygdx.game.model;
 
 import java.util.Objects;
+import com.google.gson.Gson;
 
 public class Player {
     private String name;
@@ -89,5 +90,21 @@ public class Player {
             ", isFinished=" + isFinished +
             ", isColorblind=" + isColorblind +
             '}';
+    }
+
+    public static void main(String[] args) {
+        Gson gson = new Gson();
+        Player player = new Player();
+        player.setName("Natha");
+        player.setFinished(true);
+        player.setIsColorblind(true);
+
+        // Generating emp object from emp json
+        Player playerGenerated = gson.fromJson(gson.toJson(player), Player.class);
+
+        // Print and display the employee been generated
+        System.out.println(
+            "Generated employee from json is "
+                + playerGenerated);
     }
 }
