@@ -7,4 +7,6 @@ public interface PegInterface {
 
     public boolean isAllowedColor(String color);
 
+    public String getFigure();
+
 }

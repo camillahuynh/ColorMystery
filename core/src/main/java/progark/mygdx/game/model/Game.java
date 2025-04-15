@@ -1,17 +1,18 @@
 package progark.mygdx.game.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.Random;
 
-import progark.mygdx.game.model.mode.EasyMode;
-import progark.mygdx.game.model.mode.Mode;
+import progark.mygdx.game.model.tempmode.EasyMode;
+import progark.mygdx.game.model.tempmode.Mode;
 import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
-import progark.mygdx.game.model.Scoreboard;
 
 public class Game {
     private List<DecodingBoard> decodingBoards;
@@ -24,7 +25,7 @@ public class Game {
     private final String pincode;
     private Player host;
     private String status; // "waiting", "in_progress", "finished"
-    private Scoreboard localScoreboard;
+    private final Scoreboard localScoreboard;
 
     public Game(Mode mode){ //public Game(Player host, Mode mode){ when implementing host
         this.host = host;
@@ -59,6 +60,19 @@ public class Game {
     public List<DecodingBoard> getDecodingBoards() {
         return Collections.unmodifiableList(decodingBoards);
     }
+
+    /**
+     * @param playerName the owner of the wanted the decoding board
+     * @return the decoding board of the player with the name equal to playerName
+     */
+    public DecodingBoard getPlayerDecodingBoard(String playerName) {
+        return getDecodingBoards().stream()
+            .filter(board -> board.getPlayer().getName().equals(playerName))
+            .findFirst()
+            .orElseThrow(() -> new NoSuchElementException("No decoding board found for player: " + playerName));
+
+    }
+
 
     /**
      * @param decodingBoard
@@ -237,11 +251,26 @@ public class Game {
         guess2.setPegPosition(peg32, 2);
         guess2.setPegPosition(peg42, 3);
 
+        //Add the code peg to the combiantion
         board.addCodePegCombination(guess);
         board.addCodePegCombination(guess2);
+
         System.out.println("PegCombination: " + guess);
-        System.out.println("PegCombination: " + guess2);
-        System.out.println("KeyPegs: " + board.getKeyPegs());
+
+        //Printing out the color blind version of the decoding board
+        System.out.println(
+            "Colorblind code pegs" + myGame.decodingBoards.get(0).getColorBlindCodePegs().stream()
+                .map(Arrays::toString)
+                .collect(Collectors.joining("\n"))
+        );
+        System.out.println(
+            "Colorblind key pegs" + myGame.decodingBoards.get(0).getColorBlindKeyPegs().stream()
+                .map(Arrays::toString)
+                .collect(Collectors.joining("\n"))
+        );
+
+        //System.out.println("PegCombination: " + guess2);
+        //System.out.println("KeyPegs: " + board.getKeyPegs());
 
 
         // Step 6: Check game equality and toString method
