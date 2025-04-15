@@ -1,4 +1,4 @@
-package progark.mygdx.game.model.tempmode;
+package progark.mygdx.game.model.mode;
 
 public class MediumMode extends Mode {
     public MediumMode() {
