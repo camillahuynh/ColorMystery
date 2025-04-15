@@ -9,12 +9,9 @@ import java.util.List;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Game;
-import progark.mygdx.game.model.Player;
-import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
-import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.LobbyView;
 
 public class LobbyController {
@@ -48,17 +45,6 @@ public class LobbyController {
         if (Gdx.input.justTouched()) {
             Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
             state.getCamera().unproject(touchPos);
-
-            if (lobbyView.getBackButtonBounds().contains(touchPos.x, touchPos.y)) {
-                lobbyView.setBackButtonPressed(true);
-                Timer.schedule(new Timer.Task() {
-                    @Override
-                    public void run() {
-                        lobbyView.setBackButtonPressed(false);
-                        state.getStateManager().returnToPreviousState();
-                    }
-                }, 0.5f);
-            }
 
             if (lobbyView.getSettingsButtonBounds().contains(touchPos.x, touchPos.y)) {
                 lobbyView.setSettingsButtonPressed(true);

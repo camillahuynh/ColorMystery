@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.Timer;
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.states.HowToPlayState;
 import progark.mygdx.game.states.SettingsState;
+import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.HowToPlayView;
 
 public class HowToPlayController {
@@ -30,7 +31,7 @@ public class HowToPlayController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().returnToPreviousState();
+                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
             }
@@ -41,6 +42,7 @@ public class HowToPlayController {
                     @Override
                     public void run() {
                         state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        howToPlayView.setSettingsButtonPressed(false);
                     }
                 }, 0.2f);
             }
