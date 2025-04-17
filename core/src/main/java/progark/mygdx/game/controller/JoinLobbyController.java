@@ -37,6 +37,11 @@ public class JoinLobbyController {
                     joinLobbyView.updatePlayers(playerNames);
                 });
             }
+
+            @Override
+            public void onError(String error) {
+
+            }
         });
     }
 

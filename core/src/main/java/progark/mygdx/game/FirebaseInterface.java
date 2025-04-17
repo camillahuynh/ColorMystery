@@ -19,5 +19,7 @@ public interface FirebaseInterface {
     public void listenForPlayers(String pin, PlayerUpdateListener listener);
     interface PlayerUpdateListener {
          void onPlayersUpdated(List<String> playerNames);
+
+        void onError(String error);
     }
 }

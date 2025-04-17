@@ -21,7 +21,6 @@ public class JoinGameView{
     private OrthographicCamera camera;
     private TextField nicknameField, pinField;
     private Texture nicknameTexture, pinTexture, plainButtonTexture, settingsTexture, backButtonTexture;
-
     private Stage stage;
     private BitmapFont font;
     private Rectangle backButtonBounds, settingsButtonBounds, joinGameBounds;
@@ -32,6 +31,7 @@ public class JoinGameView{
     private boolean isJoinBtnPressed = false;
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
+    private String errorMessage = "";
 
 
     public JoinGameView(OrthographicCamera camera){
@@ -164,6 +164,17 @@ public class JoinGameView{
         batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
 
         batch.setColor(1, 1, 1, 1);
+
+        // Draw error message if exists
+        if (!errorMessage.isEmpty()) {
+            font.getData().setScale(1.5f);
+            font.setColor(Color.RED);
+            float errorX = (main.WIDTH - font.getRegion().getRegionWidth()) / 2;
+            float errorY = joinButtonY - 50;
+            font.draw(batch, errorMessage, errorX, errorY);
+            font.setColor(Color.WHITE); // Reset color to avoid affecting other text
+        }
+
         batch.end();
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
@@ -207,6 +218,10 @@ public class JoinGameView{
     public boolean isPinEntered(){
         return !pinField.getText().trim().isEmpty();
     }
+    public void setErrorMessage(String message) {
+        this.errorMessage = message;
+    }
+
     public void setJoinButtonPressed(boolean pressed) {
         isJoinBtnPressed = pressed;
     }

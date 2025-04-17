@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import java.util.List;
+
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.states.JoinGameState;
@@ -17,6 +19,7 @@ public class JoinGameController{
     private JoinGameView joinGameView;
     private JoinGameState state;
     private FirebaseInterface _FBIC;
+    private boolean fullLobby;
 
     public JoinGameController(JoinGameState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -61,10 +64,12 @@ public class JoinGameController{
                             joinGameView.setJoinButtonPressed(false);
                         }
                     }, 0.2f);
+
                     String nickname = joinGameView.getNickname();
                     String pin = joinGameView.getPin();
                     Player player = new Player();
                     player.setName(nickname);
+
                     _FBIC.joinLobby(pin, player, () -> {
                         Gdx.app.postRunnable(() -> state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin)));
                     }, () -> {
@@ -74,6 +79,26 @@ public class JoinGameController{
                 }
             }
         }
+    }
+
+    public boolean checkPlayerCount() {
+        _FBIC.listenForPlayers(joinGameView.getPin(), new FirebaseInterface.PlayerUpdateListener() {
+            @Override
+            public void onPlayersUpdated(List<String> playerNames) {
+                if (playerNames.size()<6){
+                    fullLobby=false;
+                }
+                else{
+                    fullLobby =true;
+                    joinGameView.setErrorMessage("Game is full");
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+            }
+        });
+        return fullLobby;
     }
 
     public void update(float dt) {

@@ -41,6 +41,11 @@ public class LobbyController {
                     lobbyView.updatePlayers(playerNames);
                 });
             }
+
+            @Override
+            public void onError(String error) {
+
+            }
         });
     }
 

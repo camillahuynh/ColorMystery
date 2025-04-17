@@ -38,7 +38,6 @@ public class JoinLobbyView {
     private boolean isExitButtonPressed = false;
     private Game game;
     private JoinGameView joinGameView;
-    //private String hostNickname;
 
     public JoinLobbyView(OrthographicCamera camera, String pin) {
         this.gamepin = pin;
