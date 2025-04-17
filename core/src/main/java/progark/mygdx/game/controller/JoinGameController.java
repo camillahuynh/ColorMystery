@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Player;
@@ -19,7 +20,7 @@ public class JoinGameController{
     private JoinGameView joinGameView;
     private JoinGameState state;
     private FirebaseInterface _FBIC;
-    private boolean fullLobby;
+    //private boolean fullLobby;
 
     public JoinGameController(JoinGameState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -70,36 +71,40 @@ public class JoinGameController{
                     Player player = new Player();
                     player.setName(nickname);
 
-                    _FBIC.joinLobby(pin, player, () -> {
-                        Gdx.app.postRunnable(() -> state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin)));
-                    }, () -> {
-                        //Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Lobby does not exist"));
-                        //legg til error message dersom pin/game ikke finnes.
+                    checkPlayerCount(pin, (isFull) -> {
+                        if (isFull) {
+                            Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Game is full"));
+                        } else {
+                            _FBIC.joinLobby(pin, player, () -> {
+                                Gdx.app.postRunnable(() ->
+                                    state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin))
+                                );
+                            }, () -> {
+                                Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Failed to join lobby or lobby does not exist"));
+                            });
+                        }
                     });
                 }
             }
         }
     }
 
-    public boolean checkPlayerCount() {
-        _FBIC.listenForPlayers(joinGameView.getPin(), new FirebaseInterface.PlayerUpdateListener() {
+    public void checkPlayerCount(String pin, java.util.function.Consumer<Boolean> callback) {
+        _FBIC.listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
             @Override
             public void onPlayersUpdated(List<String> playerNames) {
-                if (playerNames.size()<6){
-                    fullLobby=false;
-                }
-                else{
-                    fullLobby =true;
-                    joinGameView.setErrorMessage("Game is full");
-                }
+                boolean isFull = playerNames.size() >= 6;
+                callback.accept(isFull);
             }
 
             @Override
             public void onError(String error) {
+                Gdx.app.log("FIREBASE", "Error while checking player count: " + error);
+                callback.accept(false); // or true if you want to block on error
             }
         });
-        return fullLobby;
     }
+
 
     public void update(float dt) {
         handleInput();
