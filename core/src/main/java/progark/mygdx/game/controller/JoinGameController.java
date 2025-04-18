@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import java.util.List;
+
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.JoinGameViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
@@ -15,7 +17,6 @@ public class JoinGameController{
     private JoinGameView joinGameView;
     private JoinGameViewState state;
     private FirebaseInterface _FBIC;
-
 
     public JoinGameController(JoinGameViewState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -58,7 +59,7 @@ public class JoinGameController{
                         @Override
                         public void run() {
                             joinGameView.setJoinButtonPressed(false);
-                            //state.getStateManager().setState(new LobbyViewState(state.getStateManager(), _FBIC));
+                            //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
                 }

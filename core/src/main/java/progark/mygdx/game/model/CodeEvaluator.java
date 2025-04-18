@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import progark.mygdx.game.model.pegcombination.peg.PegInterface;
+import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.peg.KeyPeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 

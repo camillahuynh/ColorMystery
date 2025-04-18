@@ -21,8 +21,8 @@ public abstract class BaseModelState implements GameModelState {
     // Called when exiting this state (e.g., clean up or transition to another state)
     public abstract void exitState();
 
-    // Optional: Common utility to check if the game has ended
+    // Utility to check if the game has ended
     protected boolean isGameOver() {
-        return game.getState().equals("GAME_OVER");
+        return game.getStatus().equals("GAME_OVER");
     }
 }

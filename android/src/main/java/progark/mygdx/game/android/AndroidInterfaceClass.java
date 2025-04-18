@@ -4,6 +4,8 @@ import static android.content.ContentValues.TAG;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -41,11 +43,24 @@ public class AndroidInterfaceClass implements FirebaseInterface {
         gameData.put("availableColors", game.getAvailableColors());
         if (!game.getPlayers().isEmpty()) {
             Player host = game.getPlayers().get(0);
+
+            // Set host object
             Map<String, Object> hostData = new HashMap<>();
             hostData.put("name", host.getName());
             hostData.put("score", host.getScore());
             hostData.put("isColorblind", host.getIsColorblind());
             gameData.put("host", hostData);
+
+            // Set players/{hostName}
+            Map<String, Object> players = new HashMap<>();
+            Map<String, Object> playerData = new HashMap<>();
+            playerData.put("score", host.getScore());
+            playerData.put("finished", false);
+            playerData.put("name", host.getName());
+            playerData.put("isColorblind", host.getIsColorblind());
+
+            players.put(host.getName(), playerData);
+            gameData.put("players", players);
         }
         // Store secret code as list of peg colors (if needed)
         //gameData.put("secretCode", game.getSecretCode());
@@ -58,6 +73,55 @@ public class AndroidInterfaceClass implements FirebaseInterface {
                 Log.e("FIREBASE", "Failed to save game model", e);
             });
     }
+
+    @Override
+    public void joinLobby(String pin, Player player, Runnable onSuccess, Runnable onFail) {
+        DatabaseReference gameRef = database.getReference("games").child(pin);
+
+        gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (!snapshot.exists()) {
+                    Log.w("FIREBASE", "Attempted to join non-existing lobby with PIN: " + pin);
+                    onFail.run(); // PIN doesn't exist
+                    return;
+                }
+
+                DataSnapshot playersSnapshot = snapshot.child("players");
+                if (playersSnapshot.getChildrenCount() >= 6) {
+                    Log.w("FIREBASE", "Lobby is full for PIN: " + pin);
+                    onFail.run();
+                    return;
+                }
+
+                DatabaseReference playerRef = gameRef.child("players").child(player.getName());
+
+                Map<String, Object> playerData = new HashMap<>();
+                playerData.put("score", 0);
+                playerData.put("finished", false);
+                playerData.put("name", player.getName());
+                playerData.put("isColorblind", player.getIsColorblind());
+
+                playerRef.setValue(playerData)
+                    .addOnSuccessListener(aVoid -> {
+                        Log.d("FIREBASE", player.getName() + " joined the lobby with PIN: " + pin);
+                        onSuccess.run();
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e("FIREBASE", "Failed to join lobby", e);
+                        onFail.run();
+                    });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Database error while joining lobby", error.toException());
+                onFail.run();
+            }
+        });
+    }
+
+
 
     @Override
     public void SomeFunction() {
@@ -78,12 +142,9 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     @Override
     public void SetOnValueChangedListener(final DataHolderClass dataholder) {
         myRef.addValueEventListener(new ValueEventListener() {
-            // Read from the database
 
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
-                // This method is called once with the initial value and again
-                // whenever data at this location is updated.
                 String value = dataSnapshot.getValue(String.class);
                 Log.d(TAG, "Value is: " + value);
                 dataholder.someValue = value;
@@ -92,7 +153,6 @@ public class AndroidInterfaceClass implements FirebaseInterface {
 
             @Override
             public void onCancelled(DatabaseError error) {
-                // Failed to read value
                 Log.w(TAG, "Failed to read value.", error.toException());
             }
         });
@@ -117,7 +177,7 @@ public class AndroidInterfaceClass implements FirebaseInterface {
                         playerNames.add(playerName);
                     }
                 }
-                listener.onPlayersUpdated(playerNames); // Notify UI that players list changed
+                listener.onPlayersUpdated(playerNames);
             }
 
             @Override
