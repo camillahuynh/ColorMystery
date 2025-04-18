@@ -20,6 +20,8 @@ public class JoinGameView{
     private Texture nicknameTexture, pinTexture, plainButtonTexture, settingsTexture, backButtonTexture;
     private Stage stage;
     private BitmapFont font;
+    private BitmapFont errorFont;
+
     private Rectangle backButtonBounds, settingsButtonBounds, joinGameBounds;
     private float settingsBtnWidth, settingsBtnHeight, backBtnWidth, backBtnHeight, titleWidth, titleHeight, titleX, titleY;
 
@@ -162,15 +164,25 @@ public class JoinGameView{
 
         batch.setColor(1, 1, 1, 1);
 
-        // Draw error message if exists
         if (!errorMessage.isEmpty()) {
-            font.getData().setScale(1.5f);
-            font.setColor(Color.RED);
-            float errorX = (main.WIDTH - font.getRegion().getRegionWidth()) / 2;
-            float errorY = joinButtonY - 50;
-            font.draw(batch, errorMessage, errorX, errorY);
-            font.setColor(Color.WHITE); // Reset color to avoid affecting other text
+            errorFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
+            errorFont.getData().setScale(2.2f);
+            errorFont.setColor(Color.WHITE);
+
+            float errorTextWidth = errorFont.getRegion().getRegionWidth();
+            try {
+                com.badlogic.gdx.graphics.g2d.GlyphLayout layout = new com.badlogic.gdx.graphics.g2d.GlyphLayout();
+                layout.setText(errorFont, errorMessage);
+                errorTextWidth = layout.width;
+            } catch (Exception ignored) {}
+
+            float errorX = (main.WIDTH - errorTextWidth) / 2f;
+            float errorY = joinButtonY - 90;
+
+            errorFont.draw(batch, errorMessage, errorX, errorY);
+            errorFont.setColor(Color.WHITE);
         }
+
 
         batch.end();
         stage.act(Gdx.graphics.getDeltaTime());

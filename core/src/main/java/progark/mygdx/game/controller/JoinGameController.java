@@ -6,7 +6,6 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Player;
