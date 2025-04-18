@@ -20,7 +20,6 @@ public class JoinGameController{
     private JoinGameView joinGameView;
     private JoinGameState state;
     private FirebaseInterface _FBIC;
-    //private boolean fullLobby;
 
     public JoinGameController(JoinGameState state, FirebaseInterface _FBIC) {
         this.state = state;
@@ -80,7 +79,7 @@ public class JoinGameController{
                                     state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin))
                                 );
                             }, () -> {
-                                Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Failed to join lobby or lobby does not exist"));
+                                Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Lobby does not exist"));
                             });
                         }
                     });
@@ -100,7 +99,7 @@ public class JoinGameController{
             @Override
             public void onError(String error) {
                 Gdx.app.log("FIREBASE", "Error while checking player count: " + error);
-                callback.accept(false); // or true if you want to block on error
+                callback.accept(false);
             }
         });
     }

@@ -76,27 +76,51 @@ public class AndroidInterfaceClass implements FirebaseInterface {
 
     @Override
     public void joinLobby(String pin, Player player, Runnable onSuccess, Runnable onFail) {
-        DatabaseReference playerRef = database.getReference("games")
-            .child(pin)
-            .child("players")
-            .child(player.getName());
+        DatabaseReference gameRef = database.getReference("games").child(pin);
 
-        Map<String, Object> playerData = new HashMap<>();
-        playerData.put("score", 0);
-        playerData.put("finished", false);
-        playerData.put("name", player.getName());
-        playerData.put("isColorblind", false); // Change if needed
+        gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (!snapshot.exists()) {
+                    Log.w("FIREBASE", "Attempted to join non-existing lobby with PIN: " + pin);
+                    onFail.run(); // PIN doesn't exist
+                    return;
+                }
 
-        playerRef.setValue(playerData)
-            .addOnSuccessListener(aVoid -> {
-                System.out.println(player.getName() + " joined the lobby with PIN: " + pin);
-                onSuccess.run();
-            })
-            .addOnFailureListener(e -> {
-                System.err.println("Failed to join lobby: " + e.getMessage());
+                DataSnapshot playersSnapshot = snapshot.child("players");
+                if (playersSnapshot.getChildrenCount() >= 6) {
+                    Log.w("FIREBASE", "Lobby is full for PIN: " + pin);
+                    onFail.run();
+                    return;
+                }
+
+                DatabaseReference playerRef = gameRef.child("players").child(player.getName());
+
+                Map<String, Object> playerData = new HashMap<>();
+                playerData.put("score", 0);
+                playerData.put("finished", false);
+                playerData.put("name", player.getName());
+                playerData.put("isColorblind", player.getIsColorblind());
+
+                playerRef.setValue(playerData)
+                    .addOnSuccessListener(aVoid -> {
+                        Log.d("FIREBASE", player.getName() + " joined the lobby with PIN: " + pin);
+                        onSuccess.run();
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e("FIREBASE", "Failed to join lobby", e);
+                        onFail.run();
+                    });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Database error while joining lobby", error.toException());
                 onFail.run();
-            });
+            }
+        });
     }
+
 
 
     @Override
@@ -118,12 +142,9 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     @Override
     public void SetOnValueChangedListener(final DataHolderClass dataholder) {
         myRef.addValueEventListener(new ValueEventListener() {
-            // Read from the database
 
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
-                // This method is called once with the initial value and again
-                // whenever data at this location is updated.
                 String value = dataSnapshot.getValue(String.class);
                 Log.d(TAG, "Value is: " + value);
                 dataholder.someValue = value;
@@ -132,7 +153,6 @@ public class AndroidInterfaceClass implements FirebaseInterface {
 
             @Override
             public void onCancelled(DatabaseError error) {
-                // Failed to read value
                 Log.w(TAG, "Failed to read value.", error.toException());
             }
         });
@@ -157,7 +177,7 @@ public class AndroidInterfaceClass implements FirebaseInterface {
                         playerNames.add(playerName);
                     }
                 }
-                listener.onPlayersUpdated(playerNames); // Notify UI that players list changed
+                listener.onPlayersUpdated(playerNames);
             }
 
             @Override

@@ -180,7 +180,6 @@ public class JoinLobbyView {
 
     public void updatePlayers(List<String> players){
         this.players.clear();
-        //this.players.add(hostNickname);
         this.players.addAll(players);
     }
 
