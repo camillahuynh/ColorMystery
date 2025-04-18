@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
-import progark.mygdx.game.model.PegCombination.PegCombination;
+import progark.mygdx.game.model.pegcombination.peg.CodePeg;
+import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class CodeGenerator {
     private final Game game;

@@ -1,16 +1,17 @@
 package progark.mygdx.game.model;
 
 import java.util.Objects;
+import com.google.gson.Gson;
 
 public class Player {
     private String name;
-    private Score score;
+    private int score;
     private boolean isFinished;
     private boolean isColorblind;
 
     public Player() {
         this.name = "";
-        this.score = new Score();
+        this.score = 0;
         this.isFinished = false;
         this.isColorblind = false;
     }
@@ -34,8 +35,12 @@ public class Player {
     /**
      * @return the score of the player (in a game)
      */
-    public Score getScore() {
+    public int getScore() {
         return score;
+    }
+
+    public void incrementScore(){
+        this.score ++;
     }
 
 
@@ -89,5 +94,21 @@ public class Player {
             ", isFinished=" + isFinished +
             ", isColorblind=" + isColorblind +
             '}';
+    }
+
+    public static void main(String[] args) {
+        Gson gson = new Gson();
+        Player player = new Player();
+        player.setName("Natha");
+        player.setFinished(true);
+        player.setIsColorblind(true);
+
+        // Generating emp object from emp json
+        Player playerGenerated = gson.fromJson(gson.toJson(player), Player.class);
+
+        // Print and display the employee been generated
+        System.out.println(
+            "Generated employee from json is "
+                + playerGenerated);
     }
 }

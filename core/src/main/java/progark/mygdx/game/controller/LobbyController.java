@@ -54,17 +54,6 @@ public class LobbyController {
             Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
             state.getCamera().unproject(touchPos);
 
-            if (lobbyView.getBackButtonBounds().contains(touchPos.x, touchPos.y)) {
-                lobbyView.setBackButtonPressed(true);
-                Timer.schedule(new Timer.Task() {
-                    @Override
-                    public void run() {
-                        lobbyView.setBackButtonPressed(false);
-                        state.getStateManager().returnToPreviousState();
-                    }
-                }, 0.5f);
-            }
-
             if (lobbyView.getSettingsButtonBounds().contains(touchPos.x, touchPos.y)) {
                 lobbyView.setSettingsButtonPressed(true);
                 Timer.schedule(new Timer.Task() {
