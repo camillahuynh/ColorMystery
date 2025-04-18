@@ -9,9 +9,12 @@ import java.util.List;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.Player;
+import progark.mygdx.game.states.CreateGameState;
 import progark.mygdx.game.states.LobbyState;
 import progark.mygdx.game.states.SettingsState;
 import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.view.CreateGameView;
 import progark.mygdx.game.view.LobbyView;
 
 public class LobbyController {
@@ -37,6 +40,11 @@ public class LobbyController {
                 Gdx.app.postRunnable(() -> {
                     lobbyView.updatePlayers(playerNames);
                 });
+            }
+
+            @Override
+            public void onError(String error) {
+
             }
         });
     }
