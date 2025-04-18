@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.LeaderboardViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.LocalLeaderBoardView;

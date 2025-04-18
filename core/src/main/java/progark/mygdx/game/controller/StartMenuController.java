@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.CreateGameViewState;
 import progark.mygdx.game.state.viewstates.HowToPlayViewState;
 import progark.mygdx.game.state.viewstates.JoinGameViewState;
@@ -69,7 +69,7 @@ public class StartMenuController{
                     @Override
                     public void run() {
                         startMenuView.setSettingsBtnPressed(false);
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
                     }
                 }, 0.5f);
             }

@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.mode.EasyMode;
 import progark.mygdx.game.model.mode.HardMode;
@@ -56,7 +56,7 @@ public class CreateGameController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
                     }
                 }, 0.2f);
             }

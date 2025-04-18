@@ -3,8 +3,11 @@ package progark.mygdx.game.state.modelstates;
 import progark.mygdx.game.manager.ModelStateManager;
 
 public class WaitingState extends BaseModelState{
+    private ModelStateManager manager;
     public WaitingState(ModelStateManager manager) {
+
         super(manager);
+        this.manager = manager;
     }
 
     @Override

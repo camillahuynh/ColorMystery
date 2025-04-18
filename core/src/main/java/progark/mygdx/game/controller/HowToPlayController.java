@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.HowToPlayViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -41,7 +41,7 @@ public class HowToPlayController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
                         howToPlayView.setSettingsButtonPressed(false);
                     }
                 }, 0.2f);

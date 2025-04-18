@@ -1,7 +1,8 @@
-package progark.mygdx.game;
+package progark.mygdx.game.networking;
 
 import java.util.List;
 
+import progark.mygdx.game.DataHolderClass;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
 

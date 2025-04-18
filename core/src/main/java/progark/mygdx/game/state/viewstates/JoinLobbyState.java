@@ -2,10 +2,9 @@ package progark.mygdx.game.state.viewstates;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.JoinLobbyController;
 import progark.mygdx.game.manager.ViewStateManager;
-import progark.mygdx.game.model.Game;
 
 public class JoinLobbyState extends BaseViewState {
     private FirebaseInterface _FBIC;

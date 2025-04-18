@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 import progark.mygdx.game.DataHolderClass;
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
 

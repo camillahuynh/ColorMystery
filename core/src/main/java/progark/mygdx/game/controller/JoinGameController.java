@@ -5,9 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
-import java.util.List;
-
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.JoinGameViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -47,7 +45,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
                     }
                 }, 0.2f);
             }

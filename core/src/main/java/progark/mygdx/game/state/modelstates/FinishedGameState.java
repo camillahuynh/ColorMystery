@@ -1,11 +1,12 @@
 package progark.mygdx.game.state.modelstates;
 
-
 import progark.mygdx.game.manager.ModelStateManager;
 
-public class FinishedState extends BaseModelState {
-    public FinishedState(ModelStateManager manager) {
+public class FinishedGameState extends BaseModelState{
+    private ModelStateManager manager;
+    public FinishedGameState(ModelStateManager manager) {
         super(manager);
+        this.manager = manager;
     }
 
     @Override

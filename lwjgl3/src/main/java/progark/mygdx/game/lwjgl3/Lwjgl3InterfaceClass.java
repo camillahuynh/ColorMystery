@@ -1,7 +1,7 @@
 package progark.mygdx.game.lwjgl3;
 
 import progark.mygdx.game.DataHolderClass;
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 
 public class Lwjgl3InterfaceClass implements FirebaseInterface {
     @Override

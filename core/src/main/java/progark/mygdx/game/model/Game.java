@@ -29,7 +29,7 @@ public class Game {
 
     public Game(Mode mode){
         this.host = host;
-        this.status = "waiting"; // default
+        setStatus("waiting");
         this.decodingBoards = new ArrayList<>();
         this.mode = mode;
         this.availableColors = new ArrayList<>();
@@ -41,10 +41,17 @@ public class Game {
         this.localScoreboard = new Scoreboard();
     }
 
+    /**
+     * @return the status of the game
+     */
     public String getStatus() {
         return status;
     }
 
+    /**
+     * @param status
+     * sets the game's status to the inserted status
+     */
     public void setStatus(String status) {
         if(status.equals("waiting") || status.equals("in_progress") || status.equals( "finished")){
             this.status = status;
@@ -52,6 +59,14 @@ public class Game {
         else{
             throw new IllegalArgumentException("Not a valid state");
         }
+    }
+
+    /**
+     * @return boolean
+     * checks whether the game is over
+     */
+    public boolean isGameOver(){
+        return status.equals("finished");
     }
 
     /**
@@ -170,23 +185,7 @@ public class Game {
      */
     public Scoreboard getLocalScoreboard() { return localScoreboard; }
 
-    public void startGame() {
-        if (status.equals("waiting") && playersReady()) {
-            status = "in_progress";
-            // Initialize game logic
-        }
-    }
 
-    public void endGame() {
-        if (status.equals("in_progress")) {
-            status = "finished";
-            // Finalize game
-        }
-    }
-
-    private boolean playersReady() {
-        return decodingBoards.size() >= 2;
-    }
 
 
 

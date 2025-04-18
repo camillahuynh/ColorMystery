@@ -7,7 +7,7 @@ import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
@@ -57,7 +57,7 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
                     }
                 }, 0.5f);
             }

@@ -3,7 +3,7 @@ package progark.mygdx.game.state.viewstates;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.JoinGameController;
 import progark.mygdx.game.main;
 import progark.mygdx.game.manager.ViewStateManager;
