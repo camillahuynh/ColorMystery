@@ -5,8 +5,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import java.util.List;
+
+import progark.mygdx.game.model.Player;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.JoinGameViewState;
+import progark.mygdx.game.state.viewstates.JoinLobbyState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.JoinGameView;
@@ -60,9 +64,43 @@ public class JoinGameController{
                             //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
+                    String nickname = joinGameView.getNickname();
+                    String pin = joinGameView.getPin();
+                    Player player = new Player();
+                    player.setName(nickname);
+
+                    checkPlayerCount(pin, (isFull) -> {
+                        if (isFull) {
+                            Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Game is full"));
+                        } else {
+                            _FBIC.joinLobby(pin, player, () -> {
+                                Gdx.app.postRunnable(() ->
+                                    state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin))
+                                );
+                            }, () -> {
+                                Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Lobby does not exist"));
+                            });
+                        }
+                    });
                 }
             }
         }
+    }
+
+    public void checkPlayerCount(String pin, java.util.function.Consumer<Boolean> callback) {
+        _FBIC.listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
+            @Override
+            public void onPlayersUpdated(List<String> playerNames) {
+                boolean isFull = playerNames.size() >= 6;
+                callback.accept(isFull);
+            }
+
+            @Override
+            public void onError(String error) {
+                Gdx.app.log("FIREBASE", "Error while checking player count: " + error);
+                callback.accept(false);
+            }
+        });
     }
 
     public void update(float dt) {
