@@ -9,8 +9,8 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.Random;
 
-import progark.mygdx.game.model.hubabuba.EasyMode;
-import progark.mygdx.game.model.hubabuba.Mode;
+import progark.mygdx.game.model.mode.EasyMode;
+import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 

@@ -1,4 +1,4 @@
-package progark.mygdx.game.model.hubabuba;
+package progark.mygdx.game.model.mode;
 
 public class EasyMode extends Mode {
     public EasyMode() {
