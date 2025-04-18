@@ -27,7 +27,7 @@ public class Game {
     private String status; // "waiting", "in_progress", "finished"
     private final Scoreboard localScoreboard;
 
-    public Game(Mode mode){ //public Game(Player host, Mode mode){ when implementing host
+    public Game(Mode mode){
         this.host = host;
         this.status = "waiting"; // default
         this.decodingBoards = new ArrayList<>();
@@ -169,6 +169,25 @@ public class Game {
      * @return the scoreboard of the players in this game (updated only when the game is finished)
      */
     public Scoreboard getLocalScoreboard() { return localScoreboard; }
+
+    public void startGame() {
+        if (status.equals("waiting") && playersReady()) {
+            status = "in_progress";
+            // Initialize game logic
+        }
+    }
+
+    public void endGame() {
+        if (status.equals("in_progress")) {
+            status = "finished";
+            // Finalize game
+        }
+    }
+
+    private boolean playersReady() {
+        return decodingBoards.size() >= 2;
+    }
+
 
 
     @Override
