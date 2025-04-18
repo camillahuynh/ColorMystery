@@ -9,13 +9,11 @@ import progark.mygdx.game.model.Player;
 public interface FirebaseInterface {
     public void createGame(String pin, Game game);
     public void joinLobby(String pin, Player player, Runnable onSuccess, Runnable onFail);
-    public void SomeFunction();
-
-    public void FirstFireBaseTest();
 
     public void SetOnValueChangedListener(DataHolderClass dataholder);
 
     public void SetValueInDb(String target, String value);
+    public void updateGameState(String pin, String status);
 
     public void listenForPlayers(String pin, PlayerUpdateListener listener);
     interface PlayerUpdateListener {

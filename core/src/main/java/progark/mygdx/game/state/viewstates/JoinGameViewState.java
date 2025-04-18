@@ -10,7 +10,6 @@ import progark.mygdx.game.manager.ViewStateManager;
 
 public class JoinGameViewState extends BaseViewState {
     private JoinGameController controller;
-    //private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
 
     public JoinGameViewState(ViewStateManager viewStateManager, FirebaseInterface _FBIC) {
