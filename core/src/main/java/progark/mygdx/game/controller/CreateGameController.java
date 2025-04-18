@@ -7,10 +7,10 @@ import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.DecodingBoard;
-import progark.mygdx.game.model.mode.EasyMode;
-import progark.mygdx.game.model.mode.HardMode;
-import progark.mygdx.game.model.mode.MediumMode;
-import progark.mygdx.game.model.mode.Mode;
+import progark.mygdx.game.model.hubabuba.EasyMode;
+import progark.mygdx.game.model.hubabuba.HardMode;
+import progark.mygdx.game.model.hubabuba.MediumMode;
+import progark.mygdx.game.model.hubabuba.Mode;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.states.CreateGameState;

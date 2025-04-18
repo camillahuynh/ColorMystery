@@ -1,4 +1,4 @@
-package progark.mygdx.game.model.mode;
+package progark.mygdx.game.model.hubabuba;
 
 import java.util.Objects;
 
