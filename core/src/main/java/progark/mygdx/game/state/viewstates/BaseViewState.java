@@ -1,19 +1,19 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 import progark.mygdx.game.main;
+import progark.mygdx.game.manager.ViewStateManager;
 
-public abstract class BaseState implements GameState {
-    StateManager stateManager;
+public abstract class BaseViewState implements GameViewState {
+    ViewStateManager viewStateManager;
     OrthographicCamera camera;
     Viewport viewport;
 
-    public BaseState(StateManager stateManager) {
-        this.stateManager = stateManager;
+    public BaseViewState(ViewStateManager viewStateManager) {
+        this.viewStateManager = viewStateManager;
         camera = new OrthographicCamera();
         viewport = new FitViewport(main.WIDTH, main.HEIGHT, camera);
         camera.position.set(viewport.getWorldWidth() / 2, viewport.getWorldHeight() / 2, 0);

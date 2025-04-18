@@ -13,14 +13,14 @@ import progark.mygdx.game.model.mode.MediumMode;
 import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.model.Game;
-import progark.mygdx.game.states.CreateGameState;
-import progark.mygdx.game.states.LobbyState;
-import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.state.viewstates.CreateGameViewState;
+import progark.mygdx.game.state.viewstates.LobbyViewState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.CreateGameView;
 
 public class CreateGameController {
-    private CreateGameState state;
+    private CreateGameViewState state;
     private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
     private Game game;
@@ -28,7 +28,7 @@ public class CreateGameController {
     private Player player;
     private DecodingBoard board;
 
-    public CreateGameController(CreateGameState state, FirebaseInterface _FBIC) {
+    public CreateGameController(CreateGameViewState state, FirebaseInterface _FBIC) {
         this.state = state;
         this._FBIC = _FBIC;
         this.createGameView = new CreateGameView(state.getCamera());
@@ -46,7 +46,7 @@ public class CreateGameController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
             }
@@ -56,7 +56,7 @@ public class CreateGameController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
             }
@@ -115,7 +115,7 @@ public class CreateGameController {
                 game.addDecodingBoard(board);
                 if (createGameView.getSelectedPlayer().equals("multi")){
                     game.setSingleplayer(false);
-                    state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC, game));
+                    state.getStateManager().setState(new LobbyViewState(state.getStateManager(), _FBIC, game));
                 }
                 if (createGameView.getSelectedPlayer().equals("single")){
                     //state.getStateManager().setState(new GamePlayState(state.getStateManager(), -FBIC));

@@ -9,19 +9,19 @@ import java.util.List;
 
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.model.Game;
-import progark.mygdx.game.states.LobbyState;
-import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.state.viewstates.LobbyViewState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.LobbyView;
 
 public class LobbyController {
-    private LobbyState state;
+    private LobbyViewState state;
     private LobbyView lobbyView;
     private Game game;
 
     FirebaseInterface _FBIC;
 
-    public LobbyController(LobbyState state, FirebaseInterface _FBIC, Game game) {
+    public LobbyController(LobbyViewState state, FirebaseInterface _FBIC, Game game) {
         this.state = state;
         this._FBIC = _FBIC;
         this.game = game;
@@ -52,7 +52,7 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.5f);
             }
@@ -63,7 +63,7 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setExitButtonPressed(false);
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.5f);
             }

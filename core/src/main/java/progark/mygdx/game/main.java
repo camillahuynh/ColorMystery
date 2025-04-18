@@ -6,14 +6,14 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.manager.MusicManager;
-import progark.mygdx.game.states.StartMenuState;
-import progark.mygdx.game.states.StateManager;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
+import progark.mygdx.game.manager.ViewStateManager;
 
 public class main extends ApplicationAdapter {
     public static float WIDTH;
     public static float HEIGHT;
     private SpriteBatch batch;
-    private StateManager stateManager;
+    private ViewStateManager viewStateManager;
     private FirebaseInterface _FBIC;
 
     public main(FirebaseInterface FBIC) {
@@ -27,23 +27,23 @@ public class main extends ApplicationAdapter {
 
         batch = new SpriteBatch();
         MusicManager.getInstance().playMusic();
-        stateManager = new StateManager();
+        viewStateManager = new ViewStateManager();
 
         // Set the initial state
-        stateManager.setState(new StartMenuState(stateManager, _FBIC));
+        viewStateManager.setState(new StartMenuViewState(viewStateManager, _FBIC));
     }
 
     @Override
     public void render() {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         float dt = Gdx.graphics.getDeltaTime();
-        stateManager.update(dt);
-        stateManager.render(batch);
+        viewStateManager.update(dt);
+        viewStateManager.render(batch);
     }
 
     @Override
     public void dispose() {
         batch.dispose();
-        stateManager.dispose();
+        viewStateManager.dispose();
     }
 }

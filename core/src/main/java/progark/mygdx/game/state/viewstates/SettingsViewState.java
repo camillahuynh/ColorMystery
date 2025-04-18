@@ -1,30 +1,25 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import javax.swing.plaf.nimbus.State;
-
 import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.controller.LeaderBoardController;
-import progark.mygdx.game.controller.LocalLeaderBoardController;
+import progark.mygdx.game.controller.SettingsController;
 import progark.mygdx.game.main;
+import progark.mygdx.game.manager.ViewStateManager;
 
-public class LeaderboardState extends BaseState {
-    private LocalLeaderBoardController controller;
+public class SettingsViewState extends BaseViewState {
+    private SettingsController controller;
     private FirebaseInterface _FBIC;
 
-    public LeaderboardState(StateManager stateManager, FirebaseInterface _FBIC) {
-        super(stateManager);
+    public SettingsViewState(ViewStateManager viewStateManager, FirebaseInterface _FBIC) {
+        super(viewStateManager);
         this._FBIC = _FBIC;
-        this.controller = new LocalLeaderBoardController(this, _FBIC);
+        this.controller = new SettingsController(this, _FBIC);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
-
-
     @Override
     public void enter() {
-        System.out.println("Entered LeaderboardState");
+        System.out.println("Entered SettingsViewState");
     }
 
     @Override
@@ -39,7 +34,6 @@ public class LeaderboardState extends BaseState {
 
     @Override
     public void render(SpriteBatch sb) {
-        controller.update(Gdx.graphics.getDeltaTime());
         controller.render(sb);
     }
 
@@ -52,7 +46,7 @@ public class LeaderboardState extends BaseState {
         controller.dispose();
     }
 
-    public StateManager getStateManager() {
-        return stateManager;
+    public ViewStateManager getStateManager() {
+        return viewStateManager;
     }
 }

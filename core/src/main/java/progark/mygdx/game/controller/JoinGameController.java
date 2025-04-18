@@ -6,22 +6,18 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.states.CreateGameState;
-import progark.mygdx.game.states.JoinGameState;
-import progark.mygdx.game.states.LobbyState;
-import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
-import progark.mygdx.game.view.CreateGameView;
+import progark.mygdx.game.state.viewstates.JoinGameViewState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.JoinGameView;
-import progark.mygdx.game.view.StartMenuView;
 
 public class JoinGameController{
     private JoinGameView joinGameView;
-    private JoinGameState state;
+    private JoinGameViewState state;
     private FirebaseInterface _FBIC;
 
 
-    public JoinGameController(JoinGameState state, FirebaseInterface _FBIC) {
+    public JoinGameController(JoinGameViewState state, FirebaseInterface _FBIC) {
         this.state = state;
         this._FBIC = _FBIC;
         this.joinGameView = new JoinGameView(state.getCamera());
@@ -39,7 +35,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setBackButtonPressed(false);
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
             }
@@ -50,7 +46,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
             }
@@ -62,7 +58,7 @@ public class JoinGameController{
                         @Override
                         public void run() {
                             joinGameView.setJoinButtonPressed(false);
-                            //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
+                            //state.getStateManager().setState(new LobbyViewState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
                 }

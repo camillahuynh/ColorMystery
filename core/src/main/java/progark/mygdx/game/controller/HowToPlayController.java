@@ -6,17 +6,17 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.states.HowToPlayState;
-import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.state.viewstates.HowToPlayViewState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.HowToPlayView;
 
 public class HowToPlayController {
-    private HowToPlayState state;
+    private HowToPlayViewState state;
     private HowToPlayView howToPlayView;
     FirebaseInterface _FBIC;
 
-    public HowToPlayController(HowToPlayState state, FirebaseInterface _FBIC) {
+    public HowToPlayController(HowToPlayViewState state, FirebaseInterface _FBIC) {
         this.state = state;
         this.howToPlayView = new HowToPlayView(state.getCamera());
     }
@@ -31,7 +31,7 @@ public class HowToPlayController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
             }
@@ -41,7 +41,7 @@ public class HowToPlayController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(state.getStateManager(), _FBIC));
                         howToPlayView.setSettingsButtonPressed(false);
                     }
                 }, 0.2f);

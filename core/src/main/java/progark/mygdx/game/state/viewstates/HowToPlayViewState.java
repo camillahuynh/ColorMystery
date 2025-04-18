@@ -1,15 +1,16 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.controller.HowToPlayController;
+import progark.mygdx.game.manager.ViewStateManager;
 
 
-public class HowToPlayState extends BaseState {
+public class HowToPlayViewState extends BaseViewState {
     private HowToPlayController howToPlayControllerController;
     private FirebaseInterface _FBIC;
 
-    public HowToPlayState(StateManager stateManager, FirebaseInterface _FBIC) {
-        super(stateManager);
+    public HowToPlayViewState(ViewStateManager viewStateManager, FirebaseInterface _FBIC) {
+        super(viewStateManager);
         this._FBIC = _FBIC;
         this.howToPlayControllerController = new HowToPlayController(this, _FBIC);
 
@@ -47,8 +48,8 @@ public class HowToPlayState extends BaseState {
         howToPlayControllerController.dispose();
     }
 
-    public StateManager getStateManager() {
-        return stateManager;
+    public ViewStateManager getStateManager() {
+        return viewStateManager;
     }
 
 }

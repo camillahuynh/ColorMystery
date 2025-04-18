@@ -1,4 +1,4 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -6,15 +6,15 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.controller.CreateGameController;
 import progark.mygdx.game.main;
-import progark.mygdx.game.view.CreateGameView;
+import progark.mygdx.game.manager.ViewStateManager;
 
-public class CreateGameState extends BaseState {
+public class CreateGameViewState extends BaseViewState {
     private CreateGameController controller;
     //private CreateGameView createGameView;
     private FirebaseInterface _FBIC;
 
-    public CreateGameState(StateManager stateManager, FirebaseInterface _FBIC) {
-        super(stateManager);
+    public CreateGameViewState(ViewStateManager viewStateManager, FirebaseInterface _FBIC) {
+        super(viewStateManager);
         this._FBIC = _FBIC;
         this.controller = new CreateGameController(this, _FBIC);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
@@ -22,7 +22,7 @@ public class CreateGameState extends BaseState {
 
     @Override
     public void enter() {
-        System.out.println("Entered CreateGameState!");
+        System.out.println("Entered CreateGameViewState!");
     }
 
     @Override
@@ -52,7 +52,7 @@ public class CreateGameState extends BaseState {
         controller.dispose(); // cleans up view too
     }
 
-    public StateManager getStateManager() {
-    return stateManager;
+    public ViewStateManager getStateManager() {
+    return viewStateManager;
     }
 }
