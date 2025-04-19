@@ -1,6 +1,7 @@
 package progark.mygdx.game.view;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -15,26 +16,29 @@ import java.util.List;
 import java.util.Map;
 
 import progark.mygdx.game.main;
+import progark.mygdx.game.model.Player;
 
 public class LocalLeaderBoardView {
     private OrthographicCamera camera;
+    private Player currentPlayer;
     private Texture background;
     private Texture leaderboardFrame;
     private Texture exitButton;
     private Texture leaderboardTitle;
     private BitmapFont playerFont;
-    private Map<String, Integer> playerScoresMap;
+    private Map<String, Long> playerScoresMap;
     private Rectangle exitButtonBounds;
     private Boolean isExitButtonPressed = false;
     private Stage stage;
 
 
-    public LocalLeaderBoardView(OrthographicCamera camera) {
+    public LocalLeaderBoardView(OrthographicCamera camera, Player currentPlayer) {
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
+        this.currentPlayer = currentPlayer;
 
         background = new Texture("gui/Backgrounds/Background1.png");
         leaderboardFrame = new Texture("gui/Backgrounds/LeaderboardFrame.png");
@@ -88,13 +92,20 @@ public class LocalLeaderBoardView {
             int place = 1;
 
             // Sort the player scores by score (high to low)
-            List<Map.Entry<String, Integer>> sortedScores = new ArrayList<>(playerScoresMap.entrySet());
+            List<Map.Entry<String, Long>> sortedScores = new ArrayList<>(playerScoresMap.entrySet());
             sortedScores.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
 
             // Render each player's scores
-            for (Map.Entry<String, Integer> entry : sortedScores) {
+            for (Map.Entry<String, Long> entry : sortedScores) {
                 String playerName = entry.getKey();
-                int playerScore = entry.getValue();
+                Long playerScore = entry.getValue();
+
+                boolean isCurrentPlayer = playerName.equals(currentPlayer.getName());
+                if (isCurrentPlayer) {
+                    playerFont.setColor(Color.GOLD);
+                } else {
+                    playerFont.setColor(Color.WHITE);
+                }
 
                 playerFont.draw(batch, String.valueOf(place) + ".", main.WIDTH/6, yPos);
                 playerFont.draw(batch, playerName, main.WIDTH/3.5f, yPos);
@@ -110,7 +121,7 @@ public class LocalLeaderBoardView {
         stage.draw();
     }
 
-    public void setMap(Map<String, Integer> playerScores) {
+    public void setMap(Map<String, Long> playerScores) {
         this.playerScoresMap = playerScores;
     }
 

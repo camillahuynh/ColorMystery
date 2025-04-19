@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.model.Player;
 import progark.mygdx.game.states.LeaderboardState;
 import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.LocalLeaderBoardView;
@@ -14,17 +15,15 @@ public class LocalLeaderBoardController {
     private LocalLeaderBoardView localLeaderBoardView;
     private LeaderboardState state;
     private FirebaseInterface _FBIC;
-    private int lenLeaderboard;
     private String pin;
-    private String nickname;
+    private Player player;
 
-    public LocalLeaderBoardController(LeaderboardState leaderboardState, FirebaseInterface _FBIC, String pin, String nickname) {
+    public LocalLeaderBoardController(LeaderboardState leaderboardState, FirebaseInterface _FBIC, String pin, Player player) {
         this.state = leaderboardState;
         this._FBIC = _FBIC;
-        this.localLeaderBoardView = new LocalLeaderBoardView(state.getCamera());
-        this.lenLeaderboard = 10;
         this.pin = pin;
-        this.nickname = nickname;
+        this.player = player;
+        this.localLeaderBoardView = new LocalLeaderBoardView(state.getCamera(), player);
         Gdx.input.setInputProcessor(localLeaderBoardView.getStage());
     }
 
@@ -46,17 +45,21 @@ public class LocalLeaderBoardController {
             }
         }
     }
-    /*
-    public void getPlayerAndScore() {
+
+    public void loadScores() {
         _FBIC.getPlayerAndScore(pin, playerScores -> {
             Gdx.app.postRunnable(() -> {
                 if (localLeaderBoardView != null) {
                     localLeaderBoardView.setMap(playerScores);
-                    System.out.println(playerScores);
+                    System.out.println("Scores:" + playerScores);
                 }
             });
+        }, () -> {
+            Gdx.app.postRunnable(() -> {
+                System.err.println("Failed to load scores for pin: " + pin);
+            });
         });
-    }*/
+    }
 
     public void update(float dt) {
         handleInput();

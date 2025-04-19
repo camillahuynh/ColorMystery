@@ -9,19 +9,20 @@ import progark.mygdx.game.FirebaseInterface;
 import progark.mygdx.game.controller.LeaderBoardController;
 import progark.mygdx.game.controller.LocalLeaderBoardController;
 import progark.mygdx.game.main;
+import progark.mygdx.game.model.Player;
 
 public class LeaderboardState extends BaseState {
     private LocalLeaderBoardController controller;
     private FirebaseInterface _FBIC;
     private String pin;
-    private String nickname;
+    private Player player;
 
-    public LeaderboardState(StateManager stateManager, FirebaseInterface _FBIC, String pin, String nickname) {
+    public LeaderboardState(StateManager stateManager, FirebaseInterface _FBIC, String pin, Player player) {
         super(stateManager);
         this._FBIC = _FBIC;
         this.pin = pin;
-        this.nickname = nickname;
-        this.controller = new LocalLeaderBoardController(this, _FBIC, pin, nickname);
+        this.player = player;
+        this.controller = new LocalLeaderBoardController(this, _FBIC, pin, player);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
 
@@ -29,6 +30,7 @@ public class LeaderboardState extends BaseState {
     @Override
     public void enter() {
         System.out.println("Entered LeaderboardState");
+        controller.loadScores();
     }
 
     @Override

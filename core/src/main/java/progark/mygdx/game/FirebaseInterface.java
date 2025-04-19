@@ -1,6 +1,8 @@
 package progark.mygdx.game;
 
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
@@ -17,6 +19,15 @@ public interface FirebaseInterface {
     public void SetValueInDb(String target, String value);
 
     public void listenForPlayers(String pin, PlayerUpdateListener listener);
+
+    void saveScore(Player player, Runnable onSuccess, Runnable onFail);
+
+    void getAllScores(Consumer<List<Player>> onSuccess, Runnable onFail);
+
+    void getPlayerAndScore(String pin, Consumer<Map<String, Long>> onSuccess, Runnable onFail);
+
+    void clearAllScores(Runnable onSuccess, Runnable onFail);
+
     interface PlayerUpdateListener {
          void onPlayersUpdated(List<String> playerNames);
 

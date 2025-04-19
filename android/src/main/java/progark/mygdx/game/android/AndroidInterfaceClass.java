@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import progark.mygdx.game.DataHolderClass;
 import progark.mygdx.game.FirebaseInterface;
@@ -185,5 +186,66 @@ public class AndroidInterfaceClass implements FirebaseInterface {
                 Log.e("FIREBASE", "Failed to listen for players", databaseError.toException());
             }
         });
+    }
+
+    @Override
+    public void saveScore(Player player, Runnable onSuccess, Runnable onFail) {
+        DatabaseReference scoresRef = database.getReference("scores");
+        scoresRef.child(player.getName()).setValue(player)
+            .addOnSuccessListener(aVoid -> onSuccess.run())
+            .addOnFailureListener(e -> {
+                Log.e("FIREBASE", "Failed to save score", e);
+                onFail.run();
+            });
+    }
+
+    @Override
+    public void getAllScores(Consumer<List<Player>> onSuccess, Runnable onFail) {
+        DatabaseReference scoresRef = database.getReference("scores");
+        scoresRef.get().addOnSuccessListener(dataSnapshot -> {
+            List<Player> players = new ArrayList<>();
+            for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
+                Player player = playerSnapshot.getValue(Player.class);
+                if (player != null) {
+                    players.add(player);
+                }
+            }
+            onSuccess.accept(players);
+        }).addOnFailureListener(e -> {
+            Log.e("FIREBASE", "Failed to get scores", e);
+            onFail.run();
+        });
+    }
+
+    @Override
+    public void getPlayerAndScore(String pin, Consumer<Map<String, Long>> onSuccess, Runnable onFail) {
+        DatabaseReference playersRef = database.getReference("games").child(pin).child("players");
+
+        playersRef.get().addOnSuccessListener(dataSnapshot -> {
+            Map<String, Long> scores = new HashMap<>();
+            for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
+                String playerName = playerSnapshot.getKey();
+                Long score = playerSnapshot.child("score").getValue(Long.class); // Firebase returnerer vanligvis score som Long
+                if (playerName != null && score != null) {
+                    scores.put(playerName, score);
+                }
+            }
+            onSuccess.accept(scores);
+        }).addOnFailureListener(e -> {
+            Log.e("FIREBASE", "Failed to get player scores for pin: " + pin, e);
+            onFail.run();
+        });
+    }
+
+
+    @Override
+    public void clearAllScores(Runnable onSuccess, Runnable onFail) {
+        DatabaseReference scoresRef = database.getReference("scores");
+        scoresRef.removeValue()
+            .addOnSuccessListener(aVoid -> onSuccess.run())
+            .addOnFailureListener(e -> {
+                Log.e("FIREBASE", "Failed to clear scores", e);
+                onFail.run();
+            });
     }
 }
