@@ -35,8 +35,4 @@ public class ModelStateManager {
         return firebaseInterface;
     }
 
-
-    public int getRequiredPlayerCount() {
-        return 2; // or however many you want
-    }
 }

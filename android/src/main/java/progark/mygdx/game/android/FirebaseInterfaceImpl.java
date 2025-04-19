@@ -22,11 +22,11 @@ import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
 
-public class AndroidInterfaceClass implements FirebaseInterface {
+public class FirebaseInterfaceImpl implements FirebaseInterface {
     FirebaseDatabase database;
     DatabaseReference myRef;
 
-    public AndroidInterfaceClass()
+    public FirebaseInterfaceImpl()
     {
         database = FirebaseDatabase.getInstance("https://colormystery-ac885-default-rtdb.europe-west1.firebasedatabase.app");
         myRef = database.getReference("message");
