@@ -218,14 +218,14 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     }
 
     @Override
-    public void getPlayerAndScore(String pin, Consumer<Map<String, Long>> onSuccess, Runnable onFail) {
+    public void getPlayerAndScore(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
         DatabaseReference playersRef = database.getReference("games").child(pin).child("players");
 
         playersRef.get().addOnSuccessListener(dataSnapshot -> {
-            Map<String, Long> scores = new HashMap<>();
+            Map<String, Integer> scores = new HashMap<>();
             for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
                 String playerName = playerSnapshot.getKey();
-                Long score = playerSnapshot.child("score").getValue(Long.class); // Firebase returnerer vanligvis score som Long
+                Integer score = playerSnapshot.child("score").getValue(Integer.class);
                 if (playerName != null && score != null) {
                     scores.put(playerName, score);
                 }

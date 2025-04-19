@@ -26,7 +26,7 @@ public class LocalLeaderBoardView {
     private Texture exitButton;
     private Texture leaderboardTitle;
     private BitmapFont playerFont;
-    private Map<String, Long> playerScoresMap;
+    private Map<String, Integer> playerScoresMap;
     private Rectangle exitButtonBounds;
     private Boolean isExitButtonPressed = false;
     private Stage stage;
@@ -92,13 +92,13 @@ public class LocalLeaderBoardView {
             int place = 1;
 
             // Sort the player scores by score (high to low)
-            List<Map.Entry<String, Long>> sortedScores = new ArrayList<>(playerScoresMap.entrySet());
+            List<Map.Entry<String, Integer>> sortedScores = new ArrayList<>(playerScoresMap.entrySet());
             sortedScores.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
 
             // Render each player's scores
-            for (Map.Entry<String, Long> entry : sortedScores) {
+            for (Map.Entry<String, Integer> entry : sortedScores) {
                 String playerName = entry.getKey();
-                Long playerScore = entry.getValue();
+                Integer playerScore = entry.getValue();
 
                 boolean isCurrentPlayer = playerName.equals(currentPlayer.getName());
                 if (isCurrentPlayer) {
@@ -121,7 +121,7 @@ public class LocalLeaderBoardView {
         stage.draw();
     }
 
-    public void setMap(Map<String, Long> playerScores) {
+    public void setMap(Map<String, Integer> playerScores) {
         this.playerScoresMap = playerScores;
     }
 

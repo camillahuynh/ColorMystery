@@ -24,7 +24,7 @@ public interface FirebaseInterface {
 
     void getAllScores(Consumer<List<Player>> onSuccess, Runnable onFail);
 
-    void getPlayerAndScore(String pin, Consumer<Map<String, Long>> onSuccess, Runnable onFail);
+    void getPlayerAndScore(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail);
 
     void clearAllScores(Runnable onSuccess, Runnable onFail);
 
