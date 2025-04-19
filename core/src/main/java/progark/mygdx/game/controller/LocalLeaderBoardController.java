@@ -14,11 +14,17 @@ public class LocalLeaderBoardController {
     private LocalLeaderBoardView localLeaderBoardView;
     private LeaderboardState state;
     private FirebaseInterface _FBIC;
+    private int lenLeaderboard;
+    private String pin;
+    private String nickname;
 
-    public LocalLeaderBoardController(LeaderboardState leaderboardState, FirebaseInterface _FBIC) {
+    public LocalLeaderBoardController(LeaderboardState leaderboardState, FirebaseInterface _FBIC, String pin, String nickname) {
         this.state = leaderboardState;
         this._FBIC = _FBIC;
         this.localLeaderBoardView = new LocalLeaderBoardView(state.getCamera());
+        this.lenLeaderboard = 10;
+        this.pin = pin;
+        this.nickname = nickname;
         Gdx.input.setInputProcessor(localLeaderBoardView.getStage());
     }
 
@@ -40,6 +46,17 @@ public class LocalLeaderBoardController {
             }
         }
     }
+    /*
+    public void getPlayerAndScore() {
+        _FBIC.getPlayerAndScore(pin, playerScores -> {
+            Gdx.app.postRunnable(() -> {
+                if (localLeaderBoardView != null) {
+                    localLeaderBoardView.setMap(playerScores);
+                    System.out.println(playerScores);
+                }
+            });
+        });
+    }*/
 
     public void update(float dt) {
         handleInput();

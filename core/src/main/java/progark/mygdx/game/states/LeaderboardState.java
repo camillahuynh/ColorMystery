@@ -13,11 +13,15 @@ import progark.mygdx.game.main;
 public class LeaderboardState extends BaseState {
     private LocalLeaderBoardController controller;
     private FirebaseInterface _FBIC;
+    private String pin;
+    private String nickname;
 
-    public LeaderboardState(StateManager stateManager, FirebaseInterface _FBIC) {
+    public LeaderboardState(StateManager stateManager, FirebaseInterface _FBIC, String pin, String nickname) {
         super(stateManager);
         this._FBIC = _FBIC;
-        this.controller = new LocalLeaderBoardController(this, _FBIC);
+        this.pin = pin;
+        this.nickname = nickname;
+        this.controller = new LocalLeaderBoardController(this, _FBIC, pin, nickname);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
 
