@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.mode.EasyMode;
@@ -22,15 +23,15 @@ import progark.mygdx.game.view.CreateGameView;
 public class CreateGameController {
     private CreateGameViewState state;
     private CreateGameView createGameView;
-    private FirebaseInterface _FBIC;
     private Game game;
     private Mode selectedMode;
     private Player player;
     private DecodingBoard board;
+    private GameContext context;
 
-    public CreateGameController(CreateGameViewState state, FirebaseInterface _FBIC) {
+    public CreateGameController(CreateGameViewState state, GameContext context) {
         this.state = state;
-        this._FBIC = _FBIC;
+        this.context = context;
         this.createGameView = new CreateGameView(state.getCamera());
         Gdx.input.setInputProcessor(createGameView.getStage());
     }
@@ -46,7 +47,7 @@ public class CreateGameController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                     }
                 }, 0.2f);
             }
@@ -56,7 +57,7 @@ public class CreateGameController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
+                        state.getStateManager().setState(new SettingsViewState(context));
                     }
                 }, 0.2f);
             }
@@ -115,7 +116,8 @@ public class CreateGameController {
                 game.addDecodingBoard(board);
                 if (createGameView.getSelectedPlayer().equals("multi")){
                     game.setSingleplayer(false);
-                    state.getStateManager().setState(new LobbyViewState(state.getStateManager(), _FBIC, game));
+                    context.setGame(game);
+                    state.getStateManager().setState(new LobbyViewState(context));
                 }
                 if (createGameView.getSelectedPlayer().equals("single")){
                     //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));

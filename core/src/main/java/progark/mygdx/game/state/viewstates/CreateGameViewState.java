@@ -3,6 +3,7 @@ package progark.mygdx.game.state.viewstates;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.CreateGameController;
 import progark.mygdx.game.main;
@@ -10,13 +11,10 @@ import progark.mygdx.game.manager.ViewStateManager;
 
 public class CreateGameViewState extends BaseViewState {
     private CreateGameController controller;
-    //private CreateGameView createGameView;
-    private FirebaseInterface _FBIC;
 
-    public CreateGameViewState(ViewStateManager viewStateManager, FirebaseInterface _FBIC) {
-        super(viewStateManager);
-        this._FBIC = _FBIC;
-        this.controller = new CreateGameController(this, _FBIC);
+    public CreateGameViewState(GameContext context) {
+        super(context);
+        this.controller = new CreateGameController(this, context);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
 
@@ -53,6 +51,6 @@ public class CreateGameViewState extends BaseViewState {
     }
 
     public ViewStateManager getStateManager() {
-    return viewStateManager;
+    return context.getViewStateManager();
     }
 }

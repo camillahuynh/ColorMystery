@@ -17,8 +17,8 @@ public class main extends ApplicationAdapter {
     private ViewStateManager viewStateManager;
     private FirebaseInterface _FBIC;
 
-    public main(FirebaseInterface FBIC) {
-        _FBIC = FBIC;
+    public main(FirebaseInterface _FBIC) {
+        this._FBIC = _FBIC;
     }
 
     @Override
@@ -29,7 +29,8 @@ public class main extends ApplicationAdapter {
         batch = new SpriteBatch();
         MusicManager.getInstance().playMusic();
         viewStateManager = new ViewStateManager();
-        viewStateManager.setState(new StartMenuViewState(viewStateManager, _FBIC));
+        GameContext context = new GameContext(_FBIC, viewStateManager, null);
+        viewStateManager.setState(new StartMenuViewState(context));
     }
 
     @Override

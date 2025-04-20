@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
@@ -17,21 +18,18 @@ import progark.mygdx.game.view.LobbyView;
 public class LobbyController {
     private LobbyViewState state;
     private LobbyView lobbyView;
-    private Game game;
+    private GameContext context;
 
-    FirebaseInterface _FBIC;
-
-    public LobbyController(LobbyViewState state, FirebaseInterface _FBIC, Game game) {
+    public LobbyController(LobbyViewState state, GameContext context) {
         this.state = state;
-        this._FBIC = _FBIC;
-        this.game = game;
-        this.lobbyView = new LobbyView(state.getCamera(), game);
-        _FBIC.createGame(game.getPin(), game);
+        this.context = context;
+        this.lobbyView = new LobbyView(state.getCamera(), context.getGame());
+        context.getFirebaseInterface().createGame(context.getGame().getPin(), context.getGame());
         listenForPlayers();
     }
 
     private void listenForPlayers(){
-        _FBIC.listenForPlayers(game.getPin(), new FirebaseInterface.PlayerUpdateListener() {
+        context.getFirebaseInterface().listenForPlayers(context.getGame().getPin(), new FirebaseInterface.PlayerUpdateListener() {
             @Override
             public void onPlayersUpdated(List<String> playerNames) {
                 Gdx.app.postRunnable(() -> {
@@ -57,7 +55,7 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
+                        state.getStateManager().setState(new SettingsViewState(context));
                     }
                 }, 0.5f);
             }
@@ -68,7 +66,7 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setExitButtonPressed(false);
-                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                     }
                 }, 0.5f);
             }

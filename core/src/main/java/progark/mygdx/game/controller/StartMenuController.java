@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.CreateGameViewState;
 import progark.mygdx.game.state.viewstates.HowToPlayViewState;
@@ -16,11 +17,11 @@ import progark.mygdx.game.view.StartMenuView;
 public class StartMenuController{
     private StartMenuView startMenuView;
     private StartMenuViewState state;
-    private FirebaseInterface _FBIC;
+    private GameContext context;
 
-    public StartMenuController(StartMenuViewState state, FirebaseInterface _FBIC) {
+    public StartMenuController(StartMenuViewState state, GameContext context) {
         this.state = state;
-        this._FBIC = _FBIC;
+        this.context = context;
         this.startMenuView = new StartMenuView(state.getCamera());
         Gdx.input.setInputProcessor(startMenuView.getStage());
     }
@@ -36,7 +37,7 @@ public class StartMenuController{
                     @Override
                     public void run() {
                         startMenuView.setNewGamePressed(false);
-                        state.getStateManager().setState(new CreateGameViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new CreateGameViewState(context));
                     }
                 }, 0.5f);
             }
@@ -47,7 +48,7 @@ public class StartMenuController{
                     @Override
                     public void run() {
                         startMenuView.setJoinGamePressed(false);
-                        state.getStateManager().setState(new JoinGameViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new JoinGameViewState(context));
                     }
                 }, 0.5f);
             }
@@ -58,7 +59,7 @@ public class StartMenuController{
                     @Override
                     public void run() {
                         startMenuView.setTutorialBtnPressed(false);
-                        state.getStateManager().setState(new HowToPlayViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new HowToPlayViewState(context));
                     }
                 }, 0.5f);
             }
@@ -69,7 +70,7 @@ public class StartMenuController{
                     @Override
                     public void run() {
                         startMenuView.setSettingsBtnPressed(false);
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
+                        state.getStateManager().setState(new SettingsViewState(context));
                     }
                 }, 0.5f);
             }

@@ -1,10 +1,12 @@
 package progark.mygdx.game.controller;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.LeaderboardViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -13,11 +15,11 @@ import progark.mygdx.game.view.LocalLeaderBoardView;
 public class LocalLeaderBoardController {
     private LocalLeaderBoardView localLeaderBoardView;
     private LeaderboardViewState state;
-    private FirebaseInterface _FBIC;
+    private GameContext context;
 
-    public LocalLeaderBoardController(LeaderboardViewState leaderboardState, FirebaseInterface _FBIC) {
+    public LocalLeaderBoardController(LeaderboardViewState leaderboardState, GameContext context) {
         this.state = leaderboardState;
-        this._FBIC = _FBIC;
+        this.context = context;
         this.localLeaderBoardView = new LocalLeaderBoardView(state.getCamera());
         Gdx.input.setInputProcessor(localLeaderBoardView.getStage());
     }
@@ -32,7 +34,7 @@ public class LocalLeaderBoardController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                         localLeaderBoardView.setExitButtonPressed(false);
                     }
                 }, 0.1f);

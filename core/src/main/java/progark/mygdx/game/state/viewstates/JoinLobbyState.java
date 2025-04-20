@@ -2,18 +2,17 @@ package progark.mygdx.game.state.viewstates;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.JoinLobbyController;
 import progark.mygdx.game.manager.ViewStateManager;
 
 public class JoinLobbyState extends BaseViewState {
-    private FirebaseInterface _FBIC;
     private JoinLobbyController joinLobbyController;
 
-    public JoinLobbyState(ViewStateManager viewStateManager, FirebaseInterface _FBIC, String pin) {
-        super(viewStateManager);
-        this._FBIC = _FBIC;
-        this.joinLobbyController = new JoinLobbyController(this, _FBIC, pin);
+    public JoinLobbyState(GameContext context, String pin) {
+        super(context);
+        this.joinLobbyController = new JoinLobbyController(this, context, pin);
     }
 
     @Override
@@ -50,6 +49,6 @@ public class JoinLobbyState extends BaseViewState {
     }
 
     public ViewStateManager getStateManager() {
-        return viewStateManager;
+        return context.getViewStateManager();
     }
 }

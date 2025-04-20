@@ -1,7 +1,9 @@
 package progark.mygdx.game.state.viewstates;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.SettingsController;
 import progark.mygdx.game.main;
@@ -10,8 +12,8 @@ import progark.mygdx.game.manager.ViewStateManager;
 public class SettingsViewState extends BaseViewState {
     private SettingsController controller;
 
-    public SettingsViewState(ViewStateManager viewStateManager) {
-        super(viewStateManager);
+    public SettingsViewState(GameContext context) {
+        super(context);
         this.controller = new SettingsController(this);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
@@ -45,6 +47,6 @@ public class SettingsViewState extends BaseViewState {
     }
 
     public ViewStateManager getStateManager() {
-        return viewStateManager;
+        return context.getViewStateManager();
     }
 }

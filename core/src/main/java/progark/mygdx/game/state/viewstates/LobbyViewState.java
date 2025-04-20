@@ -3,6 +3,7 @@ package progark.mygdx.game.state.viewstates;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.LobbyController;
 import progark.mygdx.game.manager.ViewStateManager;
@@ -10,13 +11,11 @@ import progark.mygdx.game.model.Game;
 
 public class LobbyViewState extends BaseViewState {
     private LobbyController lobbyController;
-    private FirebaseInterface _FBIC;
 
-    public LobbyViewState(ViewStateManager viewStateManager, FirebaseInterface _FBIC, Game game) {
-        super(viewStateManager);
-        this._FBIC = _FBIC;
+    public LobbyViewState(GameContext context) {
+        super(context);
         Gdx.app.log("DEBUG", "StartMenuViewState created!");
-        this.lobbyController = new LobbyController(this, _FBIC, game);
+        this.lobbyController = new LobbyController(this, context);
     }
 
     @Override
@@ -52,7 +51,7 @@ public class LobbyViewState extends BaseViewState {
     }
 
     public ViewStateManager getStateManager() {
-        return viewStateManager;
+        return context.getViewStateManager();
     }
 
 }

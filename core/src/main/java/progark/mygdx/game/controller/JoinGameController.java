@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.JoinGameViewState;
@@ -18,11 +19,11 @@ import progark.mygdx.game.view.JoinGameView;
 public class JoinGameController{
     private JoinGameView joinGameView;
     private JoinGameViewState state;
-    private FirebaseInterface _FBIC;
+    private GameContext context;
 
-    public JoinGameController(JoinGameViewState state, FirebaseInterface _FBIC) {
+    public JoinGameController(JoinGameViewState state, GameContext context) {
         this.state = state;
-        this._FBIC = _FBIC;
+        this.context = context;
         this.joinGameView = new JoinGameView(state.getCamera());
         Gdx.input.setInputProcessor(joinGameView.getStage());
     }
@@ -38,7 +39,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setBackButtonPressed(false);
-                        state.getStateManager().setState(new StartMenuViewState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                     }
                 }, 0.2f);
             }
@@ -49,7 +50,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsViewState(state.getStateManager()));
+                        state.getStateManager().setState(new SettingsViewState(context));
                     }
                 }, 0.2f);
             }
@@ -73,9 +74,9 @@ public class JoinGameController{
                         if (isFull) {
                             Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Game is full"));
                         } else {
-                            _FBIC.joinLobby(pin, player, () -> {
+                            context.getFirebaseInterface().joinLobby(pin, player, () -> {
                                 Gdx.app.postRunnable(() ->
-                                    state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin))
+                                    state.getStateManager().setState(new JoinLobbyState(context, pin))
                                 );
                             }, () -> {
                                 Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Lobby does not exist"));
@@ -88,7 +89,7 @@ public class JoinGameController{
     }
 
     public void checkPlayerCount(String pin, java.util.function.Consumer<Boolean> callback) {
-        _FBIC.listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
+        context.getFirebaseInterface().listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
             @Override
             public void onPlayersUpdated(List<String> playerNames) {
                 boolean isFull = playerNames.size() >= 6;
