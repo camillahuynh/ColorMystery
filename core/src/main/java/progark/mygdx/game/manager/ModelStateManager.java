@@ -1,19 +1,18 @@
 package progark.mygdx.game.manager;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.modelstates.GameModelState;
 import progark.mygdx.game.state.modelstates.WaitingState;
 
 public class ModelStateManager {
-    private Game game;
     private GameModelState currentState;
-    private FirebaseInterface firebaseInterface;
+    private GameContext context;
 
-    public ModelStateManager(Game game, FirebaseInterface firebaseInterface) {
-        this.game = game;
-        this.firebaseInterface = firebaseInterface;
-        this.currentState = new WaitingState(game, firebaseInterface, this);
+    public ModelStateManager(GameContext context) {
+        this.context = context;
+        this.currentState = new WaitingState(context);
         currentState.enter();
     }
 
@@ -28,11 +27,11 @@ public class ModelStateManager {
     }
 
     public Game getGame() {
-        return game;
+        return context.getGame();
     }
 
     public FirebaseInterface getFirebaseInterface() {
-        return firebaseInterface;
+        return context.getFirebaseInterface();
     }
 
 }

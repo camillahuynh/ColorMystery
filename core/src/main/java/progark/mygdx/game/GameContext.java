@@ -17,13 +17,13 @@ public class GameContext {
         this.game = game;
 
         if (game != null) {
-            this.modelStateManager = new ModelStateManager(game, firebaseInterface);
+            this.modelStateManager = new ModelStateManager(this);
         }
     }
 
     public void setGame(Game game) {
         this.game = game;
-        this.modelStateManager = new ModelStateManager(game, firebaseInterface);
+        this.modelStateManager = new ModelStateManager(this);
     }
 
     public FirebaseInterface getFirebaseInterface() {
