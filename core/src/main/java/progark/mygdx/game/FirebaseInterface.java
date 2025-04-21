@@ -22,7 +22,7 @@ public interface FirebaseInterface {
 
     void saveScore(Player player, Runnable onSuccess, Runnable onFail);
 
-    void getAllScores(Consumer<List<Player>> onSuccess, Runnable onFail);
+    void getSingleplayerScores(Consumer<List<Player>> onSuccess, Runnable onFail);
 
     void getPlayerAndScore(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail);
 

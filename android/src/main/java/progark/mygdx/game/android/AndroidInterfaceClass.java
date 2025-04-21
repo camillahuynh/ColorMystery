@@ -200,7 +200,7 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     }
 
     @Override
-    public void getAllScores(Consumer<List<Player>> onSuccess, Runnable onFail) {
+    public void getSingleplayerScores(Consumer<List<Player>> onSuccess, Runnable onFail) {
         DatabaseReference scoresRef = database.getReference("scores");
         scoresRef.get().addOnSuccessListener(dataSnapshot -> {
             List<Player> players = new ArrayList<>();

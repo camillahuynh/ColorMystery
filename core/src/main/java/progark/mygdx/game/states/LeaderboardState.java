@@ -3,16 +3,13 @@ package progark.mygdx.game.states;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import javax.swing.plaf.nimbus.State;
-
 import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.controller.LeaderBoardController;
-import progark.mygdx.game.controller.LocalLeaderBoardController;
+import progark.mygdx.game.controller.MultiplayerLeaderboardController;
 import progark.mygdx.game.main;
 import progark.mygdx.game.model.Player;
 
 public class LeaderboardState extends BaseState {
-    private LocalLeaderBoardController controller;
+    private MultiplayerLeaderboardController controller;
     private FirebaseInterface _FBIC;
     private String pin;
     private Player player;
@@ -22,7 +19,7 @@ public class LeaderboardState extends BaseState {
         this._FBIC = _FBIC;
         this.pin = pin;
         this.player = player;
-        this.controller = new LocalLeaderBoardController(this, _FBIC, pin, player);
+        this.controller = new MultiplayerLeaderboardController(this, _FBIC, pin, player);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
 
