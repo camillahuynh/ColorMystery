@@ -144,6 +144,11 @@ public class CreateGameView {
         backBtnX = 15;
         backBtnY = main.HEIGHT - backBtnHeight - 10;
 
+        settingsBtnWidth = main.WIDTH * 0.09f;
+        settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) - 10;
+        settingsBtnX = main.WIDTH - settingsBtnWidth - 10;
+        settingsBtnY = main.HEIGHT - settingsBtnHeight - 5;
+
         // Rectangle bounds
         createBtnBound = new Rectangle(createBtnX, createBtnY, createBtnWidth, createBtnHeight);
         backBtn = new Rectangle(backBtnX, backBtnY, backBtnWidth, backBtnHeight);
