@@ -4,6 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Timer;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -117,6 +119,18 @@ public class GameController extends InputAdapter {
             // TODO: Redirect to leaderboard
             return true;
         }
+
+        if (gameView.getCrossBtnBounds().contains(touchPos.x, touchPos.y)) {
+            Gdx.app.log("GAME_VIEW", "Cross button clicked. Returning to StartMenuViewState.");
+            Timer.schedule(new Timer.Task() {
+                @Override
+                public void run() {
+                    gameState.getStateManager().setState(new StartMenuViewState(context));
+                }
+            }, 0.2f);
+
+        }
+
 
         return checkGuessButtonPress(touchPos.x, touchPos.y);
     }

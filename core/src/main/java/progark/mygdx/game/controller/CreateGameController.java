@@ -15,6 +15,7 @@ import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.state.viewstates.CreateGameViewState;
+import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -74,6 +75,12 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
+                String nickname = createGameView.getNickname().trim();
+                if (nickname.isEmpty()) {
+                    Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
+                    createGameView.triggerNicknameWarning();
+                    return;
+                }
                 createGameView.setCreateGamePressed(true);
                 Timer.schedule(new Timer.Task() {
                     @Override
@@ -109,10 +116,11 @@ public class CreateGameController {
                     context.setGame(game);
                     state.getStateManager().setState(new LobbyViewState(context));
                 }
-                if (createGameView.getSelectedPlayer().equals("single")){
-                    //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                if (createGameView.getSelectedPlayer().equals("single")) {
+                    game.setSingleplayer(true);
+                    context.setGame(game);
+                    state.getStateManager().setState(new GamePlayViewState(context, selectedMode, player));
                 }
-
 
             }
         }
