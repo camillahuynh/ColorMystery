@@ -7,6 +7,8 @@ import com.badlogic.gdx.math.Vector3;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.mode.Mode;
@@ -15,12 +17,14 @@ import progark.mygdx.game.model.pegcombination.peg.KeyPeg;
 import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 import progark.mygdx.game.model.Player;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.state.viewstates.GamePlayViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.GameView;
-import progark.mygdx.game.states.GamePlayState;
+import progark.mygdx.game.state.viewstates.GamePlayViewState;
 
 public class GameController extends InputAdapter {
-    private final GamePlayState gameState;
+    private final GamePlayViewState gameState;
+    private GameContext context;
     private final Game game;
     private final Player player;
     private final DecodingBoard board;
@@ -37,13 +41,14 @@ public class GameController extends InputAdapter {
     private int selectedCol = -1;
     private int activeGuessRow = 0;
 
-    public GameController(GamePlayState gameState, Mode mode, Player player) {
+    public GameController(GamePlayViewState gameState, GameContext context, Mode mode, Player player) {
         this.gameState = gameState;
+        this.context = context;
         this.game = new Game(mode);
         this.player = player;
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
-        this.gameView = new GameView(mode.getNumPegs(), game.getAvailableColors());
+        this.gameView = new GameView(gameState.getCamera(), game);
 
         Gdx.input.setInputProcessor(this);
 
@@ -103,7 +108,7 @@ public class GameController extends InputAdapter {
         if (checkColorSelection(touchPos.x, touchPos.y)) return true;
 
         if (gameView.getHomeBtnBounds() != null && gameView.getHomeBtnBounds().contains(touchPos.x, touchPos.y)) {
-            gameState.getStateManager().setState(new StartMenuState(gameState.getStateManager(), gameState.getFBIC()));
+            gameState.getStateManager().setState(new StartMenuViewState(context));
             return true;
         }
 
@@ -202,11 +207,11 @@ public class GameController extends InputAdapter {
                     if (allFinished) {
                         List<DecodingBoard> boards = game.getDecodingBoards();
                         int minScore = boards.stream()
-                            .mapToInt(b -> b.getScore().getScoreNum())
+                            .mapToInt(DecodingBoard::getScore)
                             .min().orElse(Integer.MAX_VALUE);
 
                         List<Player> winners = boards.stream()
-                            .filter(b -> b.getScore().getScoreNum() == minScore)
+                            .filter(b -> b.getScore() == minScore)
                             .map(DecodingBoard::getPlayer)
                             .collect(Collectors.toList());
 

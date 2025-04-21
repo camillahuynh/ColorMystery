@@ -64,7 +64,7 @@ public class GameView {
     private boolean showWinPopup = false;
     private boolean showLosePopup = false;
 
-    public GameView(OrthographicCamera camera, Game game, List<String> availableColorNames) {
+    public GameView(OrthographicCamera camera, Game game) {
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
@@ -72,7 +72,7 @@ public class GameView {
         Gdx.input.setInputProcessor(stage);
 
         this.numHolesPerGuess = game.getMode().getNumPegs();
-        this.availableColorNames = availableColorNames; //TODO: se på senere
+        this.availableColorNames = game.getAvailableColors();
 
         loadEndGameTextures();
 
