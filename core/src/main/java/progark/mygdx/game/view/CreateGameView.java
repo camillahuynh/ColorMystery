@@ -81,6 +81,7 @@ public class CreateGameView {
         nicknameTexture = new Texture("gui/Texts/NicknameText.png");
         modeTexture = new Texture("gui/Texts/ModeText.png");
         warningFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
+        warningFont.getData().setScale(2f);
 
         BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData().setScale(1.5f);
@@ -260,6 +261,12 @@ public class CreateGameView {
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
     }
+
+    public void triggerNicknameWarning() {
+        showNicknameWarning = true;
+        nicknameWarningTimer = 2f;
+    }
+
 
     public void dispose() {
         backgroundTexture.dispose();
