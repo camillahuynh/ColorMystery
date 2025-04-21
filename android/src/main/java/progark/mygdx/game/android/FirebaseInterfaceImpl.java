@@ -216,17 +216,18 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
     }
 
     @Override
-    public void getSingleplayerScores(Consumer<List<Player>> onSuccess, Runnable onFail) {
+    public void getAllScores(Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
         DatabaseReference scoresRef = database.getReference("scores");
         scoresRef.get().addOnSuccessListener(dataSnapshot -> {
-            List<Player> players = new ArrayList<>();
+            Map<String, Integer> scores = new HashMap<>();
             for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
-                Player player = playerSnapshot.getValue(Player.class);
-                if (player != null) {
-                    players.add(player);
+                String playerName = playerSnapshot.getKey();
+                Integer score = playerSnapshot.child("score").getValue(Integer.class);
+                if (playerName != null && score != null) {
+                    scores.put(playerName, score);
                 }
             }
-            onSuccess.accept(players);
+            onSuccess.accept(scores);
         }).addOnFailureListener(e -> {
             Log.e("FIREBASE", "Failed to get scores", e);
             onFail.run();
@@ -234,7 +235,7 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
     }
 
     @Override
-    public void getPlayerAndScore(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
+    public void getScoresByPin(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
         DatabaseReference playersRef = database.getReference("games").child(pin).child("players");
 
         playersRef.get().addOnSuccessListener(dataSnapshot -> {

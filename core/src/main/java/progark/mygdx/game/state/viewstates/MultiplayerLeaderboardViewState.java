@@ -9,12 +9,10 @@ import progark.mygdx.game.main;
 import progark.mygdx.game.manager.ViewStateManager;
 import progark.mygdx.game.model.Player;
 
-public class LeaderboardViewState extends BaseViewState {
+public class MultiplayerLeaderboardViewState extends BaseViewState {
     private MultiplayerLeaderboardController controller;
-    private String pin;
-    private Player player;
 
-    public LeaderboardViewState(GameContext context) {
+    public MultiplayerLeaderboardViewState(GameContext context) {
         super(context);
         this.controller = new MultiplayerLeaderboardController(this, context);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
@@ -23,7 +21,7 @@ public class LeaderboardViewState extends BaseViewState {
 
     @Override
     public void enter() {
-        System.out.println("Entered LeaderboardViewState");
+        System.out.println("Entered MultiplayerLeaderboardViewState");
         controller.loadScores();
     }
 
