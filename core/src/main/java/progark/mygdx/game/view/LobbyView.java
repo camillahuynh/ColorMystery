@@ -9,7 +9,12 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import progark.mygdx.game.main;
+import progark.mygdx.game.model.Game;
 
 public class LobbyView {
     private Texture backgroundTexture;
@@ -19,25 +24,25 @@ public class LobbyView {
     private Texture startGameButtonTexture;
     private Texture exitButtonTexture;
     private Texture settingsButtonTexture;
-    private Texture backButtonTexture;
 
     private Rectangle startGameButtonBounds;
     private Rectangle exitButtonBounds;
     private Rectangle settingsButtonBounds;
-    private Rectangle backButtonBounds;
 
     private OrthographicCamera camera;
-    private String gamepin = "1234"; // Placeholder
-    private String[] players = {"Sindy", "Camilla", "Thea", "Anna", "Nathania", "Johanne"}; // Placeholder
+    private String gamepin;
+    private List<String> players = new ArrayList<>();
+    private String hostNickname;
 
     private BitmapFont font;
     private Stage stage;
-    private boolean isBackButtonPressed = false;
     private boolean isSettingsButtonPressed = false;
     private boolean isStartGameButtonPressed = false;
     private boolean isExitButtonPressed = false;
+    private Game game;
 
-    public LobbyView(OrthographicCamera camera) {
+
+    public LobbyView(OrthographicCamera camera, Game game) {
         // Load the textures (images)
         backgroundTexture = new Texture("gui/Backgrounds/Background2.png");
         lobbyTitleTexture = new Texture("gui/Titles/LobbyTitle.png");
@@ -46,8 +51,9 @@ public class LobbyView {
         startGameButtonTexture = new Texture("gui/Buttons/StartGameButton.png");
         exitButtonTexture = new Texture("gui/Buttons/ExitButton.png");
         settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
-        backButtonTexture = new Texture("gui/Buttons/BackButton.png");
 
+        this.game = game;
+        this.gamepin = game.getPin();
         // Setting up camera
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
@@ -75,15 +81,6 @@ public class LobbyView {
         float titleX = 0;
         float titleY = main.HEIGHT - titleHeight - 45;
         batch.draw(lobbyTitleTexture, titleX, titleY, titleWidth, titleHeight);
-
-        // Size and placing of backbutton
-        float backButtonWidth = main.WIDTH * 0.18f;
-        float backBtnHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth());
-        if (isBackButtonPressed) {
-            batch.setColor(0.6f, 0.6f, 0.6f, 1);
-        } else {batch.setColor(1, 1, 1, 1);}
-        batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
-        batch.setColor(1, 1, 1, 1);
 
         // Size and placing of settingsbutton
         float settingsButtonWidth = main.WIDTH * 0.09f;
@@ -143,7 +140,6 @@ public class LobbyView {
         startGameButtonBounds = new Rectangle(buttonX, startButtonY, buttonWidth, buttonHeight);
         exitButtonBounds = new Rectangle(buttonX, exitButtonY, buttonWidth, buttonHeight);
         settingsButtonBounds = new Rectangle(main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
-        backButtonBounds = new Rectangle(15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
         batch.end();
     }
 
@@ -155,16 +151,8 @@ public class LobbyView {
         return exitButtonBounds;
     }
 
-    public Rectangle getBackButtonBounds() {
-        return backButtonBounds;
-    }
-
     public Rectangle getSettingsButtonBounds() {
         return settingsButtonBounds;
-    }
-
-    public void setBackButtonPressed(boolean pressed){
-        this.isBackButtonPressed = pressed;
     }
 
     public void setSettingsButtonPressed(boolean pressed){
@@ -191,6 +179,12 @@ public class LobbyView {
 
     public Stage getStage(){
         return this.stage;
+    }
+
+    public void updatePlayers(List<String> players){
+        this.players.clear();
+        this.players.addAll(players);
+
     }
 
     public void resize(int width, int height) {

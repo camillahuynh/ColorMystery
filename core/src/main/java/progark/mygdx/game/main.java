@@ -6,18 +6,19 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.manager.MusicManager;
-import progark.mygdx.game.states.StartMenuState;
-import progark.mygdx.game.states.StateManager;
+import progark.mygdx.game.networking.FirebaseInterface;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
+import progark.mygdx.game.manager.ViewStateManager;
 
 public class main extends ApplicationAdapter {
     public static float WIDTH;
     public static float HEIGHT;
     private SpriteBatch batch;
-    private StateManager stateManager;
+    private ViewStateManager viewStateManager;
     private FirebaseInterface _FBIC;
 
-    public main(FirebaseInterface FBIC) {
-        _FBIC = FBIC;
+    public main(FirebaseInterface _FBIC) {
+        this._FBIC = _FBIC;
     }
 
     @Override
@@ -27,23 +28,22 @@ public class main extends ApplicationAdapter {
 
         batch = new SpriteBatch();
         MusicManager.getInstance().playMusic();
-        stateManager = new StateManager();
-
-        // Set the initial state
-        stateManager.setState(new StartMenuState(stateManager, _FBIC));
+        viewStateManager = new ViewStateManager();
+        GameContext context = new GameContext(_FBIC, viewStateManager, null);
+        viewStateManager.setState(new StartMenuViewState(context));
     }
 
     @Override
     public void render() {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         float dt = Gdx.graphics.getDeltaTime();
-        stateManager.update(dt);
-        stateManager.render(batch);
+        viewStateManager.update(dt);
+        viewStateManager.render(batch);
     }
 
     @Override
     public void dispose() {
         batch.dispose();
-        stateManager.dispose();
+        viewStateManager.dispose();
     }
 }

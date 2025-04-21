@@ -12,9 +12,10 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
-import progark.mygdx.game.model.PegCombination.Peg.CodePeg;
-import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
-import progark.mygdx.game.model.PegCombination.PegCombination;
+import progark.mygdx.game.model.Game;
+import progark.mygdx.game.model.pegcombination.peg.CodePeg;
+import progark.mygdx.game.model.pegcombination.peg.PegInterface;
+import progark.mygdx.game.model.pegcombination.PegCombination;
 
 import java.util.List;
 import java.util.Objects;
@@ -63,15 +64,15 @@ public class GameView {
     private boolean showWinPopup = false;
     private boolean showLosePopup = false;
 
-    public GameView(int numHolesPerGuess, List<String> availableColorNames) {
-        camera = new OrthographicCamera();
+    public GameView(OrthographicCamera camera, Game game, List<String> availableColorNames) {
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
 
-        this.numHolesPerGuess = numHolesPerGuess;
-        this.availableColorNames = availableColorNames;
+        this.numHolesPerGuess = game.getMode().getNumPegs();
+        this.availableColorNames = availableColorNames; //TODO: se på senere
 
         loadEndGameTextures();
 
@@ -238,7 +239,7 @@ public class GameView {
 
             int keyPegIndex = 0;
             for (PegInterface peg : pegs) {
-                if (peg instanceof progark.mygdx.game.model.PegCombination.Peg.KeyPeg && peg.getColor() != null) {
+                if (peg instanceof progark.mygdx.game.model.pegcombination.peg.KeyPeg && peg.getColor() != null) {
                     Texture texture = null;
                     String color = peg.getColor().getColorName();
                     if (color.equals("black")) texture = blackKeyPegTexture;

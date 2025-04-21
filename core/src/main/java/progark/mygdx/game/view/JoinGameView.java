@@ -10,20 +10,18 @@ import com.badlogic.gdx.graphics.GL20;
 import progark.mygdx.game.main;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class JoinGameView{
     private Texture backgroundTexture, joinGameTitle, joinButtonTexture;
     private OrthographicCamera camera;
     private TextField nicknameField, pinField;
     private Texture nicknameTexture, pinTexture, plainButtonTexture, settingsTexture, backButtonTexture;
-
     private Stage stage;
     private BitmapFont font;
+    private BitmapFont errorFont;
+
     private Rectangle backButtonBounds, settingsButtonBounds, joinGameBounds;
     private float settingsBtnWidth, settingsBtnHeight, backBtnWidth, backBtnHeight, titleWidth, titleHeight, titleX, titleY;
 
@@ -32,6 +30,7 @@ public class JoinGameView{
     private boolean isJoinBtnPressed = false;
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
+    private String errorMessage = "";
 
 
     public JoinGameView(OrthographicCamera camera){
@@ -164,6 +163,27 @@ public class JoinGameView{
         batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
 
         batch.setColor(1, 1, 1, 1);
+
+        if (!errorMessage.isEmpty()) {
+            errorFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
+            errorFont.getData().setScale(2.2f);
+            errorFont.setColor(Color.WHITE);
+
+            float errorTextWidth = errorFont.getRegion().getRegionWidth();
+            try {
+                com.badlogic.gdx.graphics.g2d.GlyphLayout layout = new com.badlogic.gdx.graphics.g2d.GlyphLayout();
+                layout.setText(errorFont, errorMessage);
+                errorTextWidth = layout.width;
+            } catch (Exception ignored) {}
+
+            float errorX = (main.WIDTH - errorTextWidth) / 2f;
+            float errorY = joinButtonY - 90;
+
+            errorFont.draw(batch, errorMessage, errorX, errorY);
+            errorFont.setColor(Color.WHITE);
+        }
+
+
         batch.end();
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
@@ -207,6 +227,10 @@ public class JoinGameView{
     public boolean isPinEntered(){
         return !pinField.getText().trim().isEmpty();
     }
+    public void setErrorMessage(String message) {
+        this.errorMessage = message;
+    }
+
     public void setJoinButtonPressed(boolean pressed) {
         isJoinBtnPressed = pressed;
     }
