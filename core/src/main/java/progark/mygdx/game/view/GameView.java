@@ -100,8 +100,8 @@ public class GameView {
             new Texture("gui/Pegs/PinkPeg.png")
         };
 
-        font = new BitmapFont();
-        font.getData().setScale(3f); //TODO: maybe fix later
+        font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
+        font.getData().setScale(2f);
         font.setColor(Color.WHITE);
     }
 
@@ -113,11 +113,6 @@ public class GameView {
         this.batch = batch;
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
-        float popupWidth = main.WIDTH * 0.7f;
-        float popupHeight = main.HEIGHT * 0.35f;
-        float popupX = (main.WIDTH - popupWidth) / 2f;
-        float popupY = (main.HEIGHT - popupHeight) / 2f;
 
         camera.update();
         batch.setProjectionMatrix(camera.combined);
@@ -299,7 +294,7 @@ public class GameView {
         float popupWidth = main.WIDTH * 0.7f;
         float popupHeight = main.HEIGHT * 0.35f;
         float popupX = (main.WIDTH - popupWidth) / 2f;
-        float popupY = (main.HEIGHT - popupHeight) / 2f;
+        float popupY = (main.HEIGHT - popupHeight) / 2f - 160;
 
         batch.draw(popupTexture, popupX, popupY, popupWidth, popupHeight);
 
