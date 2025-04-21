@@ -32,13 +32,12 @@ public class LeaderBoardView {
     private Stage stage;
 
 
-    public LeaderBoardView(OrthographicCamera camera, Player currentPlayer) {
+    public LeaderBoardView(OrthographicCamera camera) {
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
-        this.currentPlayer = currentPlayer;
 
         background = new Texture("gui/Backgrounds/Background1.png");
         leaderboardFrame = new Texture("gui/Backgrounds/LeaderboardFrame.png");
@@ -99,13 +98,6 @@ public class LeaderBoardView {
             for (Map.Entry<String, Integer> entry : sortedScores) {
                 String playerName = entry.getKey();
                 Integer playerScore = entry.getValue();
-
-                boolean isCurrentPlayer = playerName.equals(currentPlayer.getName());
-                if (isCurrentPlayer) {
-                    playerFont.setColor(Color.GOLD);
-                } else {
-                    playerFont.setColor(Color.WHITE);
-                }
 
                 playerFont.draw(batch, String.valueOf(place) + ".", main.WIDTH/6, yPos);
                 playerFont.draw(batch, playerName, main.WIDTH/3.5f, yPos);

@@ -5,23 +5,20 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
-import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.model.Player;
-import progark.mygdx.game.states.LeaderboardState;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.GameContext;
+import progark.mygdx.game.state.viewstates.LeaderboardViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.LeaderBoardView;
 
 public abstract class AbstractLeaderboardController {
     protected LeaderBoardView leaderBoardView;
-    protected LeaderboardState state;
-    protected FirebaseInterface _FBIC;
-    protected Player player;
+    protected LeaderboardViewState state;
+    protected GameContext context;
 
-    public AbstractLeaderboardController(LeaderboardState leaderboardState, FirebaseInterface _FBIC, Player player) {
+    public AbstractLeaderboardController(LeaderboardViewState leaderboardState, GameContext context) {
         this.state = leaderboardState;
-        this._FBIC = _FBIC;
-        this.player = player;
-        this.leaderBoardView = new LeaderBoardView(state.getCamera(), player);
+        this.context = context;
+        this.leaderBoardView = new LeaderBoardView(state.getCamera());
         Gdx.input.setInputProcessor(leaderBoardView.getStage());
     }
 
@@ -37,7 +34,7 @@ public abstract class AbstractLeaderboardController {
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                         leaderBoardView.setExitButtonPressed(false);
                     }
                 }, 0.1f);

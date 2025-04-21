@@ -2,19 +2,18 @@ package progark.mygdx.game.controller;
 
 import com.badlogic.gdx.Gdx;
 
-import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.model.Player;
-import progark.mygdx.game.states.LeaderboardState;
+import progark.mygdx.game.GameContext;
+import progark.mygdx.game.state.viewstates.LeaderboardViewState;
 
 public class SingleplayerLeaderboardController extends AbstractLeaderboardController {
 
-    public SingleplayerLeaderboardController(LeaderboardState leaderboardState, FirebaseInterface _FBIC, Player player) {
-        super(leaderboardState, _FBIC, player);
+    public SingleplayerLeaderboardController(LeaderboardViewState leaderboardState, GameContext context) {
+        super(leaderboardState, context);
     }
 
     @Override
     public void loadScores() {
-        /*_FBIC.getSingleplayerScores(playerScores -> {
+        /*context.getFirebaseInterface().getSingleplayerScores(playerScores -> {
             Gdx.app.postRunnable(() -> {
                 if (leaderBoardView != null) {
                     leaderBoardView.setMap(playerScores);

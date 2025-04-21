@@ -13,8 +13,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.graphics.Color;
 
 
-import org.w3c.dom.css.Rect;
-
 import progark.mygdx.game.main;
 
 public class CreateGameView {
@@ -22,8 +20,7 @@ public class CreateGameView {
     private Stage stage;
     private TextField nicknameField;
     private String nickname;
-    private String selectedMode = "time";
-    private String selectedLevel = "easy";
+    private String selectedMode = "easy";
     private String selectedPlayer = "single";
 
 
@@ -31,10 +28,10 @@ public class CreateGameView {
     private Texture backgroundTexture, backBtnTexture, settingsBtnTexture, titleTexture, nicknameTexture;
     private Texture plainBtnTexture, easyBtnTexture, mediumBtnTexture, hardBtnTexture;
     private Texture timeModeTexture, classicModeTexture, singleBtnTexture, multiBtnTexture, createBtnTexture;
-    private Texture levelTexture, modeTexture;
+    private Texture modeTexture;
 
     // Bounds
-    private Rectangle backBtn, settingsBtn, nicknameFieldBound, timeBtnBound, classicBtnBound;
+    private Rectangle backBtn, nicknameFieldBound, timeBtnBound, classicBtnBound;
     private Rectangle easyBtnBound, mediumBtnBound, hardBtnBound, singleBtnBound, multiBtnBound, createBtnBound;
 
     // Positions and sizes
@@ -43,7 +40,6 @@ public class CreateGameView {
     private float plainBtnX, plainBtnY, plainBtnWidth, plainBtnHeight;
     private float modeTextX, modeTextY, modeTextWidth, modeTextHeight;
     private float buttonWidth, buttonHeight, buttonSpacing, startXMode, modeY;
-    private float levelTextX, levelTextY, levelTextWidth, levelTextHeight;
     private float startXDiff, difficultyY;
     private float easyBtnX, mediumBtnX, hardBtnX;
     private float playerY, singleBtnX, multiBtnX;
@@ -60,10 +56,7 @@ public class CreateGameView {
 
     public CreateGameView(OrthographicCamera camera) {
         this.camera = camera;
-        //camera = new OrthographicCamera();
         stage = new Stage(new ScreenViewport(camera));
-        //stage = new Stage(new FitViewport(main.WIDTH, main.HEIGHT, camera));
-        //stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
 
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
@@ -81,9 +74,8 @@ public class CreateGameView {
         createBtnTexture = new Texture("gui/Buttons/CreateGameButton.png");
         nicknameTexture = new Texture("gui/Texts/NicknameText.png");
         modeTexture = new Texture("gui/Texts/ModeText.png");
-        levelTexture = new Texture("gui/Texts/LevelText.png");
 
-        BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
+        BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData().setScale(1.5f);
 
         TextField.TextFieldStyle textFieldStyle = new TextField.TextFieldStyle();
@@ -131,12 +123,8 @@ public class CreateGameView {
         startXMode = (main.WIDTH - (2 * buttonWidth + buttonSpacing)) / 2;
         modeY = modeTextY - buttonHeight - 10;
 
-        levelTextWidth = main.WIDTH * 0.2f;
-        levelTextHeight = levelTexture.getHeight() * (levelTextWidth / levelTexture.getWidth());
-        levelTextX = (main.WIDTH - levelTextWidth) / 2;
-        levelTextY = modeY - levelTextHeight - 70;
 
-        difficultyY = levelTextY - buttonHeight - 10;
+        difficultyY = modeTextY - buttonHeight - 10;
         startXDiff = (main.WIDTH - (3 * buttonWidth + 2 * buttonSpacing)) / 2;
         easyBtnX = startXDiff;
         mediumBtnX = startXDiff + buttonWidth + buttonSpacing;
@@ -171,7 +159,6 @@ public class CreateGameView {
         multiBtnBound = new Rectangle(multiBtnX, playerY, buttonWidth, buttonHeight);
         timeBtnBound = new Rectangle(startXMode, modeY, buttonWidth, buttonHeight);
         classicBtnBound = new Rectangle(startXMode + buttonWidth + buttonSpacing, modeY, buttonWidth, buttonHeight);
-        settingsBtn = new Rectangle(settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
     }
 
     public void render(SpriteBatch batch) {
@@ -187,36 +174,21 @@ public class CreateGameView {
         batch.draw(plainBtnTexture, plainBtnX, plainBtnY, plainBtnWidth, plainBtnHeight);
         batch.draw(modeTexture, modeTextX, modeTextY, modeTextWidth, modeTextHeight);
 
-        // Time or classic mode
-        if (selectedMode.equals("time")) {
-            batch.setColor(buttonSelectedColor);
-        } else {
-            batch.setColor(buttonNormalColor);
-        }
-        batch.draw(timeModeTexture, timeBtnBound.x, timeBtnBound.y, timeBtnBound.width, timeBtnBound.height);
-        if (selectedMode.equals("classic")) {
-            batch.setColor(buttonSelectedColor);
-        } else {
-            batch.setColor(buttonNormalColor);
-        }
-        batch.draw(classicModeTexture, classicBtnBound.x, classicBtnBound.y, classicBtnBound.width, classicBtnBound.height);
-        batch.setColor(buttonNormalColor);
-
-        // Level
-        batch.draw(levelTexture, levelTextX, levelTextY, levelTextWidth, levelTextHeight);
-        if (selectedLevel.equals("easy")) {
+        // Choose mode
+        batch.draw(modeTexture, modeTextX, modeTextY, modeTextWidth, modeTextHeight);
+        if (selectedMode.equals("easy")) {
             batch.setColor(buttonSelectedColor);
         } else {
             batch.setColor(buttonNormalColor);
         }
         batch.draw(easyBtnTexture, easyBtnX, difficultyY, buttonWidth, buttonHeight);
-        if (selectedLevel.equals("medium")) {
+        if (selectedMode.equals("medium")) {
             batch.setColor(buttonSelectedColor);
         } else {
             batch.setColor(buttonNormalColor);
         }
         batch.draw(mediumBtnTexture, mediumBtnX, difficultyY, buttonWidth, buttonHeight);
-        if (selectedLevel.equals("hard")) {
+        if (selectedMode.equals("hard")) {
             batch.setColor(buttonSelectedColor);
         } else {
             batch.setColor(buttonNormalColor);
@@ -260,7 +232,6 @@ public class CreateGameView {
         } else {
             batch.setColor(buttonNormalColor);
         }
-        batch.draw(settingsBtnTexture, settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
         batch.setColor(buttonNormalColor);
         batch.end();
 
@@ -284,7 +255,6 @@ public class CreateGameView {
         createBtnTexture.dispose();
         nicknameTexture.dispose();
         modeTexture.dispose();
-        levelTexture.dispose();
         stage.dispose();
     }
 
@@ -306,7 +276,6 @@ public class CreateGameView {
 
     // Add getters for button bounds so the controller can use them
     public Rectangle getBackBtnBound() { return backBtn; }
-    public Rectangle getSettingsBtn() { return settingsBtn; }
     public String getNickname() { return nicknameField.getText(); }
     public Rectangle getTimeBtnBound() { return timeBtnBound; }
     public Rectangle getClassicBtnBound() { return classicBtnBound; }
@@ -321,22 +290,17 @@ public class CreateGameView {
       return generatePin();
     }
 
+
     public String getSelectedMode() {
         return selectedMode;
-    }
-
-    public String getSelectedLevel() {
-        return selectedLevel;
     }
 
     public String getSelectedPlayer() {
         return selectedPlayer;
     }
+
     public void setSelectedMode(String mode) {
         this.selectedMode = mode;
-    }
-    public void setSelectedLevel(String level) {
-        this.selectedLevel = level;
     }
 
     public void setSelectedPlayer(String player) {
