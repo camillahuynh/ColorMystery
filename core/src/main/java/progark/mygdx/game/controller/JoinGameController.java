@@ -7,22 +7,23 @@ import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.model.Player;
-import progark.mygdx.game.states.JoinGameState;
-import progark.mygdx.game.states.JoinLobbyState;
-import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.networking.FirebaseInterface;
+import progark.mygdx.game.state.viewstates.JoinGameViewState;
+import progark.mygdx.game.state.viewstates.JoinLobbyState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.JoinGameView;
 
 public class JoinGameController{
     private JoinGameView joinGameView;
-    private JoinGameState state;
-    private FirebaseInterface _FBIC;
+    private JoinGameViewState state;
+    private GameContext context;
 
-    public JoinGameController(JoinGameState state, FirebaseInterface _FBIC) {
+    public JoinGameController(JoinGameViewState state, GameContext context) {
         this.state = state;
-        this._FBIC = _FBIC;
+        this.context = context;
         this.joinGameView = new JoinGameView(state.getCamera());
         Gdx.input.setInputProcessor(joinGameView.getStage());
     }
@@ -38,7 +39,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setBackButtonPressed(false);
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                     }
                 }, 0.2f);
             }
@@ -49,7 +50,7 @@ public class JoinGameController{
                     @Override
                     public void run() {
                         joinGameView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(context));
                     }
                 }, 0.2f);
             }
@@ -61,9 +62,9 @@ public class JoinGameController{
                         @Override
                         public void run() {
                             joinGameView.setJoinButtonPressed(false);
+                            //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
-
                     String nickname = joinGameView.getNickname();
                     String pin = joinGameView.getPin();
                     Player player = new Player();
@@ -73,9 +74,9 @@ public class JoinGameController{
                         if (isFull) {
                             Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Game is full"));
                         } else {
-                            _FBIC.joinLobby(pin, player, () -> {
+                            context.getFirebaseInterface().joinLobby(pin, player, () -> {
                                 Gdx.app.postRunnable(() ->
-                                    state.getStateManager().setState(new JoinLobbyState(state.getStateManager(), _FBIC, pin))
+                                    state.getStateManager().setState(new JoinLobbyState(context, pin))
                                 );
                             }, () -> {
                                 Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Lobby does not exist"));
@@ -88,7 +89,7 @@ public class JoinGameController{
     }
 
     public void checkPlayerCount(String pin, java.util.function.Consumer<Boolean> callback) {
-        _FBIC.listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
+        context.getFirebaseInterface().listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
             @Override
             public void onPlayersUpdated(List<String> playerNames) {
                 boolean isFull = playerNames.size() >= 6;
@@ -102,7 +103,6 @@ public class JoinGameController{
             }
         });
     }
-
 
     public void update(float dt) {
         handleInput();

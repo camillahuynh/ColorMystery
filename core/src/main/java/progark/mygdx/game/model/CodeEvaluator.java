@@ -6,8 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import progark.mygdx.game.model.pegcombination.peg.PegInterface;
-import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.peg.KeyPeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 
@@ -60,26 +58,19 @@ public class CodeEvaluator {
         }
 
         // Check 2 : Check for correct color but wrong positions
+        List<String> remainingGuess = new ArrayList<>(restGuess.values());
+        List<String> remainingSecret = new ArrayList<>(restSecretCode.values());
 
-        List<Integer> toRemoveGuess = new ArrayList<>();
-        List<Integer> toRemoveSecret = new ArrayList<>();
+        for (String color : remainingGuess) {
+            if (remainingSecret.contains(color)) {
+                correctColor[restGuess.entrySet().stream()
+                    .filter(e -> e.getValue().equals(color))
+                    .map(Map.Entry::getKey)
+                    .findFirst()
+                    .orElse(-1)] = true;
 
-        for (Integer posRG : restGuess.keySet()) {
-            for (Integer posRSC : restSecretCode.keySet()) {
-                if (restGuess.get(posRG).equals(restSecretCode.get(posRSC))) {
-                    correctColor[posRG] = true;
-                    toRemoveGuess.add(posRG);
-                    toRemoveSecret.add(posRSC);
-                    break;
-                }
+                remainingSecret.remove(color); // Tp prevent duplicate matches
             }
-        }
-
-        for (Integer pos : toRemoveGuess) {
-            restGuess.remove(pos);
-        }
-        for (Integer pos : toRemoveSecret) {
-            restSecretCode.remove(pos);
         }
 
         // Insert in a pegcombination
