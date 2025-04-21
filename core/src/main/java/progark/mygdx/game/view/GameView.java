@@ -84,7 +84,7 @@ public class GameView {
         ringAroundHoleTexture = new Texture("gui/Pegs/BlackRing.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
         chooseColorTexture = new Texture("gui/Pegs/SmallBoard.png");
-        guessBtnTexture = new Texture("gui/Buttons/GuessButton.png");
+        guessBtnTexture = new Texture("gui/Buttons/GuessBtn.png");
         blackKeyPegTexture = new Texture("gui/Pegs/BlackPeg.png");
         whiteKeyPegTexture = new Texture("gui/Pegs/WhitePeg.png");
         homeBtnTexture = new Texture("gui/PopUps/HomeBtn.png");
