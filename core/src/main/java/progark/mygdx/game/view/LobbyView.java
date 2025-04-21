@@ -88,7 +88,7 @@ public class LobbyView {
         if (isSettingsButtonPressed) {
             batch.setColor(0.6f, 0.6f, 0.6f, 1);
         } else {batch.setColor(1, 1, 1, 1);}
-        batch.draw(settingsButtonTexture, main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
+        //batch.draw(settingsButtonTexture, main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
         batch.setColor(1, 1, 1, 1);
 
         // Size of other buttons
