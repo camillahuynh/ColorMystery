@@ -1,48 +1,50 @@
 package progark.mygdx.game.state.viewstates;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import progark.mygdx.game.GameContext;
-import progark.mygdx.game.controller.GameController;
 import progark.mygdx.game.manager.ViewStateManager;
-import progark.mygdx.game.model.Game;
 import progark.mygdx.game.networking.FirebaseInterface;
+import progark.mygdx.game.controller.GameController;
+import progark.mygdx.game.model.mode.Mode;
+import progark.mygdx.game.model.Player;
 
 public class GamePlayViewState extends BaseViewState {
-    private GameController gameController;
+    private final GameController controller;
 
-    public GamePlayViewState(GameContext context) {
+    public GamePlayViewState(GameContext context, Mode mode, Player player) {
         super(context);
-        this.gameController = new GameController(this, context);
+        this.controller = new GameController(this, context, mode, player);
     }
 
     @Override
-    public void enter() {
-
-    }
+    public void enter() {}
 
     @Override
-    public void handleInput() {
-
-    }
+    public void handleInput() {}
 
     @Override
-    public void update(float deltaTime) {
-        gameController.update(deltaTime); // indirectly updates model logic
+    public void update(float dt) {
+        controller.update(dt);
+        camera.update();
     }
 
     @Override
     public void render(SpriteBatch sb) {
-
+        controller.render(sb);
     }
 
     @Override
-    public void exit() {
-
-    }
+    public void exit() {}
 
     @Override
     public void dispose() {
+        controller.dispose();
+    }
 
+    public ViewStateManager getStateManager() {
+        return context.getViewStateManager();
     }
 }
+
