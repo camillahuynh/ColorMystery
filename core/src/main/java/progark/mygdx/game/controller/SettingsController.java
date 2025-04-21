@@ -2,8 +2,8 @@ package progark.mygdx.game.controller;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import progark.mygdx.game.FirebaseInterface;
-import progark.mygdx.game.states.SettingsState;
+import progark.mygdx.game.networking.FirebaseInterface;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.view.SettingsView;
 
 import com.badlogic.gdx.Gdx;
@@ -15,12 +15,10 @@ import progark.mygdx.game.manager.MusicManager;
 
 public class SettingsController {
     private SettingsView settingsView;
-    private SettingsState state;
-    private FirebaseInterface _FBIC;
+    private SettingsViewState state;
 
-    public SettingsController(SettingsState state, FirebaseInterface _FBIC) {
+    public SettingsController(SettingsViewState state) {
         this.state = state;
-        this._FBIC = _FBIC;
         this.settingsView = new SettingsView(state.getCamera());
         Gdx.input.setInputProcessor(settingsView.getStage());
     }

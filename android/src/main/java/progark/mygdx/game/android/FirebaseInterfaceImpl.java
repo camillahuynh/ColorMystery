@@ -18,15 +18,15 @@ import java.util.List;
 import java.util.Map;
 
 import progark.mygdx.game.DataHolderClass;
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
 
-public class AndroidInterfaceClass implements FirebaseInterface {
+public class FirebaseInterfaceImpl implements FirebaseInterface {
     FirebaseDatabase database;
     DatabaseReference myRef;
 
-    public AndroidInterfaceClass()
+    public FirebaseInterfaceImpl()
     {
         database = FirebaseDatabase.getInstance("https://colormystery-ac885-default-rtdb.europe-west1.firebasedatabase.app");
         myRef = database.getReference("message");
@@ -37,6 +37,7 @@ public class AndroidInterfaceClass implements FirebaseInterface {
         DatabaseReference gameRef = database.getReference("games").child(pin);
         Map<String, Object> gameData = new HashMap<>();
         gameData.put("pin", pin);
+        gameData.put("status", game.getStatus());
         gameData.put("mode", game.getMode().getMode());
         gameData.put("numColors", game.getMode().getNumColors());
         gameData.put("numPegs", game.getMode().getNumPegs());
@@ -121,24 +122,6 @@ public class AndroidInterfaceClass implements FirebaseInterface {
         });
     }
 
-
-
-    @Override
-    public void SomeFunction() {
-        System.out.println("Just some function");
-
-    }
-
-    @Override
-    public void FirstFireBaseTest() {
-        if(myRef != null){
-            myRef.setValue("Sindy");
-        }
-        else{
-            System.out.println("Databasereference was not set -> therefore could not write to DB");
-        }
-    }
-
     @Override
     public void SetOnValueChangedListener(final DataHolderClass dataholder) {
         myRef.addValueEventListener(new ValueEventListener() {
@@ -162,6 +145,39 @@ public class AndroidInterfaceClass implements FirebaseInterface {
     public void SetValueInDb(String target, String value) {
         myRef = database.getReference(target);
         myRef.setValue(value);
+    }
+
+    @Override
+    public void updateGameState(String pin, String status) {
+        DatabaseReference gameRef = database.getReference("games").child(pin);
+        gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (!snapshot.exists()) {
+                    Log.w("FIREBASE", "Attempted to update game state of a non-existing lobby with PIN: " + pin);
+                    //onFail.run();
+                    return;
+                }
+                // Update the status field
+                gameRef.child("status").setValue(status)
+                        .addOnSuccessListener(aVoid -> {
+                            Log.d("FIREBASE", "Game state updated to: " + status);
+                            //onSuccess.run();
+                        })
+                        .addOnFailureListener(e -> {
+                            Log.e("FIREBASE", "Failed to update game state", e);
+                            //onFail.run();
+                        });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Database error while updating game state", error.toException());
+                //onFail.run();
+            }
+        });
+
+
     }
 
     @Override

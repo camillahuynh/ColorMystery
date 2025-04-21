@@ -1,25 +1,25 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 
-import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.GameContext;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.SettingsController;
 import progark.mygdx.game.main;
+import progark.mygdx.game.manager.ViewStateManager;
 
-public class SettingsState extends BaseState {
+public class SettingsViewState extends BaseViewState {
     private SettingsController controller;
-    private FirebaseInterface _FBIC;
 
-    public SettingsState(StateManager stateManager, FirebaseInterface _FBIC) {
-        super(stateManager);
-        this._FBIC = _FBIC;
-        this.controller = new SettingsController(this, _FBIC);
+    public SettingsViewState(GameContext context) {
+        super(context);
+        this.controller = new SettingsController(this);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
     @Override
     public void enter() {
-        System.out.println("Entered SettingsState");
+        System.out.println("Entered SettingsViewState");
     }
 
     @Override
@@ -46,7 +46,7 @@ public class SettingsState extends BaseState {
         controller.dispose();
     }
 
-    public StateManager getStateManager() {
-        return stateManager;
+    public ViewStateManager getStateManager() {
+        return context.getViewStateManager();
     }
 }
