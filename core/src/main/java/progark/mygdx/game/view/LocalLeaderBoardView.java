@@ -20,7 +20,6 @@ import progark.mygdx.game.model.Player;
 
 public class LocalLeaderBoardView {
     private OrthographicCamera camera;
-    private Player currentPlayer;
     private Texture background;
     private Texture leaderboardFrame;
     private Texture exitButton;
@@ -32,13 +31,12 @@ public class LocalLeaderBoardView {
     private Stage stage;
 
 
-    public LocalLeaderBoardView(OrthographicCamera camera, Player currentPlayer) {
+    public LocalLeaderBoardView(OrthographicCamera camera) {
         this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
-        this.currentPlayer = currentPlayer;
 
         background = new Texture("gui/Backgrounds/Background1.png");
         leaderboardFrame = new Texture("gui/Backgrounds/LeaderboardFrame.png");
@@ -80,9 +78,9 @@ public class LocalLeaderBoardView {
         batch.draw(leaderboardTitle, titleX, titleY, titleWidth, titleHeight);
 
         if (isExitButtonPressed) {
-            batch.setColor(0.6f, 0.6f, 0.6f, 1); // Darker shade when pressed
+            batch.setColor(0.6f, 0.6f, 0.6f, 1);
         } else {
-            batch.setColor(1, 1, 1, 1); // Normal color
+            batch.setColor(1, 1, 1, 1);
         }
         batch.draw(exitButton, exitButtonBounds.x, exitButtonBounds.y, exitButtonBounds.width, exitButtonBounds.height);
         batch.setColor(1, 1, 1, 1);
@@ -99,13 +97,6 @@ public class LocalLeaderBoardView {
             for (Map.Entry<String, Integer> entry : sortedScores) {
                 String playerName = entry.getKey();
                 Integer playerScore = entry.getValue();
-
-                boolean isCurrentPlayer = playerName.equals(currentPlayer.getName());
-                if (isCurrentPlayer) {
-                    playerFont.setColor(Color.GOLD);
-                } else {
-                    playerFont.setColor(Color.WHITE);
-                }
 
                 playerFont.draw(batch, String.valueOf(place) + ".", main.WIDTH/6, yPos);
                 playerFont.draw(batch, playerName, main.WIDTH/3.5f, yPos);

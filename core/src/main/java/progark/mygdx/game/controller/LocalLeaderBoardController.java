@@ -1,13 +1,11 @@
 package progark.mygdx.game.controller;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.GameContext;
-import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.LeaderboardViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.LocalLeaderBoardView;
@@ -44,7 +42,7 @@ public class LocalLeaderBoardController {
     }
 
     public void loadScores() {
-        _FBIC.getPlayerAndScore(pin, playerScores -> {
+        context.getFirebaseInterface().getPlayerAndScore(context.getGame().getPin(), playerScores -> {
             Gdx.app.postRunnable(() -> {
                 if (localLeaderBoardView != null) {
                     localLeaderBoardView.setMap(playerScores);
@@ -53,7 +51,7 @@ public class LocalLeaderBoardController {
             });
         }, () -> {
             Gdx.app.postRunnable(() -> {
-                System.err.println("Failed to load scores for pin: " + pin);
+                System.err.println("Failed to load scores for pin: " + context.getGame().getPin());
             });
         });
     }
