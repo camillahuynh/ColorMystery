@@ -27,8 +27,8 @@ public class GameView {
 
     private final Texture colorMysteryLogo;
     private final Texture backgroundTexture;
-    private final Texture backBtnTexture;
-    private final Texture settingsBtnTexture;
+
+    private final Texture crossBtnTexture;
     private final Texture holeTexture;
     private final Texture ringAroundHoleTexture;
     private final Texture boardTexture;
@@ -45,6 +45,8 @@ public class GameView {
 
     private Rectangle homeBtnBounds;
     private Rectangle nextBtnBounds;
+
+    private Rectangle crossBtnBounds;
 
     private final BitmapFont font;
 
@@ -78,8 +80,7 @@ public class GameView {
 
         colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
-        backBtnTexture = new Texture("gui/Buttons/BackButton.png");
-        settingsBtnTexture = new Texture("gui/Buttons/SettingsButton.png");
+        crossBtnTexture = new Texture("gui/Buttons/CrossButton.png");
         holeTexture = new Texture("gui/Pegs/PegHole.png");
         ringAroundHoleTexture = new Texture("gui/Pegs/BlackRing.png");
         boardTexture = new Texture("gui/Pegs/Board.png");
@@ -132,17 +133,16 @@ public class GameView {
     }
 
     private void drawInitialization() {
-        float backBtnWidth = main.WIDTH * 0.18f;
-        float backBtnHeight = backBtnTexture.getHeight() * (backBtnWidth / backBtnTexture.getWidth());
-        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
-
-        float settingsBtnWidth = main.WIDTH * 0.09f;
-        float settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) - 10;
+        float crossBtnWidth = main.WIDTH * 0.09f;
+        float crossBtnHeight = crossBtnTexture.getHeight() * (crossBtnWidth / crossBtnTexture.getWidth()) - 10;
+        float crossBtnX = main.WIDTH - crossBtnWidth - 10;
+        float crossBtnY = main.HEIGHT - crossBtnHeight - 5;
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT / 14);
-        batch.draw(backBtnTexture, 15, main.HEIGHT - backBtnHeight - 10, backBtnWidth, backBtnHeight);
-        batch.draw(settingsBtnTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
+        batch.draw(crossBtnTexture, crossBtnX, crossBtnY, crossBtnWidth, crossBtnHeight);
+
+        crossBtnBounds = new Rectangle(crossBtnX, crossBtnY, crossBtnWidth, crossBtnHeight);
     }
 
     private void drawBoard() {
@@ -341,6 +341,10 @@ public class GameView {
     public float getGuessButtonHeight() { return guessButtonHeight; }
     public Rectangle getHomeBtnBounds() { return homeBtnBounds; }
     public Rectangle getNextBtnBounds() { return nextBtnBounds; }
+    public Rectangle getCrossBtnBounds() {
+        return crossBtnBounds;
+    }
+
 
 
     public void dispose() {
