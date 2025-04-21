@@ -2,6 +2,7 @@ package progark.mygdx.game.view;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -58,6 +59,11 @@ public class CreateGameView {
     private boolean isBackButtonPressed = false;
     private boolean isSettingsButtonPressed = false;
 
+    private boolean showNicknameWarning = false;
+    private float nicknameWarningTimer = 0;
+    private final BitmapFont warningFont;
+
+
     public CreateGameView(OrthographicCamera camera) {
         this.camera = camera;
         //camera = new OrthographicCamera();
@@ -82,6 +88,7 @@ public class CreateGameView {
         nicknameTexture = new Texture("gui/Texts/NicknameText.png");
         modeTexture = new Texture("gui/Texts/ModeText.png");
         levelTexture = new Texture("gui/Texts/LevelText.png");
+        warningFont = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
 
         BitmapFont font = new BitmapFont(Gdx.files.internal("gui/Fonts/goudystoutFont.fnt"));
         font.getData().setScale(1.5f);
@@ -172,6 +179,9 @@ public class CreateGameView {
         timeBtnBound = new Rectangle(startXMode, modeY, buttonWidth, buttonHeight);
         classicBtnBound = new Rectangle(startXMode + buttonWidth + buttonSpacing, modeY, buttonWidth, buttonHeight);
         settingsBtn = new Rectangle(settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
+
+        warningFont.getData().setScale(1.7f);
+        warningFont.setColor(Color.RED);
     }
 
     public void render(SpriteBatch batch) {
@@ -262,11 +272,31 @@ public class CreateGameView {
         }
         batch.draw(settingsBtnTexture, settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
         batch.setColor(buttonNormalColor);
+
+        if (showNicknameWarning) {
+            nicknameWarningTimer -= Gdx.graphics.getDeltaTime();
+            if (nicknameWarningTimer <= 0) {
+                showNicknameWarning = false;
+            } else {
+                String warning = "YOU NEED A NICKNAME";
+                GlyphLayout layout = new GlyphLayout(warningFont, warning);
+                float x = (main.WIDTH - layout.width) / 2f;
+                float y = createBtnY + createBtnHeight + 60;
+                warningFont.draw(batch, layout, x, y);
+            }
+        }
+
         batch.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
     }
+
+    public void triggerNicknameWarning() {
+        showNicknameWarning = true;
+        nicknameWarningTimer = 2f;
+    }
+
 
     public void dispose() {
         backgroundTexture.dispose();

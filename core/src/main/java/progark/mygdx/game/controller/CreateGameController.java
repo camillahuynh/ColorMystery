@@ -89,7 +89,7 @@ public class CreateGameController {
 
                 if (nickname.isEmpty()) {
                     Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
-                    // TODO: Add a visual popup or feedback to inform the user
+                    createGameView.triggerNicknameWarning();
                     return;
                 }
 
