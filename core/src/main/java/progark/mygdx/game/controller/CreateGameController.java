@@ -53,16 +53,6 @@ public class CreateGameController {
                 }, 0.2f);
             }
 
-            if (createGameView.getSettingsBtn().contains(touchPos.x,touchPos.y)){
-                createGameView.setSettingsButtonPressed(true);
-                Timer.schedule(new Timer.Task() {
-                    @Override
-                    public void run() {
-                        state.getStateManager().setState(new SettingsViewState(context));
-                    }
-                }, 0.2f);
-            }
-
             if (createGameView.getTimeBtnBound().contains(touchPos.x, touchPos.y)) {
                 createGameView.setSelectedMode("time");
             }
@@ -70,13 +60,13 @@ public class CreateGameController {
                 createGameView.setSelectedMode("classic");
             }
             if (createGameView.getEasyBtnBound().contains(touchPos.x, touchPos.y)) {
-                createGameView.setSelectedLevel("easy");
+                createGameView.setSelectedMode("easy");
             }
             if (createGameView.getMediumBtnBound().contains(touchPos.x, touchPos.y)) {
-                createGameView.setSelectedLevel("medium");
+                createGameView.setSelectedMode("medium");
             }
             if (createGameView.getHardBtnBound().contains(touchPos.x, touchPos.y)) {
-                createGameView.setSelectedLevel("hard");
+                createGameView.setSelectedMode("hard");
             }
             if (createGameView.getSingleBtnBound().contains(touchPos.x, touchPos.y)) {
                 createGameView.setSelectedPlayer("single");
@@ -86,22 +76,19 @@ public class CreateGameController {
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
                 String nickname = createGameView.getNickname().trim();
-
                 if (nickname.isEmpty()) {
                     Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
                     createGameView.triggerNicknameWarning();
                     return;
                 }
-
                 createGameView.setCreateGamePressed(true);
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        // Any delayed visual or sound feedback here
+                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
                     }
                 }, 0.2f);
-
-                switch (createGameView.getSelectedLevel()) {
+                switch (createGameView.getSelectedMode()) {
                     case "easy":
                         selectedMode = new EasyMode();
                         break;
@@ -116,7 +103,7 @@ public class CreateGameController {
                 }
                 System.out.println(createGameView.getNickname());
                 System.out.println(createGameView.getPin());
-                System.out.println(createGameView.getSelectedLevel());
+                System.out.println(createGameView.getSelectedMode());
                 System.out.println(createGameView.getSelectedMode());
                 System.out.println(createGameView.getSelectedPlayer());
                 game = new Game(selectedMode);
