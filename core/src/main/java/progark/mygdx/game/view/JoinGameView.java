@@ -152,7 +152,7 @@ public class JoinGameView{
          } else {
              batch.setColor(1, 1, 1, 1); // Normal color
          }
-        batch.draw(settingsTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
+        //batch.draw(settingsTexture, main.WIDTH - settingsBtnWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsBtnWidth, settingsBtnHeight);
         batch.setColor(1, 1, 1, 1);
 
         if (isBackButtonPressed) {
