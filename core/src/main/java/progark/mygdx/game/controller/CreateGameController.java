@@ -15,6 +15,7 @@ import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.state.viewstates.CreateGameViewState;
+import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -119,10 +120,11 @@ public class CreateGameController {
                     context.setGame(game);
                     state.getStateManager().setState(new LobbyViewState(context));
                 }
-                if (createGameView.getSelectedPlayer().equals("single")){
-                    //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                if (createGameView.getSelectedPlayer().equals("single")) {
+                    game.setSingleplayer(true);
+                    context.setGame(game);
+                    state.getStateManager().setState(new GamePlayViewState(context, selectedMode, player));
                 }
-
 
             }
         }
