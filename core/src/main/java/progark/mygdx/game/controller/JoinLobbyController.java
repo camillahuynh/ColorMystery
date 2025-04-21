@@ -50,17 +50,6 @@ public class JoinLobbyController {
             Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
             state.getCamera().unproject(touchPos);
 
-            if (joinLobbyView.getBackButtonBounds().contains(touchPos.x, touchPos.y)) {
-                joinLobbyView.setBackButtonPressed(true);
-                Timer.schedule(new Timer.Task() {
-                    @Override
-                    public void run() {
-                        joinLobbyView.setBackButtonPressed(false);
-                        state.getStateManager().returnToPreviousState();
-                    }
-                }, 0.5f);
-            }
-
             if (joinLobbyView.getSettingsButtonBounds().contains(touchPos.x, touchPos.y)) {
                 joinLobbyView.setSettingsButtonPressed(true);
                 Timer.schedule(new Timer.Task() {

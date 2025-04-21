@@ -23,7 +23,6 @@ public class JoinLobbyView {
     private Texture playersTextTexture;
     private Texture exitButtonTexture;
     private Texture settingsButtonTexture;
-    private Texture backButtonTexture;
     private Rectangle exitButtonBounds;
     private Rectangle settingsButtonBounds;
     private Rectangle backButtonBounds;
@@ -32,7 +31,6 @@ public class JoinLobbyView {
     private List<String> players = new ArrayList<>();
     private BitmapFont font;
     private Stage stage;
-    private boolean isBackButtonPressed = false;
     private boolean isSettingsButtonPressed = false;
     private boolean isStartGameButtonPressed = false;
     private boolean isExitButtonPressed = false;
@@ -56,7 +54,6 @@ public class JoinLobbyView {
         playersTextTexture = new Texture("gui/Texts/PlayersText.png");
         exitButtonTexture = new Texture("gui/Buttons/ExitButton.png");
         settingsButtonTexture = new Texture("gui/Buttons/SettingsButton.png");
-        backButtonTexture = new Texture("gui/Buttons/BackButton.png");
 
         // Define self made font
         font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
@@ -77,15 +74,6 @@ public class JoinLobbyView {
         float titleX = 0;
         float titleY = main.HEIGHT - titleHeight - 45;
         batch.draw(lobbyTitleTexture, titleX, titleY, titleWidth, titleHeight);
-
-        // Size and placing of backbutton
-        float backButtonWidth = main.WIDTH * 0.18f;
-        float backBtnHeight = backButtonTexture.getHeight() * (backButtonWidth / backButtonTexture.getWidth());
-        if (isBackButtonPressed) {
-            batch.setColor(0.6f, 0.6f, 0.6f, 1);
-        } else {batch.setColor(1, 1, 1, 1);}
-        batch.draw(backButtonTexture, 15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
-        batch.setColor(1, 1, 1, 1);
 
         // Size and placing of settingsbutton
         float settingsButtonWidth = main.WIDTH * 0.09f;
@@ -136,7 +124,6 @@ public class JoinLobbyView {
         // Initialize button bounds
         exitButtonBounds = new Rectangle(buttonX, exitButtonY, buttonWidth, buttonHeight);
         settingsButtonBounds = new Rectangle(main.WIDTH - settingsButtonWidth - 10, main.HEIGHT - settingsBtnHeight - 5, settingsButtonWidth, settingsBtnHeight);
-        backButtonBounds = new Rectangle(15, main.HEIGHT - backBtnHeight - 10, backButtonWidth, backBtnHeight);
         batch.end();
     }
 
@@ -153,10 +140,6 @@ public class JoinLobbyView {
         return settingsButtonBounds;
     }
 
-    public void setBackButtonPressed(boolean pressed){
-        this.isBackButtonPressed = pressed;
-    }
-
     public void setSettingsButtonPressed(boolean pressed){
         this.isSettingsButtonPressed = pressed;
     }
@@ -166,7 +149,6 @@ public class JoinLobbyView {
     }
 
     public void dispose() {
-        backgroundTexture.dispose();
         exitButtonTexture.dispose();
         settingsButtonTexture.dispose();
         pinTextTexture.dispose();
