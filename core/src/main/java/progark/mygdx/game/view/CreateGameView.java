@@ -22,7 +22,7 @@ public class CreateGameView {
     private Stage stage;
     private TextField nicknameField;
     private String nickname;
-    private String selectedMode = "time";
+    private String selectedMode = "classic";
     private String selectedLevel = "easy";
     private String selectedPlayer = "single";
 
@@ -185,9 +185,10 @@ public class CreateGameView {
         batch.draw(titleTexture, titleX, titleY, titleWidth, titleHeight);
         batch.draw(nicknameTexture, nicknameX, nicknameY, nicknameWidth, nicknameHeight);
         batch.draw(plainBtnTexture, plainBtnX, plainBtnY, plainBtnWidth, plainBtnHeight);
-        batch.draw(modeTexture, modeTextX, modeTextY, modeTextWidth, modeTextHeight);
+        //batch.draw(modeTexture, modeTextX, modeTextY, modeTextWidth, modeTextHeight);
 
         // Time or classic mode
+        /*
         if (selectedMode.equals("time")) {
             batch.setColor(buttonSelectedColor);
         } else {
@@ -200,7 +201,7 @@ public class CreateGameView {
             batch.setColor(buttonNormalColor);
         }
         batch.draw(classicModeTexture, classicBtnBound.x, classicBtnBound.y, classicBtnBound.width, classicBtnBound.height);
-        batch.setColor(buttonNormalColor);
+        batch.setColor(buttonNormalColor);*/
 
         // Level
         batch.draw(levelTexture, levelTextX, levelTextY, levelTextWidth, levelTextHeight);
@@ -305,20 +306,52 @@ public class CreateGameView {
     }
 
     // Add getters for button bounds so the controller can use them
-    public Rectangle getBackBtnBound() { return backBtn; }
-    public Rectangle getSettingsBtn() { return settingsBtn; }
-    public String getNickname() { return nicknameField.getText(); }
-    public Rectangle getTimeBtnBound() { return timeBtnBound; }
-    public Rectangle getClassicBtnBound() { return classicBtnBound; }
-    public Rectangle getEasyBtnBound() { return easyBtnBound; }
-    public Rectangle getMediumBtnBound() { return mediumBtnBound; }
-    public Rectangle getHardBtnBound() { return hardBtnBound; }
-    public Rectangle getSingleBtnBound() { return singleBtnBound; }
-    public Rectangle getMultiBtnBound() { return multiBtnBound; }
-    public Rectangle getCreateBtnBound() { return createBtnBound; }
+    public Rectangle getBackBtnBound() {
+        return backBtn;
+    }
+
+    public Rectangle getSettingsBtn() {
+        return settingsBtn;
+    }
+
+    public String getNickname() {
+        return nicknameField.getText();
+    }
+
+    public Rectangle getTimeBtnBound() {
+        return timeBtnBound;
+    }
+
+    public Rectangle getClassicBtnBound() {
+        return classicBtnBound;
+    }
+
+    public Rectangle getEasyBtnBound() {
+        return easyBtnBound;
+    }
+
+    public Rectangle getMediumBtnBound() {
+        return mediumBtnBound;
+    }
+
+    public Rectangle getHardBtnBound() {
+        return hardBtnBound;
+    }
+
+    public Rectangle getSingleBtnBound() {
+        return singleBtnBound;
+    }
+
+    public Rectangle getMultiBtnBound() {
+        return multiBtnBound;
+    }
+
+    public Rectangle getCreateBtnBound() {
+        return createBtnBound;
+    }
 
     public String getPin() {
-      return generatePin();
+        return generatePin();
     }
 
     public String getSelectedMode() {
@@ -332,9 +365,11 @@ public class CreateGameView {
     public String getSelectedPlayer() {
         return selectedPlayer;
     }
+
     public void setSelectedMode(String mode) {
         this.selectedMode = mode;
     }
+
     public void setSelectedLevel(String level) {
         this.selectedLevel = level;
     }
@@ -343,19 +378,17 @@ public class CreateGameView {
         this.selectedPlayer = player;
     }
 
-    public void setCreateGamePressed(boolean pressed){
+    public void setCreateGamePressed(boolean pressed) {
         this.isCreateGamePressed = pressed;
     }
 
-    public void setBackButtonPressed(boolean pressed){
+    public void setBackButtonPressed(boolean pressed) {
         this.isBackButtonPressed = pressed;
     }
 
-    public void setSettingsButtonPressed(boolean pressed){
+    public void setSettingsButtonPressed(boolean pressed) {
         this.isSettingsButtonPressed = pressed;
     }
-
-
 
 
 }
