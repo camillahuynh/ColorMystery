@@ -15,6 +15,7 @@ import progark.mygdx.game.model.PegCombination.Peg.KeyPeg;
 import progark.mygdx.game.model.PegCombination.Peg.PegInterface;
 import progark.mygdx.game.model.PegCombination.PegCombination;
 import progark.mygdx.game.model.Player;
+import progark.mygdx.game.states.StartMenuState;
 import progark.mygdx.game.view.GameView;
 import progark.mygdx.game.states.GamePlayState;
 
@@ -100,6 +101,18 @@ public class GameController extends InputAdapter {
 
         if (checkHoleSelection(touchPos.x, touchPos.y)) return true;
         if (checkColorSelection(touchPos.x, touchPos.y)) return true;
+
+        if (gameView.getHomeBtnBounds() != null && gameView.getHomeBtnBounds().contains(touchPos.x, touchPos.y)) {
+            gameState.getStateManager().setState(new StartMenuState(gameState.getStateManager(), gameState.getFBIC()));
+            return true;
+        }
+
+        if (gameView.getNextBtnBounds() != null && gameView.getNextBtnBounds().contains(touchPos.x, touchPos.y)) {
+            Gdx.app.log("Popup", "Next button clicked");
+            // TODO: Redirect to leaderboard
+            return true;
+        }
+
         return checkGuessButtonPress(touchPos.x, touchPos.y);
     }
 

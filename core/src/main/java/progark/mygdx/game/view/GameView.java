@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
@@ -37,12 +38,18 @@ public class GameView {
     private final Texture guessBtnTexture;
     private Texture winPopupTexture;
     private Texture losePopupTexture;
-    private BitmapFont font;
+
+    private final Texture homeBtnTexture;
+    private final Texture nextBtnTexture;
+
+    private Rectangle homeBtnBounds;
+    private Rectangle nextBtnBounds;
+
+    private final BitmapFont font;
 
     private List<PegCombination> keyPegs;
 
     private final int numHolesPerGuess;
-    private final int totalRows = 12;
     private float codePegHoleSize;
 
     private int selectedRow = -1;
@@ -79,6 +86,8 @@ public class GameView {
         guessBtnTexture = new Texture("gui/Buttons/GuessButton.png");
         blackKeyPegTexture = new Texture("gui/Pegs/BlackPeg.png");
         whiteKeyPegTexture = new Texture("gui/Pegs/WhitePeg.png");
+        homeBtnTexture = new Texture("gui/PopUps/HomeBtn.png");
+        nextBtnTexture = new Texture("gui/PopUps/NextBtn.png");
 
         colorPegs = new Texture[]{
             new Texture("gui/Pegs/RedPeg.png"),
@@ -156,6 +165,7 @@ public class GameView {
         float startX = (screenWidth - boardWidth - 150) / 2;
         float startY = screenHeight / 7f;
 
+        int totalRows = 12;
         for (int row = 0; row < totalRows; row++) {
             for (int col = 0; col < numHolesPerGuess; col++) {
                 float x = startX + col * (codePegHoleSize + gapX);
@@ -293,11 +303,22 @@ public class GameView {
         batch.draw(popupTexture, popupX, popupY, popupWidth, popupHeight);
 
         GlyphLayout layout = new GlyphLayout(font, attemptsText);
-
         float textX = popupX + popupWidth / 2f - layout.width / 2f;
         float textY = popupY + popupHeight * 0.41f;
-
         font.draw(batch, layout, textX, textY);
+
+        float buttonWidth = popupWidth * 0.3f;
+        float buttonHeight = buttonWidth * (homeBtnTexture.getHeight() / (float) homeBtnTexture.getWidth());
+
+        float homeBtnX = popupX + popupWidth * 0.32f - buttonWidth / 2f;
+        float nextBtnX = popupX + popupWidth * 0.68f - buttonWidth / 2f;
+        float buttonY = popupY + popupHeight * 0.15f;
+
+        batch.draw(homeBtnTexture, homeBtnX, buttonY, buttonWidth, buttonHeight);
+        batch.draw(nextBtnTexture, nextBtnX, buttonY, buttonWidth, buttonHeight);
+
+        homeBtnBounds = new com.badlogic.gdx.math.Rectangle(homeBtnX, buttonY, buttonWidth, buttonHeight);
+        nextBtnBounds = new com.badlogic.gdx.math.Rectangle(nextBtnX, buttonY, buttonWidth, buttonHeight);
     }
 
 
@@ -322,6 +343,9 @@ public class GameView {
     public float getGuessButtonY() { return guessButtonY; }
     public float getGuessButtonWidth() { return guessButtonWidth; }
     public float getGuessButtonHeight() { return guessButtonHeight; }
+    public Rectangle getHomeBtnBounds() { return homeBtnBounds; }
+    public Rectangle getNextBtnBounds() { return nextBtnBounds; }
+
 
     public void dispose() {
         holeTexture.dispose();
