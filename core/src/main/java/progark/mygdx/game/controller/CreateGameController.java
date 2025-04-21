@@ -85,13 +85,22 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
+                String nickname = createGameView.getNickname().trim();
+
+                if (nickname.isEmpty()) {
+                    Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
+                    // TODO: Add a visual popup or feedback to inform the user
+                    return;
+                }
+
                 createGameView.setCreateGamePressed(true);
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                        // Any delayed visual or sound feedback here
                     }
                 }, 0.2f);
+
                 switch (createGameView.getSelectedLevel()) {
                     case "easy":
                         selectedMode = new EasyMode();
