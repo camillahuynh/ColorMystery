@@ -1,8 +1,8 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public interface GameState {
+public interface GameViewState {
     void enter();
     void handleInput();
     void update(float dt);

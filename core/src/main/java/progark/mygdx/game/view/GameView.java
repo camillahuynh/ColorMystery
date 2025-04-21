@@ -8,10 +8,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
+import progark.mygdx.game.model.Game;
 
 public class GameView {
     private SpriteBatch batch;
-    private final OrthographicCamera camera;
+    private OrthographicCamera camera;
     private final Stage stage;
 
     private final Texture colorMysteryLogo;
@@ -28,14 +29,14 @@ public class GameView {
     private final int totalRows = 12;
     private float codePegHoleSize;
 
-    public GameView(int numHolesPerGuess) {
-        camera = new OrthographicCamera();
+    public GameView(OrthographicCamera camera, Game game) {
+        this.camera = camera;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
         Gdx.input.setInputProcessor(stage);
 
-        this.numHolesPerGuess = numHolesPerGuess;
+        this.numHolesPerGuess = game.getMode().getNumPegs();
 
         colorMysteryLogo = new Texture("gui/Titles/ColorMysteryLogo.png");
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");

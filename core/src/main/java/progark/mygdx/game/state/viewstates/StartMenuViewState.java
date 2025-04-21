@@ -1,20 +1,20 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.state.viewstates;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.GameContext;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.controller.StartMenuController;
+import progark.mygdx.game.manager.ViewStateManager;
 
-public class StartMenuState extends BaseState {
+public class StartMenuViewState extends BaseViewState {
     private StartMenuController controller;
-    private FirebaseInterface _FBIC;
 
-    public StartMenuState(StateManager stateManager, FirebaseInterface _FBIC) {
-        super(stateManager);
-        this._FBIC = _FBIC;
-        Gdx.app.log("DEBUG", "StartMenuState created!");
-        this.controller = new StartMenuController(this, _FBIC);
+    public StartMenuViewState(GameContext context) {
+        super(context);
+        Gdx.app.log("DEBUG", "StartMenuViewState created!");
+        this.controller = new StartMenuController(this, context);
 
     }
 
@@ -50,8 +50,8 @@ public class StartMenuState extends BaseState {
         controller.dispose();
     }
 
-    public StateManager getStateManager() {
-        return stateManager;
+    public ViewStateManager getStateManager() {
+        return context.getViewStateManager();
     }
 
 }

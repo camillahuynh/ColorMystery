@@ -7,30 +7,30 @@ import com.badlogic.gdx.utils.Timer;
 
 import java.util.List;
 
-import progark.mygdx.game.FirebaseInterface;
+import progark.mygdx.game.GameContext;
+import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
-import progark.mygdx.game.states.JoinLobbyState;
-import progark.mygdx.game.states.SettingsState;
-import progark.mygdx.game.states.StartMenuState;
+import progark.mygdx.game.state.viewstates.JoinLobbyState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
+import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.JoinLobbyView;
 
 public class JoinLobbyController {
     private JoinLobbyState state;
     private JoinLobbyView joinLobbyView;
-    private FirebaseInterface _FBIC;
-    private Game game;
+    private GameContext context;
     private String pin;
 
-    public JoinLobbyController(JoinLobbyState state, FirebaseInterface _FBIC, String pin) {
+    public JoinLobbyController(JoinLobbyState state, GameContext context, String pin) {
         this.state = state;
-        this._FBIC = _FBIC;
+        this.context = context;
         this.pin = pin;
         this.joinLobbyView = new JoinLobbyView(state.getCamera(), pin);
         listenForPlayers();
     }
 
     private void listenForPlayers(){
-        _FBIC.listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
+        context.getFirebaseInterface().listenForPlayers(pin, new FirebaseInterface.PlayerUpdateListener() {
             @Override
             public void onPlayersUpdated(List<String> playerNames) {
                 Gdx.app.postRunnable(() -> {
@@ -67,7 +67,7 @@ public class JoinLobbyController {
                     @Override
                     public void run() {
                         joinLobbyView.setSettingsButtonPressed(false);
-                        state.getStateManager().setState(new SettingsState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new SettingsViewState(context));
                     }
                 }, 0.5f);
             }
@@ -78,7 +78,7 @@ public class JoinLobbyController {
                     @Override
                     public void run() {
                         joinLobbyView.setExitButtonPressed(false);
-                        state.getStateManager().setState(new StartMenuState(state.getStateManager(), _FBIC));
+                        state.getStateManager().setState(new StartMenuViewState(context));
                     }
                 }, 0.5f);
             }

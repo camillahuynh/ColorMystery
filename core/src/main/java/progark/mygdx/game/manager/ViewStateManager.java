@@ -1,24 +1,26 @@
-package progark.mygdx.game.states;
+package progark.mygdx.game.manager;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class StateManager {
-    private static StateManager instance;
-    private GameState currentState;
-    private GameState previousState;
+import progark.mygdx.game.state.viewstates.GameViewState;
 
-    public StateManager() {
+public class ViewStateManager {
+    private static ViewStateManager instance;
+    private GameViewState currentState;
+    private GameViewState previousState;
+
+    public ViewStateManager() {
 
     }
 
-    public static StateManager getInstance() {
+    public static ViewStateManager getInstance() {
         if(instance == null){
-            instance = new StateManager();
+            instance = new ViewStateManager();
         }
         return instance;
     }
 
-    public void setState(GameState newState) {
+    public void setState(GameViewState newState) {
         if (currentState != null) {
             previousState = currentState;
             currentState.exit();
