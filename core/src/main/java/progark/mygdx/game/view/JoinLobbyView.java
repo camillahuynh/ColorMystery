@@ -75,6 +75,13 @@ public class JoinLobbyView {
         float titleY = main.HEIGHT - titleHeight - 45;
         batch.draw(lobbyTitleTexture, titleX, titleY, titleWidth, titleHeight);
 
+        // Text: "Waiting for host to start game"
+        font.getData().setScale(2.5f);
+        String waitingText = "Waiting for host to start game";
+        float waitingTextX = (main.WIDTH) / 10;
+        float waitingTextY = titleY - 20;
+        font.draw(batch, waitingText, waitingTextX, waitingTextY);
+
         // Size and placing of settingsbutton
         float settingsButtonWidth = main.WIDTH * 0.09f;
         float settingsBtnHeight = settingsButtonTexture.getHeight() * (settingsButtonWidth / settingsButtonTexture.getWidth()) -10;
