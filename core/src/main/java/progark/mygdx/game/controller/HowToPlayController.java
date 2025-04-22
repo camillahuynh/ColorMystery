@@ -21,7 +21,6 @@ public class HowToPlayController {
         this.state = state;
         this.context = context;
         this.howToPlayView = new HowToPlayView(state.getCamera());
-        this._FBIC = _FBIC;
     }
 
     public void handleInput() {

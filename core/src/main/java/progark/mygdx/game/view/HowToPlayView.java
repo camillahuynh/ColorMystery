@@ -21,10 +21,10 @@ public class HowToPlayView {
     private Rectangle settingsButtonBounds;
     private Rectangle backButtonBounds;
     private BitmapFont font;
-    private Texture backgroundTexture, tutorialTitleTexture, settingsButtonTexture, backButtonTexture, gameStartTexture, guessTexture, responseTexture, youWinTexture;
+    private Texture gameStartTexture, guessTexture, responseTexture, youWinTexture;
     private Texture nextButtonTexture;
 
-    private Rectangle settingsButtonBounds, backButtonBounds, nextButtonBounds;
+    private Rectangle nextButtonBounds;
 
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
