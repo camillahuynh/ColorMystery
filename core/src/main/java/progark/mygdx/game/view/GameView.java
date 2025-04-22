@@ -105,13 +105,13 @@ public class GameView {
         };
 
         colorblindPegs = new Texture[]{
-            new Texture("gui/Pegs/PegFigure1.png"),
-            new Texture("gui/Pegs/PegFigure2.png"),
-            new Texture("gui/Pegs/PegFigure3.png"),
-            new Texture("gui/Pegs/PegFigure4.png"),
-            new Texture("gui/Pegs/PegFigure5.png"),
-            new Texture("gui/Pegs/PegFigure6.png"),
-            new Texture("gui/Pegs/PegFigure7.png")
+            new Texture("gui/Pegs/CirclePeg.png"),
+            new Texture("gui/Pegs/TrianglePeg.png"),
+            new Texture("gui/Pegs/SquarePeg.png"),
+            new Texture("gui/Pegs/StarPeg.png"),
+            new Texture("gui/Pegs/HexagonPeg.png"),
+            new Texture("gui/Pegs/PentagonPeg.png"),
+            new Texture("gui/Pegs/HeartPeg.png")
         };
 
         font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
