@@ -144,16 +144,13 @@ public class GameController extends InputAdapter {
         }
 
         if (gameView.getCrossBtnBounds().contains(touchPos.x, touchPos.y)) {
-            gameView.setCrossBtnPressed(true);
             Gdx.app.log("GAME_VIEW", "Cross button clicked. Returning to StartMenuViewState.");
             Timer.schedule(new Timer.Task() {
                 @Override
                 public void run() {
-                    gameView.setCrossBtnPressed(false);
                     gameState.getStateManager().setState(new StartMenuViewState(context));
                 }
             }, 0.2f);
-            return true;
 
         }
         return checkGuessButtonPress(touchPos.x, touchPos.y);

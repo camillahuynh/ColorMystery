@@ -56,20 +56,16 @@ public class JoinGameController{
             }
 
             if (joinGameView.getJoinGameBounds().contains(touchPos.x, touchPos.y)){
-                String nickname = joinGameView.getNickname().trim();
-                if (nickname.isEmpty()) {
-                    Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
-                    joinGameView.triggerNicknameWarning();
-                    return;
-                }
                 if (joinGameView.isNicknameEntered() && joinGameView.isPinEntered()){
                     joinGameView.setJoinButtonPressed(true);
                     Timer.schedule(new Timer.Task() {
                         @Override
                         public void run() {
                             joinGameView.setJoinButtonPressed(false);
+                            //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
+                    String nickname = joinGameView.getNickname();
                     String pin = joinGameView.getPin();
                     Player player = new Player();
                     player.setName(nickname);
