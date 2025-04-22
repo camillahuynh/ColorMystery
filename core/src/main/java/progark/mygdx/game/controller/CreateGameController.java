@@ -109,6 +109,7 @@ public class CreateGameController {
                 game = new Game(selectedMode);
                 player = new Player();
                 player.setName(createGameView.getNickname());
+                player.setIsColorblind(context.getColorBlindManager().isColorBlindOn());
                 board = new DecodingBoard(game, player);
                 game.addDecodingBoard(board);
                 if (createGameView.getSelectedPlayer().equals("multi")){

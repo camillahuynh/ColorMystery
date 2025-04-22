@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
+import progark.mygdx.game.manager.ColorBlindManager;
 import progark.mygdx.game.manager.MusicManager;
 
 public class SettingsView {
@@ -30,7 +31,7 @@ public class SettingsView {
 
     private boolean isMusicOn;
     private boolean isXbuttonpressed = false;
-    private boolean isColorBlindModeEnabled = false;
+    private boolean isColorBlindModeEnabled;
 
     public SettingsView(OrthographicCamera camera) {
         this.camera = camera;
@@ -113,6 +114,7 @@ public class SettingsView {
     public void toggleColorBlind() {
         isColorBlindModeEnabled = !isColorBlindModeEnabled;
     }
+    public void setColorBlind(boolean isColorBlindModeEnabled){ this.isColorBlindModeEnabled = isColorBlindModeEnabled;}
 
     public Rectangle getCrossButtonBounds() {
         return crossButtonBounds;
