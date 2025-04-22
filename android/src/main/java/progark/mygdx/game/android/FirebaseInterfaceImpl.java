@@ -217,17 +217,31 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
 
     @Override
     public void getAllScores(Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
-        DatabaseReference scoresRef = database.getReference("scores");
-        scoresRef.get().addOnSuccessListener(dataSnapshot -> {
+        DatabaseReference rootRef = database.getReference();
+        rootRef.get().addOnSuccessListener(dataSnapshot -> {
             Map<String, Integer> scores = new HashMap<>();
-            for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
-                String playerName = playerSnapshot.getKey();
-                Integer score = playerSnapshot.child("score").getValue(Integer.class);
-                System.out.println(playerName + score);
-                if (playerName != null && score != null) {
-                    scores.put(playerName, score);
+
+            for (DataSnapshot gameSnapshot : dataSnapshot.getChildren()) {
+                // Hent host
+                DataSnapshot hostSnapshot = gameSnapshot.child("host");
+                String hostName = hostSnapshot.child("name").getValue(String.class);
+                Integer hostScore = hostSnapshot.child("score").getValue(Integer.class);
+                if (hostName != null && hostScore != null) {
+                    scores.put(hostName, hostScore);
+                }
+
+                // Hent players
+                DataSnapshot playersSnapshot = gameSnapshot.child("players");
+                for (DataSnapshot playerSnapshot : playersSnapshot.getChildren()) {
+                    String playerName = playerSnapshot.child("name").getValue(String.class);
+                    Integer playerScore = playerSnapshot.child("score").getValue(Integer.class);
+                    if (playerName != null && playerScore != null) {
+                        scores.put(playerName, playerScore);
+                    }
                 }
             }
+
+            System.out.println("Hentet scores: " + scores);
             onSuccess.accept(scores);
         }).addOnFailureListener(e -> {
             Log.e("FIREBASE", "Failed to get scores", e);

@@ -50,28 +50,26 @@ public class LeaderBoardView {
         playerFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         playerFont.getData().setScale(2.5f);
 
-        skin = new Skin(); // Du kan legge til mer til denne om du har tid, men holder for nå
-
+        skin = new Skin();
         Label.LabelStyle labelStyle = new Label.LabelStyle(playerFont, com.badlogic.gdx.graphics.Color.WHITE);
         skin.add("default", labelStyle);
 
         scoresTable = new Table();
-        scoresTable.top(); // gjør at det starter å tegne fra toppen
+        scoresTable.top();
         scoresTable.pad(20);
         scoresTable.defaults().pad(10).left();
 
         scrollPane = new ScrollPane(scoresTable);
-        scrollPane.setScrollingDisabled(true, false); // Kun vertikal scrolling
+        scrollPane.setScrollingDisabled(true, false);
         scrollPane.setFadeScrollBars(false);
         scrollPane.setScrollbarsOnTop(true);
         scrollPane.setOverscroll(false, false);
 
-        // Plasser scrollPane inni rammen (samme som leaderboardFrame)
-        float frameWidth = main.WIDTH * 0.8f;
-        float frameHeight = main.HEIGHT * 0.7f;
-        float frameX = (main.WIDTH - frameWidth) / 2;
-        float frameY = (main.HEIGHT - frameHeight) / 2;
-        scrollPane.setBounds(frameX + 30, frameY + 30, frameWidth - 60, frameHeight - 60); // Litt padding
+        float scrollPaneWidth = main.WIDTH * 0.8f - 40;
+        float scrollPaneHeight = main.HEIGHT * 0.7f - 60;
+        float scrollPaneX = (main.WIDTH - scrollPaneWidth) / 2 + 30;
+        float scrollPaneY = (main.HEIGHT - scrollPaneHeight) / 2 + 30;
+        scrollPane.setBounds(scrollPaneX, scrollPaneY, scrollPaneWidth, scrollPaneHeight);
 
         stage.addActor(scrollPane);
 
@@ -119,7 +117,6 @@ public class LeaderBoardView {
 
     public void setMap(Map<String, Integer> playerScores) {
         scoresTable.clearChildren();
-        System.out.println("Playerscores hentet fra databasen:" + playerScores);
 
         List<Map.Entry<String, Integer>> sortedScores = new ArrayList<>(playerScores.entrySet());
         sortedScores.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
