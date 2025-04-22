@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import progark.mygdx.game.DataHolderClass;
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
 
@@ -19,7 +20,7 @@ public interface FirebaseInterface {
 
     public void listenForPlayers(String pin, PlayerUpdateListener listener);
 
-    void saveScore(Player player, Runnable onSuccess, Runnable onFail);
+    void saveScore(GameContext context, Player player, Runnable onSuccess, Runnable onFail);
 
     void getAllScores(Consumer<Map<String, Integer>> onSuccess, Runnable onFail);
 

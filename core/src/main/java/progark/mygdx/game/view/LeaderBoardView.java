@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -56,8 +57,8 @@ public class LeaderBoardView {
 
         scoresTable = new Table();
         scoresTable.top();
-        scoresTable.pad(20);
-        scoresTable.defaults().pad(10).left();
+        scoresTable.pad(5);
+        scoresTable.defaults().pad(8).left();
 
         scrollPane = new ScrollPane(scoresTable);
         scrollPane.setScrollingDisabled(true, false);
@@ -65,9 +66,9 @@ public class LeaderBoardView {
         scrollPane.setScrollbarsOnTop(true);
         scrollPane.setOverscroll(false, false);
 
-        float scrollPaneWidth = main.WIDTH * 0.8f - 40;
-        float scrollPaneHeight = main.HEIGHT * 0.7f - 60;
-        float scrollPaneX = (main.WIDTH - scrollPaneWidth) / 2 + 30;
+        float scrollPaneWidth = main.WIDTH * 0.6f;
+        float scrollPaneHeight = main.HEIGHT * 0.6f;
+        float scrollPaneX = (main.WIDTH - scrollPaneWidth) / 2 + 5;
         float scrollPaneY = (main.HEIGHT - scrollPaneHeight) / 2 + 30;
         scrollPane.setBounds(scrollPaneX, scrollPaneY, scrollPaneWidth, scrollPaneHeight);
 
@@ -119,23 +120,24 @@ public class LeaderBoardView {
         scoresTable.clearChildren();
 
         List<Map.Entry<String, Integer>> sortedScores = new ArrayList<>(playerScores.entrySet());
-        sortedScores.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
+        sortedScores.sort(Map.Entry.comparingByValue());
 
         int place = 1;
         for (Map.Entry<String, Integer> entry : sortedScores) {
             String playerName = entry.getKey();
             Integer playerScore = entry.getValue();
+            if (playerScore != 0) {
+                Label placeLabel = new Label(place + ".", skin);
+                Label nameLabel = new Label(playerName, skin);
+                Label scoreLabel = new Label(String.valueOf(playerScore), skin);
 
-            Label placeLabel = new Label(place + ".", skin);
-            Label nameLabel = new Label(playerName, skin);
-            Label scoreLabel = new Label(String.valueOf(playerScore), skin);
+                scoresTable.add(placeLabel).width(100);
+                scoresTable.add(nameLabel).width(300);
+                scoresTable.add(scoreLabel).width(100).right();
+                scoresTable.row();
 
-            scoresTable.add(placeLabel).width(100);
-            scoresTable.add(nameLabel).width(300);
-            scoresTable.add(scoreLabel).width(100).right();
-            scoresTable.row();
-
-            place++;
+                place++;
+            }
         }
     }
 

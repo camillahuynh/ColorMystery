@@ -53,7 +53,10 @@ public class GameController extends InputAdapter {
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
         this.gameView = new GameView(gameState.getCamera(), game);
-        context.getFirebaseInterface().createGame(game.getPin(), game);
+
+        if (context.getGame().getSingleplayer()) {
+            context.getFirebaseInterface().createGame(context.getGame().getPin(), context.getGame());
+        }
 
         Gdx.input.setInputProcessor(this);
 
@@ -146,8 +149,6 @@ public class GameController extends InputAdapter {
             }, 0.2f);
 
         }
-
-
         return checkGuessButtonPress(touchPos.x, touchPos.y);
     }
 
@@ -223,6 +224,9 @@ public class GameController extends InputAdapter {
                 Gdx.app.log("Game", board.isSolved() ? "Solved!" : "Game Over");
 
                 player.setFinished(true);
+                context.getFirebaseInterface().saveScore(context, player,
+                    () -> Gdx.app.log("Firebase", "Score saved for player: " + player.getName()),
+                    () -> Gdx.app.error("Firebase", "Failed to save score for player: " + player.getName()));
 
                 if (game.getSingleplayer()) {
                     if (solvedThisTurn) {

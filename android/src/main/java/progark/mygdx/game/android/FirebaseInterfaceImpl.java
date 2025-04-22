@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import progark.mygdx.game.DataHolderClass;
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
@@ -177,8 +178,6 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
                 //onFail.run();
             }
         });
-
-
     }
 
     @Override
@@ -205,19 +204,36 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
     }
 
     @Override
-    public void saveScore(Player player, Runnable onSuccess, Runnable onFail) {
-        DatabaseReference scoresRef = database.getReference("scores");
-        scoresRef.child(player.getName()).setValue(player)
-            .addOnSuccessListener(aVoid -> onSuccess.run())
+    public void saveScore(GameContext context, Player player, Runnable onSuccess, Runnable onFail) {
+        String pin = context.getGame().getPin();
+        String playerName = player.getName();
+
+        // Hent referanse til riktig spiller under games/{pin}/players/{playerName}
+        DatabaseReference playerRef = database.getReference("games")
+            .child(pin)
+            .child("players")
+            .child(playerName);
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("name", player.getName());
+        data.put("score", player.getScore());
+        data.put("finished", player.getIsFinished());
+        data.put("isColorblind", player.getIsColorblind());
+
+        playerRef.updateChildren(data)
+            .addOnSuccessListener(aVoid -> {
+                System.out.println("Saved score to database: " + player.getName() + " - " + player.getScore());
+                onSuccess.run();
+            })
             .addOnFailureListener(e -> {
-                Log.e("FIREBASE", "Failed to save score", e);
+                Log.e("FIREBASE", "Failed to save score for player " + player.getName(), e);
                 onFail.run();
             });
     }
 
     @Override
     public void getAllScores(Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
-        DatabaseReference rootRef = database.getReference();
+        DatabaseReference rootRef = database.getReference("games");
         rootRef.get().addOnSuccessListener(dataSnapshot -> {
             Map<String, Integer> scores = new HashMap<>();
 
@@ -251,24 +267,35 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
 
     @Override
     public void getScoresByPin(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
-        DatabaseReference playersRef = database.getReference("games").child(pin).child("players");
+        DatabaseReference gameRef = database.getReference("games").child(pin);
 
-        playersRef.get().addOnSuccessListener(dataSnapshot -> {
+        gameRef.get().addOnSuccessListener(dataSnapshot -> {
             Map<String, Integer> scores = new HashMap<>();
-            for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
-                String playerName = playerSnapshot.getKey();
-                Integer score = playerSnapshot.child("score").getValue(Integer.class);
-                if (playerName != null && score != null) {
-                    scores.put(playerName, score);
+
+            // Hent host
+            DataSnapshot hostSnapshot = dataSnapshot.child("host");
+            String hostName = hostSnapshot.child("name").getValue(String.class);
+            Integer hostScore = hostSnapshot.child("score").getValue(Integer.class);
+            if (hostName != null && hostScore != null) {
+                scores.put(hostName, hostScore);
+            }
+
+            // Hent players
+            DataSnapshot playersSnapshot = dataSnapshot.child("players");
+            for (DataSnapshot playerSnapshot : playersSnapshot.getChildren()) {
+                String playerName = playerSnapshot.child("name").getValue(String.class);
+                Integer playerScore = playerSnapshot.child("score").getValue(Integer.class);
+                if (playerName != null && playerScore != null) {
+                    scores.put(playerName, playerScore);
                 }
             }
+
             onSuccess.accept(scores);
         }).addOnFailureListener(e -> {
-            Log.e("FIREBASE", "Failed to get player scores for pin: " + pin, e);
+            Log.e("FIREBASE", "Failed to get scores for pin: " + pin, e);
             onFail.run();
         });
     }
-
 
     @Override
     public void clearAllScores(Runnable onSuccess, Runnable onFail) {
