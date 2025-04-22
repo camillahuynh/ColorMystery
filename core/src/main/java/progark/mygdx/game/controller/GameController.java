@@ -40,6 +40,7 @@ public class GameController extends InputAdapter {
     private float gapY;
     private float startX;
     private float startY;
+    private boolean isColorBlind;
 
     private int selectedRow = -1;
     private int selectedCol = -1;
@@ -49,10 +50,12 @@ public class GameController extends InputAdapter {
         this.gameState = gameState;
         this.context = context;
         this.game = new Game(mode);
+        this.isColorBlind = context.getColorBlindManager().isColorBlindOn();
         this.player = player;
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
         this.gameView = new GameView(gameState.getCamera(), game);
+        this.gameView.setIsColorBlind(isColorBlind);
 
         if (context.getGame().getSingleplayer()) {
             context.getFirebaseInterface().createGame(context.getGame().getPin(), context.getGame());
