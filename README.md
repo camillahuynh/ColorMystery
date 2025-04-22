@@ -14,10 +14,11 @@ The goal is to guess the pattern in the fewest attempts.
 Instructions on how to instill, compile and execute:
 1. Clone the repository from Github
 2. Open the project in Android Studio
-3. Sync project with Gradle files?
-4. For configurations use **android**
-5. For running device use android phone in device manager
-6. Open running devices
-7. Click the run button
-8. The application wil run
+3. Click **Sync Project with Gradle Files** in **File** on the toolbar
+4. Choose the **android** configuration
+5. Launch an emulator
+6. Open Device Manager
+7. Start an Android Virtual Device (AVD)
+8. Click the green run button
+9. The game will build and launch on the emulator
 
