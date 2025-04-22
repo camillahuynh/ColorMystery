@@ -32,8 +32,6 @@ public class LobbyView {
     private OrthographicCamera camera;
     private String gamepin;
     private List<String> players = new ArrayList<>();
-    private String hostNickname;
-
     private BitmapFont font;
     private Stage stage;
     private boolean isSettingsButtonPressed = false;

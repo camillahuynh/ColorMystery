@@ -19,6 +19,7 @@ public class HowToPlayController {
 
     public HowToPlayController(HowToPlayViewState state, GameContext context) {
         this.state = state;
+        this.context = context;
         this.howToPlayView = new HowToPlayView(state.getCamera());
     }
 
@@ -47,12 +48,16 @@ public class HowToPlayController {
                     }
                 }, 0.2f);
             }
+            if (howToPlayView.getNextButtonBounds().contains(touchPos.x, touchPos.y)){
+                howToPlayView.nextSlide();
+            }
         }
     }
 
     public void update(float dt) {
         handleInput();
     }
+
     public void render(SpriteBatch sb) {
         howToPlayView.render(sb);
     }

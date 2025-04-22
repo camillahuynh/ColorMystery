@@ -71,7 +71,6 @@ public class JoinLobbyController {
                     }
                 }, 0.5f);
             }
-
         }
     }
 
