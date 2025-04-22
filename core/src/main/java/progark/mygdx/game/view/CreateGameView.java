@@ -26,7 +26,7 @@ public class CreateGameView {
 
 
     // Textures
-    private Texture backgroundTexture, backBtnTexture, titleTexture, nicknameTexture;
+    private Texture backgroundTexture, backBtnTexture, settingsBtnTexture, titleTexture, nicknameTexture;
     private Texture plainBtnTexture, easyBtnTexture, mediumBtnTexture, hardBtnTexture;
     private Texture timeModeTexture, classicModeTexture, singleBtnTexture, multiBtnTexture, createBtnTexture;
     private Texture modeTexture;
@@ -46,12 +46,15 @@ public class CreateGameView {
     private float playerY, singleBtnX, multiBtnX;
     private float createBtnX, createBtnY, createBtnWidth, createBtnHeight;
     private float backBtnX, backBtnY, backBtnWidth, backBtnHeight;
+    private float settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight;
 
     // colors for the buttons
     private final Color buttonNormalColor = new Color(1, 1, 1, 1);
     private final Color buttonSelectedColor = new Color(0.6f, 0.6f, 0.6f, 1);
     private boolean isCreateGamePressed = false;
     private boolean isBackButtonPressed = false;
+    private boolean isSettingsButtonPressed = false;
+
     private boolean showNicknameWarning = false;
     private float nicknameWarningTimer = 0;
     private final BitmapFont warningFont;
@@ -64,6 +67,7 @@ public class CreateGameView {
 
         backgroundTexture = new Texture("gui/Backgrounds/Background1.png");
         backBtnTexture = new Texture("gui/Buttons/BackButton.png");
+        settingsBtnTexture = new Texture("gui/Buttons/SettingsButton.png");
         titleTexture = new Texture("gui/Titles/CreateGameTitle.png");
         plainBtnTexture = new Texture("gui/Buttons/PlainButton.png");
         easyBtnTexture = new Texture("gui/Buttons/EasyButton.png");
@@ -148,6 +152,11 @@ public class CreateGameView {
         backBtnX = 15;
         backBtnY = main.HEIGHT - backBtnHeight - 10;
 
+        settingsBtnWidth = main.WIDTH * 0.09f;
+        settingsBtnHeight = settingsBtnTexture.getHeight() * (settingsBtnWidth / settingsBtnTexture.getWidth()) - 10;
+        settingsBtnX = main.WIDTH - settingsBtnWidth - 10;
+        settingsBtnY = main.HEIGHT - settingsBtnHeight - 5;
+
         // Rectangle bounds
         createBtnBound = new Rectangle(createBtnX, createBtnY, createBtnWidth, createBtnHeight);
         backBtn = new Rectangle(backBtnX, backBtnY, backBtnWidth, backBtnHeight);
@@ -219,12 +228,19 @@ public class CreateGameView {
         batch.draw(createBtnTexture, createBtnX, createBtnY, createBtnWidth, createBtnHeight);
         batch.setColor(buttonNormalColor);
 
+        // Back and settings-buttons
         if (isBackButtonPressed) {
             batch.setColor(buttonSelectedColor);
         } else {
             batch.setColor(buttonNormalColor);
         }
         batch.draw(backBtnTexture, backBtnX, backBtnY, backBtnWidth, backBtnHeight);
+        if (isSettingsButtonPressed) {
+            batch.setColor(buttonSelectedColor);
+        } else {
+            batch.setColor(buttonNormalColor);
+        }
+        batch.draw(settingsBtnTexture, settingsBtnX, settingsBtnY, settingsBtnWidth, settingsBtnHeight);
         batch.setColor(buttonNormalColor);
 
         if (showNicknameWarning) {
@@ -256,6 +272,7 @@ public class CreateGameView {
         backgroundTexture.dispose();
         titleTexture.dispose();
         backBtnTexture.dispose();
+        settingsBtnTexture.dispose();
         plainBtnTexture.dispose();
         easyBtnTexture.dispose();
         mediumBtnTexture.dispose();
@@ -282,6 +299,10 @@ public class CreateGameView {
         return stage;
     }
 
+    public String generatePin() {
+        return "1235";
+    }
+
     // Add getters for button bounds so the controller can use them
     public Rectangle getBackBtnBound() { return backBtn; }
     public String getNickname() { return nicknameField.getText(); }
@@ -293,6 +314,10 @@ public class CreateGameView {
     public Rectangle getSingleBtnBound() { return singleBtnBound; }
     public Rectangle getMultiBtnBound() { return multiBtnBound; }
     public Rectangle getCreateBtnBound() { return createBtnBound; }
+
+    public String getPin() {
+      return generatePin();
+    }
 
     public String getSelectedMode() {
         return selectedMode;
@@ -317,4 +342,12 @@ public class CreateGameView {
     public void setBackButtonPressed(boolean pressed){
         this.isBackButtonPressed = pressed;
     }
+
+    public void setSettingsButtonPressed(boolean pressed){
+        this.isSettingsButtonPressed = pressed;
+    }
+
+
+
+
 }

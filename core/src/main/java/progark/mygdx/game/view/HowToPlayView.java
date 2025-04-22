@@ -14,24 +14,21 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import progark.mygdx.game.main;
 
 public class HowToPlayView {
-    private Texture backgroundTexture;
-    private Texture tutorialTitleTexture;
-    private Texture settingsButtonTexture;
-    private Texture backButtonTexture;
-    private Rectangle settingsButtonBounds;
-    private Rectangle backButtonBounds;
     private BitmapFont font;
-    private Texture gameStartTexture, guessTexture, responseTexture, youWinTexture;
+    private Texture backgroundTexture, tutorialTitleTexture, settingsButtonTexture, backButtonTexture, gameStartTexture, guessTexture, responseTexture, youWinTexture;
     private Texture nextButtonTexture;
 
-    private Rectangle nextButtonBounds;
+    private Rectangle settingsButtonBounds, backButtonBounds, nextButtonBounds;
 
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
+
     private OrthographicCamera camera;
+
     private Stage stage;
     private Texture[] tutorialImages;
     private int currentSlide = 0;
+
     private final Color buttonNormalColor = new Color(1, 1, 1, 1);
     private final Color buttonSelectedColor = new Color(0.6f, 0.6f, 0.6f, 1);
 
@@ -148,12 +145,15 @@ public class HowToPlayView {
     public Rectangle getBackButtonBounds() {
         return backButtonBounds;
     }
-    public Rectangle getSettingsButtonBounds() {
-        return settingsButtonBounds;
-    }
+
     public void setBackButtonPressed(boolean pressed){
         this.isBackButtonPressed = pressed;
     }
+
+    public Rectangle getSettingsButtonBounds() {
+        return settingsButtonBounds;
+    }
+
     public void setSettingsButtonPressed(boolean pressed){
         this.isSettingsButtonPressed = pressed;
     }
@@ -171,8 +171,6 @@ public class HowToPlayView {
     public void dispose() {
         backgroundTexture.dispose();
         settingsButtonTexture.dispose();
-        tutorialTitleTexture.dispose();
-        backButtonTexture.dispose();
     }
 
     public Stage getStage(){

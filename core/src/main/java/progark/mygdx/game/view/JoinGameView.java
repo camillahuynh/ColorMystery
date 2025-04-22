@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import progark.mygdx.game.main;
@@ -32,9 +31,6 @@ public class JoinGameView{
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
     private String errorMessage = "";
-    private boolean showNicknameWarning = false;
-    private float nicknameWarningTimer = 0;
-    private final BitmapFont warningFont;
 
 
     public JoinGameView(OrthographicCamera camera){
@@ -52,8 +48,6 @@ public class JoinGameView{
         plainButtonTexture = new Texture("gui/Buttons/PlainButton.png");
         settingsTexture = new Texture("gui/Buttons/SettingsButton.png");
         backButtonTexture = new Texture("gui/Buttons/BackButton.png");
-        warningFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
-        warningFont.getData().setScale(2f);
 
         settingsBtnWidth = main.WIDTH * 0.09f;
         settingsBtnHeight = settingsTexture.getHeight() * (settingsBtnWidth / settingsTexture.getWidth()) -10;
@@ -188,18 +182,6 @@ public class JoinGameView{
             errorFont.draw(batch, errorMessage, errorX, errorY);
             errorFont.setColor(Color.WHITE);
         }
-        if (showNicknameWarning) {
-            nicknameWarningTimer -= Gdx.graphics.getDeltaTime();
-            if (nicknameWarningTimer <= 0) {
-                showNicknameWarning = false;
-            } else {
-                String warning = "YOU NEED A NICKNAME";
-                GlyphLayout layout = new GlyphLayout(warningFont, warning);
-                float x = (main.WIDTH - layout.width) / 2f;
-                float y = joinButtonY + joinButtonHeight + 60;
-                warningFont.draw(batch, layout, x, y);
-            }
-        }
 
 
         batch.end();
@@ -209,17 +191,7 @@ public class JoinGameView{
 
     public void dispose() {
         backgroundTexture.dispose();
-        joinButtonTexture.dispose();
-        nicknameTexture.dispose();
-        backButtonTexture.dispose();
-        pinTexture.dispose();
-        plainButtonTexture.dispose();
-        settingsTexture.dispose();
         stage.dispose();
-    }
-    public void triggerNicknameWarning() {
-        showNicknameWarning = true;
-        nicknameWarningTimer = 2f;
     }
 
     public Stage getStage(){
@@ -233,18 +205,22 @@ public class JoinGameView{
     public Rectangle getBackButtonBounds(){
         return this.backButtonBounds;
     }
+
     public Rectangle getSettingsButtonBounds(){
         return this.settingsButtonBounds;
     }
+
     public Rectangle getJoinGameBounds(){
         return this.joinGameBounds;
     }
+
     public String getNickname(){
         return this.nicknameField.getText();
     }
     public String getPin(){
         return this.pinField.getText();
     }
+
     public boolean isNicknameEntered(){
         return !nicknameField.getText().trim().isEmpty();
     }
@@ -254,13 +230,17 @@ public class JoinGameView{
     public void setErrorMessage(String message) {
         this.errorMessage = message;
     }
+
     public void setJoinButtonPressed(boolean pressed) {
         isJoinBtnPressed = pressed;
     }
+
     public void setSettingsButtonPressed(boolean pressed) {
         isSettingsButtonPressed = pressed;
     }
+
     public void setBackButtonPressed(boolean pressed) {
         isBackButtonPressed = pressed;
     }
+
 }
