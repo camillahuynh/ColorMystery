@@ -1,5 +1,7 @@
 # ColorMystery
 
+*Unfortunately we ran out of time and the master-branch does not have a working multiplayermode. A fair bit of the functionality can be seen in branch 131-add-multiplayer-functionality. We hope you enjoy our almost-finished game :D*
+
 The game concept of ColorMystery is based on the board game Mastermind. 
 Players use logic and strategic guessing to uncover a hidden color combination. 
 The goal is to guess the pattern with the fewest attempts.
