@@ -1,7 +1,6 @@
 package progark.mygdx.game.view;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -77,13 +76,11 @@ public class JoinLobbyView {
         batch.draw(lobbyTitleTexture, titleX, titleY, titleWidth, titleHeight);
 
         // Text: "Waiting for host to start game"
-        BitmapFont waitingFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
-        waitingFont.getData().setScale(2.5f);
-        waitingFont.setColor(new Color(0xED2C85FF));
+        font.getData().setScale(2.5f);
         String waitingText = "Waiting for host to start game";
-        float waitingTextX = (main.WIDTH) / 10f;
+        float waitingTextX = (main.WIDTH) / 10;
         float waitingTextY = titleY - 20;
-        waitingFont.draw(batch, waitingText, waitingTextX, waitingTextY);
+        font.draw(batch, waitingText, waitingTextX, waitingTextY);
 
         // Size and placing of settingsbutton
         float settingsButtonWidth = main.WIDTH * 0.09f;
@@ -159,14 +156,11 @@ public class JoinLobbyView {
     }
 
     public void dispose() {
-        backgroundTexture.dispose();
         exitButtonTexture.dispose();
         settingsButtonTexture.dispose();
         pinTextTexture.dispose();
         playersTextTexture.dispose();
-        lobbyTitleTexture.dispose();
         font.dispose();
-        stage.dispose();
     }
 
     public Stage getStage(){
