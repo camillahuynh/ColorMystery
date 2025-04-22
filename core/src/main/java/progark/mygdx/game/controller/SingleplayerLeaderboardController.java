@@ -22,7 +22,7 @@ public class SingleplayerLeaderboardController extends AbstractLeaderboardContro
             Gdx.app.postRunnable(() -> {
                 if (leaderBoardView != null) {
                     leaderBoardView.setMap(playerScores);
-                    System.out.println("Singleplayer Scores: " + playerScores);
+                    System.out.println("Singleplayer Scores i controller: " + playerScores);
                 }
             });
         }, () -> {

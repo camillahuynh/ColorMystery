@@ -15,7 +15,7 @@ public class MultiplayerLeaderboardController extends AbstractLeaderboardControl
     public MultiplayerLeaderboardController(MultiplayerLeaderboardViewState leaderboardState, GameContext context) {
         super(leaderboardState, context);
         this.state = leaderboardState;
-        this.pin = pin;
+        this.pin = context.getGame().getPin();
     }
 
     public void loadScores() {

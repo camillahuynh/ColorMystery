@@ -20,6 +20,8 @@ import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
+import progark.mygdx.game.state.viewstates.MultiplayerLeaderboardViewState;
+import progark.mygdx.game.state.viewstates.SingleplayerLeaderboardViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.GameView;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
@@ -51,6 +53,7 @@ public class GameController extends InputAdapter {
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
         this.gameView = new GameView(gameState.getCamera(), game);
+        context.getFirebaseInterface().createGame(game.getPin(), game);
 
         Gdx.input.setInputProcessor(this);
 
@@ -116,8 +119,21 @@ public class GameController extends InputAdapter {
 
         if (gameView.getNextBtnBounds() != null && gameView.getNextBtnBounds().contains(touchPos.x, touchPos.y)) {
             Gdx.app.log("Popup", "Next button clicked");
-            // TODO: Redirect to leaderboard
-            return true;
+            if (context.getGame().getSingleplayer()) {
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        gameState.getStateManager().setState(new SingleplayerLeaderboardViewState(context));
+                    }
+                }, 0.2f);
+            } else {
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        gameState.getStateManager().setState(new MultiplayerLeaderboardViewState(context));
+                    }
+                }, 0.2f);
+            }
         }
 
         if (gameView.getCrossBtnBounds().contains(touchPos.x, touchPos.y)) {

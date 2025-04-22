@@ -20,7 +20,7 @@ public class SingleplayerLeaderboardViewState extends BaseViewState {
 
     @Override
     public void enter() {
-        System.out.println("Entered MultiplayerLeaderboardViewState");
+        System.out.println("Entered SingleplayerLeaderboardViewState");
         controller.loadScores();
     }
 

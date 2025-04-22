@@ -30,7 +30,6 @@ public class LeaderBoardView {
     private ScrollPane scrollPane;
     private Table scoresTable;
     private Skin skin;
-    private Map<String, Integer> playerScoresMap;
     private Rectangle exitButtonBounds;
     private Boolean isExitButtonPressed = false;
     private Stage stage;
@@ -119,8 +118,8 @@ public class LeaderBoardView {
     }
 
     public void setMap(Map<String, Integer> playerScores) {
-        this.playerScoresMap = playerScores;
         scoresTable.clearChildren();
+        System.out.println("Playerscores hentet fra databasen:" + playerScores);
 
         List<Map.Entry<String, Integer>> sortedScores = new ArrayList<>(playerScores.entrySet());
         sortedScores.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));

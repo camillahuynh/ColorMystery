@@ -223,6 +223,7 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
             for (DataSnapshot playerSnapshot : dataSnapshot.getChildren()) {
                 String playerName = playerSnapshot.getKey();
                 Integer score = playerSnapshot.child("score").getValue(Integer.class);
+                System.out.println(playerName + score);
                 if (playerName != null && score != null) {
                     scores.put(playerName, score);
                 }
