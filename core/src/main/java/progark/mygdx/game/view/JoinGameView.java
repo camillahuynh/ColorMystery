@@ -191,6 +191,12 @@ public class JoinGameView{
 
     public void dispose() {
         backgroundTexture.dispose();
+        joinButtonTexture.dispose();
+        nicknameTexture.dispose();
+        backButtonTexture.dispose();
+        pinTexture.dispose();
+        plainButtonTexture.dispose();
+        settingsTexture.dispose();
         stage.dispose();
     }
 
@@ -205,22 +211,18 @@ public class JoinGameView{
     public Rectangle getBackButtonBounds(){
         return this.backButtonBounds;
     }
-
     public Rectangle getSettingsButtonBounds(){
         return this.settingsButtonBounds;
     }
-
     public Rectangle getJoinGameBounds(){
         return this.joinGameBounds;
     }
-
     public String getNickname(){
         return this.nicknameField.getText();
     }
     public String getPin(){
         return this.pinField.getText();
     }
-
     public boolean isNicknameEntered(){
         return !nicknameField.getText().trim().isEmpty();
     }
@@ -230,17 +232,13 @@ public class JoinGameView{
     public void setErrorMessage(String message) {
         this.errorMessage = message;
     }
-
     public void setJoinButtonPressed(boolean pressed) {
         isJoinBtnPressed = pressed;
     }
-
     public void setSettingsButtonPressed(boolean pressed) {
         isSettingsButtonPressed = pressed;
     }
-
     public void setBackButtonPressed(boolean pressed) {
         isBackButtonPressed = pressed;
     }
-
 }

@@ -156,11 +156,14 @@ public class JoinLobbyView {
     }
 
     public void dispose() {
+        backgroundTexture.dispose();
         exitButtonTexture.dispose();
         settingsButtonTexture.dispose();
         pinTextTexture.dispose();
         playersTextTexture.dispose();
+        lobbyTitleTexture.dispose();
         font.dispose();
+        stage.dispose();
     }
 
     public Stage getStage(){

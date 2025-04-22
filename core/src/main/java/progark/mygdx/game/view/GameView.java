@@ -357,5 +357,6 @@ public class GameView {
         blackKeyPegTexture.dispose();
         whiteKeyPegTexture.dispose();
         font.dispose();
+        stage.dispose();
     }
 }

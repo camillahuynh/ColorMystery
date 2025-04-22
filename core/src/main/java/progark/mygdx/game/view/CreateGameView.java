@@ -282,10 +282,6 @@ public class CreateGameView {
         return stage;
     }
 
-    public String generatePin() {
-        return "1235";
-    }
-
     // Add getters for button bounds so the controller can use them
     public Rectangle getBackBtnBound() { return backBtn; }
     public String getNickname() { return nicknameField.getText(); }
@@ -297,10 +293,6 @@ public class CreateGameView {
     public Rectangle getSingleBtnBound() { return singleBtnBound; }
     public Rectangle getMultiBtnBound() { return multiBtnBound; }
     public Rectangle getCreateBtnBound() { return createBtnBound; }
-
-    public String getPin() {
-      return generatePin();
-    }
 
     public String getSelectedMode() {
         return selectedMode;

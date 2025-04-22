@@ -62,7 +62,6 @@ public class JoinGameController{
                         @Override
                         public void run() {
                             joinGameView.setJoinButtonPressed(false);
-                            //state.getStateManager().setState(new LobbyState(state.getStateManager(), _FBIC));
                         }
                     }, 0.2f);
                     String nickname = joinGameView.getNickname();

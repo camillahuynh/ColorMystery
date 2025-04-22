@@ -19,6 +19,7 @@ public class HowToPlayController {
 
     public HowToPlayController(HowToPlayViewState state, GameContext context) {
         this.state = state;
+        this.context = context;
         this.howToPlayView = new HowToPlayView(state.getCamera());
     }
 
@@ -53,6 +54,7 @@ public class HowToPlayController {
     public void update(float dt) {
         handleInput();
     }
+
     public void render(SpriteBatch sb) {
         howToPlayView.render(sb);
     }

@@ -16,17 +16,12 @@ public class HowToPlayView {
     private Texture tutorialTitleTexture;
     private Texture settingsButtonTexture;
     private Texture backButtonTexture;
-
     private Rectangle settingsButtonBounds;
     private Rectangle backButtonBounds;
-
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
-
     private OrthographicCamera camera;
-
     private Stage stage;
-
     private final Color buttonNormalColor = new Color(1, 1, 1, 1);
     private final Color buttonSelectedColor = new Color(0.6f, 0.6f, 0.6f, 1);
 
@@ -94,15 +89,12 @@ public class HowToPlayView {
     public Rectangle getBackButtonBounds() {
         return backButtonBounds;
     }
-
-    public void setBackButtonPressed(boolean pressed){
-        this.isBackButtonPressed = pressed;
-    }
-
     public Rectangle getSettingsButtonBounds() {
         return settingsButtonBounds;
     }
-
+    public void setBackButtonPressed(boolean pressed){
+        this.isBackButtonPressed = pressed;
+    }
     public void setSettingsButtonPressed(boolean pressed){
         this.isSettingsButtonPressed = pressed;
     }
@@ -110,6 +102,8 @@ public class HowToPlayView {
     public void dispose() {
         backgroundTexture.dispose();
         settingsButtonTexture.dispose();
+        tutorialTitleTexture.dispose();
+        backButtonTexture.dispose();
     }
 
     public Stage getStage(){
