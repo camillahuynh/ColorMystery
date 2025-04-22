@@ -14,15 +14,15 @@ The goal is to guess the pattern with the fewest attempts.
 
 ### Core
 
-- `core/main/java/progark.mygdx.game/controller`: Contains all the controllers, responsible for handling user input and updating the model or view accordingly
-- `core/main/java/progark.mygdx.game/manager`: Contains game-level managers that coordinate different aspects of the application
-- `core/main/java/progark.mygdx.game/model`: Model classes that encapsulate the game’s business logic and data
-- `core/main/java/progark.mygdx.game/model/mode`: Contains classes that encapsulate difficulty strategies
-- `core/main/java/progark.mygdx.game/model/pegcombination`: Houses the game-specific data structures
-- `core/main/java/progark.mygdx.game/networking`: Contains the interface FirebaseInterface.java
-- `core/main/java/progark.mygdx.game/state/modelstates`: Defines states related to the game model
-- `core/main/java/progark.mygdx.game/state/viewstates`: Defines view/UI states — each state corresponds to a screen in the app
-- `core/main/java/progark.mygdx.game/view`: Contains the view layer components, which display the current state of the model to the user
+- `core/main/java/progark.mygdx.game/controller`: Contains all the controllers, responsible for handling user input and updating the model or view accordingly.
+- `core/main/java/progark.mygdx.game/manager`: Contains game-level managers that coordinate different aspects of the application.
+- `core/main/java/progark.mygdx.game/model`: Model classes that encapsulate the game’s business logic and data.
+- `core/main/java/progark.mygdx.game/model/mode`: Contains classes that encapsulate difficulty strategies.
+- `core/main/java/progark.mygdx.game/model/pegcombination`: Houses the game-specific data structures.
+- `core/main/java/progark.mygdx.game/networking`: Contains the interface FirebaseInterface.java.
+- `core/main/java/progark.mygdx.game/state/modelstates`: Defines states related to the game model.
+- `core/main/java/progark.mygdx.game/state/viewstates`: Defines view/UI states — each state corresponds to a screen in the app.
+- `core/main/java/progark.mygdx.game/view`: Contains the view layer components, which display the current state of the model to the user.
 
 
 ## Instructions for compilation and execution
