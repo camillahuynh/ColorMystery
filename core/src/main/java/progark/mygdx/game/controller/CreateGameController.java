@@ -69,6 +69,12 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
+                String nickname = createGameView.getNickname().trim();
+                if (nickname.isEmpty()) {
+                    Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
+                    createGameView.triggerNicknameWarning();
+                    return;
+                }
                 createGameView.setCreateGamePressed(true);
                 Timer.schedule(new Timer.Task() {
                     @Override
@@ -106,11 +112,6 @@ public class CreateGameController {
                         }
                     }
                 }, 0.2f);
-
-                String nickname = createGameView.getNickname().trim();
-                if (nickname.isEmpty()) {
-                    createGameView.triggerNicknameWarning();
-                }
             }
         }
     }
