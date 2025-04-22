@@ -53,12 +53,6 @@ public class CreateGameController {
                 }, 0.2f);
             }
 
-            if (createGameView.getTimeBtnBound().contains(touchPos.x, touchPos.y)) {
-                createGameView.setSelectedMode("time");
-            }
-            if (createGameView.getClassicBtnBound().contains(touchPos.x, touchPos.y)) {
-                createGameView.setSelectedMode("classic");
-            }
             if (createGameView.getEasyBtnBound().contains(touchPos.x, touchPos.y)) {
                 createGameView.setSelectedMode("easy");
             }
@@ -75,53 +69,48 @@ public class CreateGameController {
                 createGameView.setSelectedPlayer("multi");
             }
             if (createGameView.getCreateBtnBound().contains(touchPos.x, touchPos.y)) {
-                String nickname = createGameView.getNickname().trim();
-                if (nickname.isEmpty()) {
-                    Gdx.app.log("CREATE_GAME", "Nickname is required to start the game.");
-                    createGameView.triggerNicknameWarning();
-                    return;
-                }
                 createGameView.setCreateGamePressed(true);
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run() {
-                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                        createGameView.setCreateGamePressed(false);
+
+                        // Select game mode
+                        switch (createGameView.getSelectedMode()) {
+                            case "easy":
+                                selectedMode = new EasyMode();
+                                break;
+                            case "medium":
+                                selectedMode = new MediumMode();
+                                break;
+                            case "hard":
+                                selectedMode = new HardMode();
+                                break;
+                            default:
+                                selectedMode = new EasyMode(); // fallback
+                        }
+
+                        game = new Game(selectedMode);
+                        player = new Player();
+                        player.setName(createGameView.getNickname());
+                        board = new DecodingBoard(game, player);
+                        game.addDecodingBoard(board);
+                        context.setGame(game);
+
+                        if (createGameView.getSelectedPlayer().equals("multi")) {
+                            game.setSingleplayer(false);
+                            state.getStateManager().setState(new LobbyViewState(context));
+                        } else {
+                            game.setSingleplayer(true);
+                            state.getStateManager().setState(new GamePlayViewState(context, selectedMode, player));
+                        }
                     }
                 }, 0.2f);
-                switch (createGameView.getSelectedMode()) {
-                    case "easy":
-                        selectedMode = new EasyMode();
-                        break;
-                    case "medium":
-                        selectedMode = new MediumMode();
-                        break;
-                    case "hard":
-                        selectedMode = new HardMode();
-                        break;
-                    default:
-                        selectedMode = new EasyMode(); // fallback
-                }
-                System.out.println(createGameView.getNickname());
-                System.out.println(createGameView.getPin());
-                System.out.println(createGameView.getSelectedMode());
-                System.out.println(createGameView.getSelectedMode());
-                System.out.println(createGameView.getSelectedPlayer());
-                game = new Game(selectedMode);
-                player = new Player();
-                player.setName(createGameView.getNickname());
-                board = new DecodingBoard(game, player);
-                game.addDecodingBoard(board);
-                if (createGameView.getSelectedPlayer().equals("multi")){
-                    game.setSingleplayer(false);
-                    context.setGame(game);
-                    state.getStateManager().setState(new LobbyViewState(context));
-                }
-                if (createGameView.getSelectedPlayer().equals("single")) {
-                    game.setSingleplayer(true);
-                    context.setGame(game);
-                    state.getStateManager().setState(new GamePlayViewState(context, selectedMode, player));
-                }
 
+                String nickname = createGameView.getNickname().trim();
+                if (nickname.isEmpty()) {
+                    createGameView.triggerNicknameWarning();
+                }
             }
         }
     }
