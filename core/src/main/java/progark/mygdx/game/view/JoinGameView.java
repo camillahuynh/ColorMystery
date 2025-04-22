@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.GL20;
 import progark.mygdx.game.main;
@@ -31,6 +32,9 @@ public class JoinGameView{
     private boolean isSettingsButtonPressed = false;
     private boolean isBackButtonPressed = false;
     private String errorMessage = "";
+    private boolean showNicknameWarning = false;
+    private float nicknameWarningTimer = 0;
+    private final BitmapFont warningFont;
 
 
     public JoinGameView(OrthographicCamera camera){
@@ -48,6 +52,8 @@ public class JoinGameView{
         plainButtonTexture = new Texture("gui/Buttons/PlainButton.png");
         settingsTexture = new Texture("gui/Buttons/SettingsButton.png");
         backButtonTexture = new Texture("gui/Buttons/BackButton.png");
+        warningFont = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
+        warningFont.getData().setScale(2f);
 
         settingsBtnWidth = main.WIDTH * 0.09f;
         settingsBtnHeight = settingsTexture.getHeight() * (settingsBtnWidth / settingsTexture.getWidth()) -10;
@@ -182,6 +188,18 @@ public class JoinGameView{
             errorFont.draw(batch, errorMessage, errorX, errorY);
             errorFont.setColor(Color.WHITE);
         }
+        if (showNicknameWarning) {
+            nicknameWarningTimer -= Gdx.graphics.getDeltaTime();
+            if (nicknameWarningTimer <= 0) {
+                showNicknameWarning = false;
+            } else {
+                String warning = "YOU NEED A NICKNAME";
+                GlyphLayout layout = new GlyphLayout(warningFont, warning);
+                float x = (main.WIDTH - layout.width) / 2f;
+                float y = joinButtonY + joinButtonHeight + 60;
+                warningFont.draw(batch, layout, x, y);
+            }
+        }
 
 
         batch.end();
@@ -198,6 +216,10 @@ public class JoinGameView{
         plainButtonTexture.dispose();
         settingsTexture.dispose();
         stage.dispose();
+    }
+    public void triggerNicknameWarning() {
+        showNicknameWarning = true;
+        nicknameWarningTimer = 2f;
     }
 
     public Stage getStage(){
