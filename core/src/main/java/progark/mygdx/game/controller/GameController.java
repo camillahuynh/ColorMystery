@@ -20,6 +20,7 @@ import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
+import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.GameView;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
@@ -121,13 +122,16 @@ public class GameController extends InputAdapter {
         }
 
         if (gameView.getCrossBtnBounds().contains(touchPos.x, touchPos.y)) {
+            gameView.setCrossBtnPressed(true);
             Gdx.app.log("GAME_VIEW", "Cross button clicked. Returning to StartMenuViewState.");
             Timer.schedule(new Timer.Task() {
                 @Override
                 public void run() {
+                    gameView.setCrossBtnPressed(false);
                     gameState.getStateManager().setState(new StartMenuViewState(context));
                 }
             }, 0.2f);
+            return true;
 
         }
 

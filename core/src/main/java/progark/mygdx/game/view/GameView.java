@@ -65,6 +65,7 @@ public class GameView {
 
     private boolean showWinPopup = false;
     private boolean showLosePopup = false;
+    private boolean isCrossBtnPressed = false;
 
     public GameView(OrthographicCamera camera, Game game) {
         this.camera = camera;
@@ -140,7 +141,13 @@ public class GameView {
 
         batch.draw(backgroundTexture, 0, 0, main.WIDTH, main.HEIGHT);
         batch.draw(colorMysteryLogo, 30, main.HEIGHT * 0.87f, main.WIDTH - 50, main.HEIGHT / 14);
+        if (isCrossBtnPressed) {
+            batch.setColor(new Color(0.6f, 0.6f, 0.6f, 1f)); // Pressed color (dimmed)
+        } else {
+            batch.setColor(Color.WHITE);
+        }
         batch.draw(crossBtnTexture, crossBtnX, crossBtnY, crossBtnWidth, crossBtnHeight);
+        batch.setColor(Color.WHITE);
 
         crossBtnBounds = new Rectangle(crossBtnX, crossBtnY, crossBtnWidth, crossBtnHeight);
     }
@@ -334,6 +341,9 @@ public class GameView {
     }
     public void setShowWinPopup(boolean show) { this.showWinPopup = show; }
     public void setShowLosePopup(boolean show) { this.showLosePopup = show; }
+    public void setCrossBtnPressed(boolean pressed) {
+        this.isCrossBtnPressed = pressed;
+    }
 
     public float getGuessButtonX() { return guessButtonX; }
     public float getGuessButtonY() { return guessButtonY; }
