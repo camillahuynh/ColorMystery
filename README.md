@@ -36,8 +36,13 @@ Instructions on how to install, compile and execute:
 - A **leaderboard** will be presented after each game
 - To turn off/on music or color blind mode, click the settings button
 
-### Gameplay
+### General rules
+*The game will give feedback after each guess*
 
+- **Black peg**: One of the guessed pegs is the correct color **and** in the correct position
+- **White peg**: One of the guessed pegs is the correct color but **in the wrong position**
+- **No peg**: The color does not appear in the secret code
+- The feedback pegs do not correspond to the position of the colored pegs
 
 
 
