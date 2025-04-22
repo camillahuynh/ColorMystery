@@ -15,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -58,7 +57,7 @@ public class LeaderBoardView {
         scoresTable = new Table();
         scoresTable.top();
         scoresTable.pad(5);
-        scoresTable.defaults().pad(8).left();
+        scoresTable.defaults().pad(10).left();
 
         scrollPane = new ScrollPane(scoresTable);
         scrollPane.setScrollingDisabled(true, false);
