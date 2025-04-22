@@ -47,14 +47,14 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
         if (!game.getPlayers().isEmpty()) {
             Player host = game.getPlayers().get(0);
 
-            // Set host object
+            // Host object
             Map<String, Object> hostData = new HashMap<>();
             hostData.put("name", host.getName());
             hostData.put("score", host.getScore());
             hostData.put("isColorblind", host.getIsColorblind());
             gameData.put("host", hostData);
 
-            // Set players/{hostName}
+            // Player object
             Map<String, Object> players = new HashMap<>();
             Map<String, Object> playerData = new HashMap<>();
             playerData.put("score", host.getScore());
@@ -107,7 +107,6 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
 
                 playerRef.setValue(playerData)
                     .addOnSuccessListener(aVoid -> {
-                        Log.d("FIREBASE", player.getName() + " joined the lobby with PIN: " + pin);
                         onSuccess.run();
                     })
                     .addOnFailureListener(e -> {
@@ -157,25 +156,21 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (!snapshot.exists()) {
                     Log.w("FIREBASE", "Attempted to update game state of a non-existing lobby with PIN: " + pin);
-                    //onFail.run();
                     return;
                 }
                 // Update the status field
                 gameRef.child("status").setValue(status)
                         .addOnSuccessListener(aVoid -> {
                             Log.d("FIREBASE", "Game state updated to: " + status);
-                            //onSuccess.run();
                         })
                         .addOnFailureListener(e -> {
                             Log.e("FIREBASE", "Failed to update game state", e);
-                            //onFail.run();
                         });
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("FIREBASE", "Database error while updating game state", error.toException());
-                //onFail.run();
             }
         });
     }
