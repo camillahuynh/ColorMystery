@@ -94,8 +94,6 @@ public class HowToPlayView {
             batch.draw(nextButtonTexture, nextBtnX, nextBtnY, nextBtnWidth, nextBtnHeight);
 
             nextButtonBounds = new Rectangle(nextBtnX, nextBtnY, nextBtnWidth, nextBtnHeight);
-        } else {
-            nextButtonBounds = null;
         }
 
         String[] tutorialTexts = {
