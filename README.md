@@ -23,14 +23,20 @@ Instructions on how to install, compile and execute:
 9. The game will build and launch on the emulator
 
 ## How to play
-*On the home page:*
 - **Join a game** by clicking "Join Game", enter a nickname and PIN received by host, click "Join"
 - **Create a new game** by clicking "New Game", choose the desired level and mode, click "Create Game"
+- When choosing "Single Player", you will enter the game directly after clicking "Create Game"
 - For **instructions** on how to play, click "Tutorial"
+- When all players has entered the lobby the **host** can click "Start Game"
+- When choosing "Multiplayer", all the players will have to solve the same pattern, the player with fewest attempts win
+- Click on the desired color peg to put on board
+- When all the empty holes are filled out, click the "Guess" button to guess
+- To change the color of a selected peg, first click on the peg you want to modify, then click on the new color you want to apply
+- The score is based on how few attempts the player uses
+- A **leaderboard** will be presented after each game
+- To turn off/on music or color blind mode, click the settings button
 
-
-*In the waiting lobby:*
-- 
+### Gameplay
 
 
 
