@@ -27,6 +27,8 @@ Instructions on how to install, compile and execute:
 - **Join a game** by clicking "Join Game", enter a nickname and PIN received by host, click "Join"
 - **Create a new game** by clicking "New Game", choose the desired level and mode, click "Create Game"
 - For **instructions** on how to play, click "Tutorial"
+
+
 *In the waiting lobby:*
 - 
 
