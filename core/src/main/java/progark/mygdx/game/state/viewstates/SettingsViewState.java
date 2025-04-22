@@ -14,7 +14,7 @@ public class SettingsViewState extends BaseViewState {
 
     public SettingsViewState(GameContext context) {
         super(context);
-        this.controller = new SettingsController(this);
+        this.controller = new SettingsController(this, context);
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
     }
     @Override

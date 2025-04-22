@@ -2,6 +2,7 @@ package progark.mygdx.game.controller;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.view.SettingsView;
@@ -16,10 +17,13 @@ import progark.mygdx.game.manager.MusicManager;
 public class SettingsController {
     private SettingsView settingsView;
     private SettingsViewState state;
+    private GameContext context;
 
-    public SettingsController(SettingsViewState state) {
+    public SettingsController(SettingsViewState state, GameContext context) {
         this.state = state;
+        this.context = context;
         this.settingsView = new SettingsView(state.getCamera());
+        settingsView.setColorBlind(context.getColorBlindManager().isColorBlindOn());
         Gdx.input.setInputProcessor(settingsView.getStage());
     }
 
@@ -36,6 +40,7 @@ public class SettingsController {
 
             if (settingsView.getToggleColorBlindBounds().contains(touchPosition.x, touchPosition.y)) {
                 settingsView.toggleColorBlind();
+                context.getColorBlindManager().setColorBlindOn(!context.getColorBlindManager().isColorBlindOn());
                 System.out.println("Colorblind mode changed."); // placeholder for colorblind mode handling
             }
 

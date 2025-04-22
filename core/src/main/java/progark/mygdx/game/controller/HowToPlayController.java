@@ -21,6 +21,7 @@ public class HowToPlayController {
         this.state = state;
         this.context = context;
         this.howToPlayView = new HowToPlayView(state.getCamera());
+        this._FBIC = _FBIC;
     }
 
     public void handleInput() {
@@ -47,6 +48,9 @@ public class HowToPlayController {
                         howToPlayView.setSettingsButtonPressed(false);
                     }
                 }, 0.2f);
+            }
+            if (howToPlayView.getNextButtonBounds().contains(touchPos.x, touchPos.y)){
+                howToPlayView.nextSlide();
             }
         }
     }

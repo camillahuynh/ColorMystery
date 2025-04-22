@@ -34,6 +34,7 @@ public class GameView {
     private final Texture boardTexture;
     private final Texture chooseColorTexture;
     private final Texture[] colorPegs;
+    private final Texture[] colorblindPegs;
     private final Texture blackKeyPegTexture;
     private final Texture whiteKeyPegTexture;
     private final Texture guessBtnTexture;
@@ -66,9 +67,11 @@ public class GameView {
     private boolean showWinPopup = false;
     private boolean showLosePopup = false;
     private boolean isCrossBtnPressed = false;
+    private boolean isColorBlind;
 
     public GameView(OrthographicCamera camera, Game game) {
         this.camera = camera;
+        this.isColorBlind = false;
         camera.setToOrtho(false, main.WIDTH, main.HEIGHT);
         stage = new Stage(new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
@@ -102,9 +105,23 @@ public class GameView {
             new Texture("gui/Pegs/PinkPeg.png")
         };
 
+        colorblindPegs = new Texture[]{
+            new Texture("gui/Pegs/CirclePeg.png"),
+            new Texture("gui/Pegs/TrianglePeg.png"),
+            new Texture("gui/Pegs/SquarePeg.png"),
+            new Texture("gui/Pegs/StarPeg.png"),
+            new Texture("gui/Pegs/HexagonPeg.png"),
+            new Texture("gui/Pegs/PentagonPeg.png"),
+            new Texture("gui/Pegs/HeartPeg.png")
+        };
+
         font = new BitmapFont(Gdx.files.internal("gui/Fonts/jhenghei.fnt"));
         font.getData().setScale(2f);
         font.setColor(Color.WHITE);
+    }
+
+    public void setIsColorBlind(boolean isColorBlind){
+        this.isColorBlind = isColorBlind;
     }
 
     public void setPegRows(List<PegCombination> pegRows) {
@@ -183,7 +200,13 @@ public class GameView {
                         PegInterface pegInterface = pegs.get(col);
                         if (pegInterface instanceof CodePeg) {
                             CodePeg peg = (CodePeg) pegInterface;
-                            Texture pegTexture = getTextureForColor(peg.getColor().getColorName());
+                            Texture pegTexture = null;
+                            if(!isColorBlind){
+                                pegTexture = getTextureForColor(peg.getColor().getColorName());
+                            }
+                            else{
+                                pegTexture = getTextureForColorBlind(peg.getColor().getColorName());
+                            }
                             if (pegTexture != null) {
                                 batch.draw(pegTexture, x, y, codePegHoleSize, codePegHoleSize);
                             }
@@ -269,7 +292,13 @@ public class GameView {
 
         for (int i = 0; i < colorCount; i++) {
             String colorName = availableColorNames.get(i);
-            Texture pegTexture = getTextureForColor(colorName);
+            Texture pegTexture = null;
+            if(isColorBlind){
+                pegTexture = getTextureForColorBlind(colorName);
+            }
+            else{
+                pegTexture = getTextureForColor(colorName);
+            }
             if (pegTexture != null) {
                 float x = startX + i * (codePegHoleSize + spacing);
                 batch.draw(pegTexture, x, y, codePegHoleSize, codePegHoleSize);
@@ -288,6 +317,21 @@ public class GameView {
             case "orange": return colorPegs[4];
             case "purple": return colorPegs[5];
             case "pink": return colorPegs[6];
+            default: return null;
+        }
+    }
+
+    private Texture getTextureForColorBlind(String colorName) {
+        if (colorName == null) return null;
+
+        switch (colorName.toLowerCase()) {
+            case "red": return colorblindPegs[0];
+            case "green": return colorblindPegs[1];
+            case "blue": return colorblindPegs[2];
+            case "yellow": return colorblindPegs[3];
+            case "orange": return colorblindPegs[4];
+            case "purple": return colorblindPegs[5];
+            case "pink": return colorblindPegs[6];
             default: return null;
         }
     }
