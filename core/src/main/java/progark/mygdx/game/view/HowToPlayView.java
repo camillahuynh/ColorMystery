@@ -42,7 +42,7 @@ public class HowToPlayView {
         guessTexture = new Texture("gui/Backgrounds/Guess.png");
         responseTexture = new Texture("gui/Backgrounds/Response.png");
         youWinTexture = new Texture("gui/Backgrounds/YouWin.png");
-        nextButtonTexture = new Texture("gui/Buttons/NextRoundButton.png");
+        nextButtonTexture = new Texture("gui/Buttons/NextBtn.png");
         tutorialImages = new Texture[]{gameStartTexture, guessTexture, responseTexture, youWinTexture};
 
         // Setting up camera
@@ -87,7 +87,7 @@ public class HowToPlayView {
         batch.draw(currentImage, imageX, imageY, imageWidth, imageHeight);
 
         if (currentSlide < tutorialImages.length - 1) {
-            float nextBtnWidth = main.WIDTH * 0.6f;
+            float nextBtnWidth = main.WIDTH * 0.4f;
             float nextBtnHeight = nextButtonTexture.getHeight() * (nextBtnWidth / nextButtonTexture.getWidth());
             float nextBtnX = (main.WIDTH - imageWidth) / 2f;
             float nextBtnY = 100;
