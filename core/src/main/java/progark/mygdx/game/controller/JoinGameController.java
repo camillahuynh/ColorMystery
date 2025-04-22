@@ -69,6 +69,7 @@ public class JoinGameController{
                     String pin = joinGameView.getPin();
                     Player player = new Player();
                     player.setName(nickname);
+                    player.setIsColorblind(context.getColorBlindManager().isColorBlindOn());
 
                     checkPlayerCount(pin, (isFull) -> {
                         if (isFull) {

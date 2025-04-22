@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import progark.mygdx.game.manager.ColorBlindManager;
 import progark.mygdx.game.manager.MusicManager;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -15,6 +16,7 @@ public class main extends ApplicationAdapter {
     public static float HEIGHT;
     private SpriteBatch batch;
     private ViewStateManager viewStateManager;
+    private ColorBlindManager colorBlindManager;
     private FirebaseInterface _FBIC;
 
     public main(FirebaseInterface _FBIC) {
@@ -29,7 +31,8 @@ public class main extends ApplicationAdapter {
         batch = new SpriteBatch();
         MusicManager.getInstance().playMusic();
         viewStateManager = new ViewStateManager();
-        GameContext context = new GameContext(_FBIC, viewStateManager, null);
+        colorBlindManager = new ColorBlindManager();
+        GameContext context = new GameContext(_FBIC, viewStateManager, colorBlindManager,null);
         viewStateManager.setState(new StartMenuViewState(context));
     }
 

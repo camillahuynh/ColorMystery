@@ -1,5 +1,6 @@
 package progark.mygdx.game;
 
+import progark.mygdx.game.manager.ColorBlindManager;
 import progark.mygdx.game.manager.ModelStateManager;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.networking.FirebaseInterface;
@@ -10,10 +11,12 @@ public class GameContext {
     private ViewStateManager viewStateManager;
     private Game game;
     private ModelStateManager modelStateManager;
+    private ColorBlindManager colorBlindManager;
 
-    public GameContext(FirebaseInterface firebaseInterface, ViewStateManager viewStateManager, Game game) {
+    public GameContext(FirebaseInterface firebaseInterface, ViewStateManager viewStateManager, ColorBlindManager colorBlindManager, Game game) {
         this.firebaseInterface = firebaseInterface;
         this.viewStateManager = viewStateManager;
+        this.colorBlindManager = colorBlindManager;
         this.game = game;
 
         if (game != null) {
@@ -41,4 +44,5 @@ public class GameContext {
     public ModelStateManager getModelStateManager() {
         return modelStateManager;
     }
+    public ColorBlindManager getColorBlindManager() {return colorBlindManager; }
 }
