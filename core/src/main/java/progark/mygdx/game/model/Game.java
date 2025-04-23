@@ -41,6 +41,18 @@ public class Game {
         this.localScoreboard = new Scoreboard();
     }
 
+    public void updateGameStatusIsFinished(){
+        boolean allFinished = true;
+        for(DecodingBoard board : decodingBoards){
+            if(board.isSolved()){
+                allFinished = false;
+            }
+        }
+        if(allFinished){
+            setStatus("finished");
+        }
+    }
+
     /**
      * @return the status of the game
      */

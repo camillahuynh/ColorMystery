@@ -136,6 +136,8 @@ public class DecodingBoard {
             }
 
             this.isSolved = solved; // Update game state if fully solved
+            this.player.setFinished(solved);
+            this.game.updateGameStatusIsFinished();
         }
     }
 

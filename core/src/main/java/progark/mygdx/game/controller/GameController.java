@@ -180,8 +180,7 @@ public class GameController extends InputAdapter {
 
             board.addCodePegCombination(completedRow);
 
-            // TODO: Remove later, only for debugging
-            PegCombination lastKeyPegs = board.getKeyPegs().get(board.getKeyPegs().size() - 1);
+            PegCombination lastKeyPegs = board.getLastGuess();
             List<PegInterface> feedbackPegs = lastKeyPegs.getPegCombination();
             StringBuilder feedbackDebug = new StringBuilder("Feedback: ");
             for (PegInterface peg : feedbackPegs) {
@@ -215,19 +214,14 @@ public class GameController extends InputAdapter {
             gameView.setActiveGuessRow(activeGuessRow);
 
             List<PegInterface> keyPegList = lastKeyPegs.getPegCombination();
-            boolean solvedThisTurn = keyPegList.stream()
-                .allMatch(peg ->
-                    peg instanceof KeyPeg &&
-                        ((KeyPeg) peg).getColor() != null &&
-                        ((KeyPeg) peg).getColor().getColorName().equals("black")
-                );
+            boolean solvedThisTurn = board.isSolved();
 
             boolean lastGuessWasWrong = !solvedThisTurn && activeGuessRow >= totalRows;
 
             if (solvedThisTurn || lastGuessWasWrong) {
                 Gdx.app.log("Game", board.isSolved() ? "Solved!" : "Game Over");
 
-                player.setFinished(true);
+                //player.setFinished(true);
                 context.getFirebaseInterface().saveScore(context, player,
                     () -> Gdx.app.log("Firebase", "Score saved for player: " + player.getName()),
                     () -> Gdx.app.error("Firebase", "Failed to save score for player: " + player.getName()));
