@@ -69,6 +69,20 @@ public abstract class Mode {
         return numColors;
     }
 
+    // Static factory method to create the appropriate GameMode object
+    public static Mode createMode(String mode) {
+        switch (mode.toLowerCase()) {
+            case "easy":
+                return new EasyMode();
+            case "medium":
+                return new MediumMode();
+            case "hard":
+                return new HardMode();
+            default:
+                throw new IllegalArgumentException("Unknown game mode: " + mode);
+        }
+    }
+
     /**
      * Override equals() to compare Mode objects properly.
      */

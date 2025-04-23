@@ -16,16 +16,16 @@ import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class Game {
     private List<DecodingBoard> decodingBoards;
-    private final Mode mode;
-    private final PegCombination secretCode;
-    private final CodeGenerator codeGenerator;
-    private final CodeEvaluator codeEvaluator;
+    private Mode mode;
+    private PegCombination secretCode;
+    private CodeGenerator codeGenerator;
+    private CodeEvaluator codeEvaluator;
     private List<String> availableColors;
     private boolean singleplayer;
-    private final String pincode;
+    private String pincode;
     private Player host;
     private String status; // "waiting", "in_progress", "finished"
-    private final Scoreboard localScoreboard;
+    private Scoreboard localScoreboard;
 
     public Game(Mode mode){
         this.host = host;
@@ -40,6 +40,33 @@ public class Game {
         this.pincode = generatePincode();
         this.localScoreboard = new Scoreboard();
     }
+
+    public Game() {
+        this.decodingBoards = new ArrayList<>();
+        this.mode = null; // Firebase will overwrite this if the data contains a valid Mode
+        this.secretCode = null; // Same here – must allow null for Firebase
+        this.codeGenerator = null;
+        this.codeEvaluator = null;
+        this.availableColors = new ArrayList<>();
+        this.singleplayer = false;
+        this.pincode = null;
+        this.host = null;
+        this.status = "waiting";
+        this.localScoreboard = new Scoreboard();
+    }
+
+    public void setMode(Mode mode){
+        this.mode = mode;
+    }
+
+    public void setPincode(String pincode){
+        this.pincode = pincode;
+    }
+
+    public void setSecretCode(PegCombination combination){
+        this.secretCode = combination;
+    }
+
 
     public void updateGameStatusIsFinished(){
         boolean allFinished = true;
@@ -149,6 +176,9 @@ public class Game {
      */
     public PegCombination getSecretCode() {
         return secretCode;
+    }
+    public List<String> getSecretCodeList() {
+        return secretCode.getPegColorCombination();  // Returns a List of String representing the colors
     }
 
     /**

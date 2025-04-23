@@ -27,6 +27,22 @@ public class JoinLobbyController {
         this.pin = pin;
         this.joinLobbyView = new JoinLobbyView(state.getCamera(), pin);
         listenForPlayers();
+        fetchGame();
+    }
+
+    private void fetchGame(){
+        context.getFirebaseInterface().getGame(pin, game -> {
+            Gdx.app.postRunnable(() -> {
+                if (game != null) {
+
+                    System.out.println("Game from joinlobbycontroller:" + game);
+                }
+            });
+        }, () -> {
+            Gdx.app.postRunnable(() -> {
+                System.err.println("Failed joinlobbycontroller ");
+            });
+        });
     }
 
     private void listenForPlayers(){

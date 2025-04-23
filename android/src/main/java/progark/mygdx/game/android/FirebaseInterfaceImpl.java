@@ -20,6 +20,10 @@ import java.util.function.Consumer;
 
 import progark.mygdx.game.DataHolderClass;
 import progark.mygdx.game.GameContext;
+import progark.mygdx.game.model.mode.Mode;
+import progark.mygdx.game.model.pegcombination.PegCombination;
+import progark.mygdx.game.model.pegcombination.peg.CodePeg;
+import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.Player;
@@ -66,7 +70,7 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
             gameData.put("players", players);
         }
         // Store secret code as list of peg colors (if needed)
-        //gameData.put("secretCode", game.getSecretCode());
+        gameData.put("secretCode", game.getSecretCodeList());
 
         gameRef.setValue(gameData)
             .addOnSuccessListener(aVoid -> {
@@ -309,4 +313,58 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
                 onFail.run();
             });
     }
+
+    @Override
+    public void getGame(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
+        DatabaseReference gameRef = database.getReference("games").child(pin);
+
+        gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                // Retrieve the mode string from the database
+                String modeString = snapshot.child("mode").getValue(String.class);
+
+                // Use the mode string to create the correct Mode object
+                Mode mode = Mode.createMode(modeString);
+
+                // Assuming you have a Game object, set the mode
+                Game game = snapshot.getValue(Game.class);
+                game.setMode(mode);
+                game.setPincode(pin);
+
+                // Retrieve the secret code from the database as a list of peg colors (Strings)
+                List<String> secretCodeColors = (List<String>) snapshot.child("secretCode").getValue();
+
+                // Assuming numPegs is defined somewhere (either a constant or retrieved from the game object)
+                int numPegs = game.getMode().getNumPegs(); // Example: Retrieve the number of pegs from the game
+
+                // Create the PegCombination object
+                PegCombination secretCode = new PegCombination(numPegs);
+
+                // Loop through the retrieved color strings and set the pegs in the PegCombination
+                for (int i = 0; i < secretCodeColors.size(); i++) {
+                    String color = secretCodeColors.get(i);
+                    CodePeg peg = new CodePeg(color); // You need to implement this conversion
+                    secretCode.setPegPosition(peg, i);
+                }
+
+                // Set the secret code in the game object
+                game.setSecretCode(secretCode);
+
+                // Proceed with other game data retrieval and passing to the callback
+                Map<String, Integer> scores = new HashMap<>();
+                // Populate the scores map, etc.
+                onSuccess.accept(scores);  // or pass the full game object if needed
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Failed to get game for pin: " + pin, error.toException());
+                onFail.run();
+            }
+        });
+    }
+
+
+
 }

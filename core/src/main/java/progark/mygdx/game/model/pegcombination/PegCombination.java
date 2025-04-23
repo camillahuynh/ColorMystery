@@ -3,6 +3,8 @@ package progark.mygdx.game.model.pegcombination;
 import java.sql.Array;
 import java.util.*;
 
+import progark.mygdx.game.model.pegcombination.peg.CodePeg;
+import progark.mygdx.game.model.pegcombination.peg.Color;
 import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 
 public class PegCombination {
@@ -17,9 +19,9 @@ public class PegCombination {
         this.combination = new HashMap<>();
     }
 
-    /**
-     * @return the map that includes both peg and its position
-     */
+        /**
+         * @return the map that includes both peg and its position
+         */
     public Map<Integer, PegInterface> getCombination() {
         return new HashMap<>(combination);
     }
