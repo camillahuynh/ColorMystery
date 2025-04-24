@@ -51,4 +51,5 @@ public class JoinLobbyState extends BaseViewState {
     public ViewStateManager getStateManager() {
         return context.getViewStateManager();
     }
+
 }

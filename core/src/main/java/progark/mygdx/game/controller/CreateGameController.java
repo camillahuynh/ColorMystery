@@ -6,7 +6,6 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Timer;
 
 import progark.mygdx.game.GameContext;
-import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.mode.EasyMode;
 import progark.mygdx.game.model.mode.HardMode;
@@ -17,7 +16,6 @@ import progark.mygdx.game.model.Game;
 import progark.mygdx.game.state.viewstates.CreateGameViewState;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
-import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.CreateGameView;
 
@@ -105,6 +103,7 @@ public class CreateGameController {
                         game = new Game(selectedMode);
                         player = new Player();
                         player.setName(createGameView.getNickname());
+                        context.setPlayer(player);
                         board = new DecodingBoard(game, player);
                         game.addDecodingBoard(board);
                         context.setGame(game);
@@ -114,7 +113,7 @@ public class CreateGameController {
                             state.getStateManager().setState(new LobbyViewState(context));
                         } else {
                             game.setSingleplayer(true);
-                            state.getStateManager().setState(new GamePlayViewState(context, selectedMode, player));
+                            state.getStateManager().setState(new GamePlayViewState(context));
                         }
                     }
                 }, 0.2f);

@@ -15,17 +15,14 @@ import progark.mygdx.game.model.DecodingBoard;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.pegcombination.peg.CodePeg;
-import progark.mygdx.game.model.pegcombination.peg.KeyPeg;
 import progark.mygdx.game.model.pegcombination.peg.PegInterface;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.MultiplayerLeaderboardViewState;
 import progark.mygdx.game.state.viewstates.SingleplayerLeaderboardViewState;
-import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
 import progark.mygdx.game.view.GameView;
-import progark.mygdx.game.state.viewstates.GamePlayViewState;
 
 public class GameController extends InputAdapter {
     private final GamePlayViewState gameState;
@@ -34,6 +31,7 @@ public class GameController extends InputAdapter {
     private final Player player;
     private final DecodingBoard board;
     private final GameView gameView;
+    private final Mode mode;
 
     private final int totalRows = 12;
     private float codePegHoleSize;
@@ -47,12 +45,13 @@ public class GameController extends InputAdapter {
     private int selectedCol = -1;
     private int activeGuessRow = 0;
 
-    public GameController(GamePlayViewState gameState, GameContext context, Mode mode, Player player) {
+    public GameController(GamePlayViewState gameState, GameContext context) {
         this.gameState = gameState;
         this.context = context;
+        this.mode = context.getGame().getMode();
+        this.player = context.getPlayer();
         this.game = new Game(mode);
         this.isColorBlind = context.getColorBlindManager().isColorBlindOn();
-        this.player = player;
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
         this.gameView = new GameView(gameState.getCamera(), game);

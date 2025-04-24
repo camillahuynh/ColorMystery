@@ -9,7 +9,7 @@ import java.util.List;
 
 import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
-import progark.mygdx.game.model.Game;
+import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -77,7 +77,7 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setStartGameButtonPressed(false);
-                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                        context.getViewStateManager().setState(new GamePlayViewState(context));
                     }
                 }, 0.5f);
             }

@@ -71,6 +71,8 @@ public class JoinGameController{
                     player.setName(nickname);
                     player.setIsColorblind(context.getColorBlindManager().isColorBlindOn());
 
+                    context.setPlayer(player);
+
                     checkPlayerCount(pin, (isFull) -> {
                         if (isFull) {
                             Gdx.app.postRunnable(() -> joinGameView.setErrorMessage("Game is full"));
@@ -84,6 +86,7 @@ public class JoinGameController{
                             });
                         }
                     });
+
                 }
             }
         }
