@@ -45,6 +45,7 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
         gameData.put("pin", pin);
         gameData.put("status", game.getStatus());
         gameData.put("mode", game.getMode().getMode());
+        Log.e("FIREBASE", "GameData for mode: " + game.getMode().getMode());
         gameData.put("numColors", game.getMode().getNumColors());
         gameData.put("numPegs", game.getMode().getNumPegs());
         gameData.put("availableColors", game.getAvailableColors());
@@ -324,8 +325,19 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
                 // Retrieve the mode string from the database
                 String modeString = snapshot.child("mode").getValue(String.class);
 
+
+                Log.d("FIREBASE", "Retrieved mode string: " + modeString);
                 // Use the mode string to create the correct Mode object
-                Mode mode = Mode.createMode(modeString);
+                Mode mode = null;
+                try {
+                    mode = Mode.createMode(modeString.trim());
+                } catch (IllegalArgumentException e) {
+                    Log.e("FIREBASE", "Invalid game mode retrieved from database: " + modeString, e);
+                    onFail.run();
+                    return;
+                }
+                //Mode mode = Mode.createMode(modeString);
+
 
                 // Assuming you have a Game object, set the mode
                 Game game = snapshot.getValue(Game.class);
@@ -364,7 +376,5 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
             }
         });
     }
-
-
 
 }

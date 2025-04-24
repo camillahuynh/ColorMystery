@@ -15,8 +15,9 @@ import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
 
 public class Game {
+    private String modeString;
     private List<DecodingBoard> decodingBoards;
-    private Mode mode;
+    private transient Mode mode;
     private PegCombination secretCode;
     private CodeGenerator codeGenerator;
     private CodeEvaluator codeEvaluator;
@@ -39,11 +40,13 @@ public class Game {
         this.singleplayer = true;
         this.pincode = generatePincode();
         this.localScoreboard = new Scoreboard();
+        this.modeString = mode.getMode();
     }
 
     public Game() {
         this.decodingBoards = new ArrayList<>();
         this.mode = null; // Firebase will overwrite this if the data contains a valid Mode
+        this.modeString = null;
         this.secretCode = null; // Same here – must allow null for Firebase
         this.codeGenerator = null;
         this.codeEvaluator = null;
@@ -243,6 +246,15 @@ public class Game {
     @Override
     public int hashCode() {
         return super.hashCode();  // Default behavior from Object class
+    }
+
+    public void reconstructMode() {
+        this.mode = Mode.createMode(modeString);
+    }
+
+    public void setModeString(String modeString){
+        this.modeString = modeString;
+        reconstructMode();
     }
 
 
