@@ -322,51 +322,70 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
         gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                // Retrieve the mode string from the database
-                String modeString = snapshot.child("mode").getValue(String.class);
-
-
-                Log.d("FIREBASE", "Retrieved mode string: " + modeString);
-                // Use the mode string to create the correct Mode object
-                Mode mode = null;
-                try {
-                    mode = Mode.createMode(modeString.trim());
-                } catch (IllegalArgumentException e) {
-                    Log.e("FIREBASE", "Invalid game mode retrieved from database: " + modeString, e);
+                if (!snapshot.exists()) {
+                    Log.e("FIREBASE", "Game not found for PIN: " + pin);
                     onFail.run();
                     return;
                 }
-                //Mode mode = Mode.createMode(modeString);
 
-
-                // Assuming you have a Game object, set the mode
-                Game game = snapshot.getValue(Game.class);
-                game.setMode(mode);
+                Game game = new Game();
                 game.setPincode(pin);
 
-                // Retrieve the secret code from the database as a list of peg colors (Strings)
-                List<String> secretCodeColors = (List<String>) snapshot.child("secretCode").getValue();
-
-                // Assuming numPegs is defined somewhere (either a constant or retrieved from the game object)
-                int numPegs = game.getMode().getNumPegs(); // Example: Retrieve the number of pegs from the game
-
-                // Create the PegCombination object
-                PegCombination secretCode = new PegCombination(numPegs);
-
-                // Loop through the retrieved color strings and set the pegs in the PegCombination
-                for (int i = 0; i < secretCodeColors.size(); i++) {
-                    String color = secretCodeColors.get(i);
-                    CodePeg peg = new CodePeg(color); // You need to implement this conversion
-                    secretCode.setPegPosition(peg, i);
+                // Set mode via modeString
+                String modeString = snapshot.child("mode").getValue(String.class);
+                if (modeString != null) {
+                    game.setModeString(modeString);
+                } else {
+                    Log.e("FIREBASE", "Mode string is null for pin: " + pin);
+                    onFail.run();
+                    return;
                 }
 
-                // Set the secret code in the game object
-                game.setSecretCode(secretCode);
+                // Set status
+                String status = snapshot.child("status").getValue(String.class);
+                if (status != null) {
+                    game.setStatus(status);
+                }
 
-                // Proceed with other game data retrieval and passing to the callback
-                Map<String, Integer> scores = new HashMap<>();
-                // Populate the scores map, etc.
-                onSuccess.accept(scores);  // or pass the full game object if needed
+                // Set availableColors
+                List<String> availableColors = (List<String>) snapshot.child("availableColors").getValue();
+                if (availableColors != null) {
+                    game.setAvailableColors(availableColors);
+                }
+
+                // Set host
+                DataSnapshot hostSnapshot = snapshot.child("host");
+                if (hostSnapshot.exists()) {
+                    String hostName = hostSnapshot.child("name").getValue(String.class);
+                    Integer hostScore = hostSnapshot.child("score").getValue(Integer.class);
+                    Boolean isColorblind = hostSnapshot.child("isColorblind").getValue(Boolean.class);
+
+                    if (hostName != null && hostScore != null && isColorblind != null) {
+                        Player host = new Player();
+                        host.setName(hostName);
+                        //host.setScore(hostScore);
+                        //host.setColorblind(isColorblind);
+                        game.setSingleplayer(true); // assume host means singleplayer unless you track differently
+                        // set host manually since there's no setHost method
+                        game.getPlayers().add(host); // OR implement game.setHost(host);
+                    }
+                }
+
+                // Set secretCode
+                List<String> secretCodeColors = (List<String>) snapshot.child("secretCode").getValue();
+                if (secretCodeColors != null) {
+                    PegCombination secretCode = new PegCombination(game.getMode().getNumPegs());
+                    for (int i = 0; i < secretCodeColors.size(); i++) {
+                        String color = secretCodeColors.get(i);
+                        CodePeg peg = new CodePeg(color);
+                        secretCode.setPegPosition(peg, i);
+                    }
+                    game.setSecretCode(secretCode);
+                }
+
+                // TODO: Decode and reconstruct decodingBoards from snapshot.child("players") if needed
+
+                onSuccess.accept(new HashMap<>());
             }
 
             @Override
