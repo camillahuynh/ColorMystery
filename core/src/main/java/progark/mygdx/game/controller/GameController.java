@@ -50,7 +50,7 @@ public class GameController extends InputAdapter {
         this.context = context;
         this.mode = context.getGame().getMode();
         this.player = context.getPlayer();
-        this.game = new Game(mode);
+        this.game = context.getGame();
         this.isColorBlind = context.getColorBlindManager().isColorBlindOn();
         this.board = new DecodingBoard(game, player);
         this.game.addDecodingBoard(board);
@@ -142,7 +142,7 @@ public class GameController extends InputAdapter {
             }
         }
 
-        if (gameView.getCrossBtnBounds().contains(touchPos.x, touchPos.y)) {
+        if (gameView.getCrossBtnBounds() != null && gameView.getCrossBtnBounds().contains(touchPos.x, touchPos.y)) {
             Gdx.app.log("GAME_VIEW", "Cross button clicked. Returning to StartMenuViewState.");
             Timer.schedule(new Timer.Task() {
                 @Override
@@ -150,8 +150,8 @@ public class GameController extends InputAdapter {
                     gameState.getStateManager().setState(new StartMenuViewState(context));
                 }
             }, 0.2f);
-
         }
+
         return checkGuessButtonPress(touchPos.x, touchPos.y);
     }
 

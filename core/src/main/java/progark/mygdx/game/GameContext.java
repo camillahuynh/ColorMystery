@@ -54,5 +54,6 @@ public class GameContext {
     public ModelStateManager getModelStateManager() {
         return modelStateManager;
     }
+    public void setModelStateManager(ModelStateManager modelStateManager){ this.modelStateManager = modelStateManager;}
     public ColorBlindManager getColorBlindManager() {return colorBlindManager; }
 }

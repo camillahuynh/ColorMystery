@@ -79,12 +79,23 @@ public class LobbyController {
                     @Override
                     public void run() {
                         lobbyView.setStartGameButtonPressed(false);
-                        //state.getStateManager().setState(new GamePlayState(state.getStateManager(), _FBIC));
+                        updateGameStatus();
                     }
                 }, 0.5f);
             }
+
         }
     }
+
+    private void updateGameStatus() {
+        context.getModelStateManager().update();
+
+        String pin = context.getGame().getPin();
+        context.getFirebaseInterface().updateGameState(pin, context.getGame().getStatus());
+
+        state.getStateManager().setState(new GamePlayViewState(context)); // Switch to game
+    }
+
 
     public void update(float dt) {
         handleInput();

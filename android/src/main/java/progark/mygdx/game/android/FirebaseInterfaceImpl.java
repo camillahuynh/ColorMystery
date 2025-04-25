@@ -162,29 +162,24 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (!snapshot.exists()) {
                     Log.w("FIREBASE", "Attempted to update game state of a non-existing lobby with PIN: " + pin);
-                    //onFail.run();
                     return;
                 }
-                // Update the status field
+
+                // Update the status field in Firebase
                 gameRef.child("status").setValue(status)
-                        .addOnSuccessListener(aVoid -> {
-                            Log.d("FIREBASE", "Game state updated to: " + status);
-                            //onSuccess.run();
-                        })
-                        .addOnFailureListener(e -> {
-                            Log.e("FIREBASE", "Failed to update game state", e);
-                            //onFail.run();
-                        });
+                    .addOnSuccessListener(aVoid -> {
+                        Log.d("FIREBASE", "Game state updated to: " + status);
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e("FIREBASE", "Failed to update game state", e);
+                    });
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("FIREBASE", "Database error while updating game state", error.toException());
-                //onFail.run();
             }
         });
-
-
     }
 
     @Override
@@ -344,7 +339,7 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
     }
 
     @Override
-    public void getGame(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail) {
+    public void getGame(String pin, Consumer<Game> onSuccess, Runnable onFail) {
         DatabaseReference gameRef = database.getReference("games").child(pin);
 
         gameRef.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -413,7 +408,7 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
 
                 // TODO: Decode and reconstruct decodingBoards from snapshot.child("players") if needed
 
-                onSuccess.accept(new HashMap<>());
+                onSuccess.accept(game);
             }
 
             @Override

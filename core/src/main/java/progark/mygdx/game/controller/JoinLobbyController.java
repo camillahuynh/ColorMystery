@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.Timer;
 import java.util.List;
 
 import progark.mygdx.game.GameContext;
+import progark.mygdx.game.manager.ModelStateManager;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
@@ -29,13 +30,14 @@ public class JoinLobbyController {
         this.joinLobbyView = new JoinLobbyView(state.getCamera(), pin);
         listenForPlayers();
         fetchGame();
+        listenForGameStart();
     }
 
     private void fetchGame(){
         context.getFirebaseInterface().getGame(pin, game -> {
             Gdx.app.postRunnable(() -> {
                 if (game != null) {
-
+                    context.setGame(game);
                     System.out.println("Game from joinlobbycontroller:" + game);
                 }
             });
@@ -64,11 +66,17 @@ public class JoinLobbyController {
 
     public void listenForGameStart(){
         context.getFirebaseInterface().listenForStatusChange(pin, new FirebaseInterface.UpdateGameStatusListener() {
+
             @Override
             public void onStatusChanged() {
-                context.getModelStateManager().update();
-                context.getViewStateManager().setState(new GamePlayViewState(context));
+                Gdx.app.postRunnable(() -> {
+                    ModelStateManager modelStateManager = new ModelStateManager(context);
+                    context.setModelStateManager(modelStateManager);
+                    context.getModelStateManager().update();
+                    context.getViewStateManager().setState(new GamePlayViewState(context));
+                });
             }
+
 
             @Override
             public void onError(String error) {
