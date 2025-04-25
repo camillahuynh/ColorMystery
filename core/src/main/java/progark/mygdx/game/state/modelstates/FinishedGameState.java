@@ -19,7 +19,7 @@ public class FinishedGameState extends BaseModelState{
     }
 
     @Override
-    public void update(float dt) {
+    public void update() {
         // Maybe update scores, show winners, etc.
     }
 }

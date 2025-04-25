@@ -19,6 +19,7 @@ public interface FirebaseInterface {
     public void updateGameState(String pin, String status);
 
     public void listenForPlayers(String pin, PlayerUpdateListener listener);
+    void listenForStatusChange(String pin, UpdateGameStatusListener listener);
 
     void saveScore(GameContext context, Player player, Runnable onSuccess, Runnable onFail);
 
@@ -30,8 +31,13 @@ public interface FirebaseInterface {
     void getGame(String pin, Consumer<Map<String, Integer>> onSuccess, Runnable onFail);
 
     interface PlayerUpdateListener {
-         void onPlayersUpdated(List<String> playerNames);
-
+        void onPlayersUpdated(List<String> playerNames);
         void onError(String error);
     }
+
+    interface UpdateGameStatusListener {
+        void onStatusChanged();
+        void onError(String error);
+    }
+
 }

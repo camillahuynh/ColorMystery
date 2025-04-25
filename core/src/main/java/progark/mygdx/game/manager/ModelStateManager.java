@@ -16,14 +16,18 @@ public class ModelStateManager {
         currentState.enter();
     }
 
-    public void update(float dt) {
-        currentState.update(dt);
+    public void update() {
+        currentState.update();
     }
 
     public void setState(GameModelState newState) {
         currentState.exit();
         currentState = newState;
         currentState.enter();
+    }
+
+    public GameModelState getState(){
+        return currentState;
     }
 
     public Game getGame() {

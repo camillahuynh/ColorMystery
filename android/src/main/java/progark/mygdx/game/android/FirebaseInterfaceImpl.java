@@ -211,6 +211,34 @@ public class FirebaseInterfaceImpl implements FirebaseInterface {
     }
 
     @Override
+    public void listenForStatusChange(String pin, UpdateGameStatusListener listener) {
+        DatabaseReference statusRef = database.getReference("games").child(pin).child("status");
+
+        statusRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                String status = dataSnapshot.getValue(String.class);
+                if (status != null) {
+                    if ("in_progress".equals(status)) {
+                        listener.onStatusChanged(); // Notify listener for "in_progress" status change
+                    } else if ("finished".equals(status)) {
+                        // TODO: Handle the finished status if necessary
+                        listener.onStatusChanged(); // Or handle the finished status appropriately
+                    }
+                }
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                Log.e("FIREBASE", "Failed to listen for game status", error.toException());
+                listener.onError(error.getMessage()); // Notify listener about the error
+            }
+        });
+    }
+
+
+
+    @Override
     public void saveScore(GameContext context, Player player, Runnable onSuccess, Runnable onFail) {
         String pin = context.getGame().getPin();
         String playerName = player.getName();

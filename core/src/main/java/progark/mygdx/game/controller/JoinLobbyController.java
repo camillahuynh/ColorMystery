@@ -10,6 +10,7 @@ import java.util.List;
 import progark.mygdx.game.GameContext;
 import progark.mygdx.game.networking.FirebaseInterface;
 import progark.mygdx.game.model.Game;
+import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.JoinLobbyState;
 import progark.mygdx.game.state.viewstates.SettingsViewState;
 import progark.mygdx.game.state.viewstates.StartMenuViewState;
@@ -52,6 +53,21 @@ public class JoinLobbyController {
                 Gdx.app.postRunnable(() -> {
                     joinLobbyView.updatePlayers(playerNames);
                 });
+            }
+
+            @Override
+            public void onError(String error) {
+
+            }
+        });
+    }
+
+    public void listenForGameStart(){
+        context.getFirebaseInterface().listenForStatusChange(pin, new FirebaseInterface.UpdateGameStatusListener() {
+            @Override
+            public void onStatusChanged() {
+                context.getModelStateManager().update();
+                context.getViewStateManager().setState(new GamePlayViewState(context));
             }
 
             @Override

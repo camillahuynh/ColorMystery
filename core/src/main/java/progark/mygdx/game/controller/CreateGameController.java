@@ -13,6 +13,7 @@ import progark.mygdx.game.model.mode.MediumMode;
 import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.Player;
 import progark.mygdx.game.model.Game;
+import progark.mygdx.game.state.modelstates.WaitingState;
 import progark.mygdx.game.state.viewstates.CreateGameViewState;
 import progark.mygdx.game.state.viewstates.GamePlayViewState;
 import progark.mygdx.game.state.viewstates.LobbyViewState;
@@ -107,6 +108,7 @@ public class CreateGameController {
                         board = new DecodingBoard(game, player);
                         game.addDecodingBoard(board);
                         context.setGame(game);
+                        context.getModelStateManager().setState(new WaitingState(context));
 
                         if (createGameView.getSelectedPlayer().equals("multi")) {
                             game.setSingleplayer(false);

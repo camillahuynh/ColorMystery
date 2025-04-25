@@ -19,7 +19,7 @@ public class PlayGameState extends BaseModelState {
     }
 
     @Override
-    public void update(float dt) {
+    public void update() {
         // Game logic, checking turns, guesses, etc.
         if (context.getModelStateManager().getGame().isGameOver()) {
             context.getModelStateManager().setState(new FinishedGameState(context));

@@ -19,7 +19,7 @@ public class WaitingState extends BaseModelState{
     }
 
     @Override
-    public void update(float dt) {
+    public void update() {
         context.getModelStateManager().setState(new PlayGameState(context));
 
     }

@@ -13,6 +13,8 @@ import progark.mygdx.game.model.mode.EasyMode;
 import progark.mygdx.game.model.mode.Mode;
 import progark.mygdx.game.model.pegcombination.peg.CodePeg;
 import progark.mygdx.game.model.pegcombination.PegCombination;
+import progark.mygdx.game.state.modelstates.GameModelState;
+import progark.mygdx.game.state.modelstates.WaitingState;
 
 public class Game {
     private String modeString;
